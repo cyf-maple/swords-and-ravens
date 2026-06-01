@@ -56,7 +56,8 @@ module.exports = (env, argv) => {
         },
         plugins: [
             new HtmlWebpackPlugin({
-                template: "public/index.html"
+                template: "public/index.html",
+                analytics: true
             }),
             new webpack.EnvironmentPlugin({
                 NODE_ENV: argv.mode,
