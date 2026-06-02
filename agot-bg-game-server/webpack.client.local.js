@@ -77,6 +77,8 @@ module.exports = (env, argv) => {
             ]
         },
         devServer: {
+            host: '0.0.0.0',
+            allowedHosts: 'all',
             proxy: {
                 '/ws': {
                     target: 'ws://localhost:8000',

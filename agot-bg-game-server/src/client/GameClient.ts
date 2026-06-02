@@ -223,8 +223,8 @@ export default class GameClient {
 
   start(): void {
     const websocketHost =
-      location.hostname == "localhost"
-        ? "ws://localhost:5000"
+      process.env.NODE_ENV === "development"
+        ? `ws://${location.hostname}:5000`
         : "wss://play." + location.hostname;
 
     console.log(`Connecting to ${websocketHost}`);
