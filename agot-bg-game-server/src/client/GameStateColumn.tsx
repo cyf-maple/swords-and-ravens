@@ -88,17 +88,17 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
   render(): ReactNode {
     const phases = [
       {
-        name: "Westeros",
+        name: "韦斯特洛",
         gameState: WesterosGameState,
         component: WesterosGameStateComponent,
       },
       {
-        name: "Planning",
+        name: "规划",
         gameState: PlanningGameState,
         component: PlanningComponent,
       },
       {
-        name: "Action",
+        name: "行动",
         gameState: ActionGameState,
         component: ActionComponent,
       },

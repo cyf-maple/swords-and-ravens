@@ -39,8 +39,8 @@ export default class RodrikTheReaderAbilityGameState extends GameState<
 
   get choices(): BetterMap<string, number> {
     const choices = new BetterMap<string, number>();
-    choices.set("Ignore", -1);
-    const deckNames = ["First", "Second", "Third", "Fourth"];
+    choices.set("忽略", -1);
+    const deckNames = ["第一", "第二", "第三", "第四"];
     for (let i = 0; i < this.game.westerosDecks.length; i++) {
       const deck = this.game.westerosDecks[i];
       if (deck.filter((wc) => !wc.discarded).length > 0) {

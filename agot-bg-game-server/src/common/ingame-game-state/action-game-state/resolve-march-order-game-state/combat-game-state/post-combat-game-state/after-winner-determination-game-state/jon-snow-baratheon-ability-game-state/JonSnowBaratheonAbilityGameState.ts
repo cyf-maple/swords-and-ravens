@@ -34,13 +34,13 @@ export default class JonSnowBaratheonAbilityGameState extends GameState<
 
     get choices(): BetterMap<string, number> {
         const choices = new BetterMap<string, number>();
-        choices.set("Ignore", 0);
+        choices.set("忽略", 0);
         if (this.parentGameState.game.wildlingStrength >= 2) {
-            choices.set("Decrease one space", -2);
+            choices.set("减少一格", -2);
         }
 
         if (this.parentGameState.game.wildlingStrength <= 8) {
-            choices.set("Increase one space", 2);
+            choices.set("增加一格", 2);
         }
 
         return choices;

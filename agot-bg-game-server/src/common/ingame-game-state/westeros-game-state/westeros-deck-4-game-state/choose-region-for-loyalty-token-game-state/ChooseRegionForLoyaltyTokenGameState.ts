@@ -28,17 +28,17 @@ export default class ChooseRegionForLoyaltyTokenGameState extends GameState<West
 
     firstStart(house: House, regions: Region[]): void {
         this.regions = regions;
-        this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, `House ${house.name} may discard 1 Power token to place a loyalty token in ${regions.map(r => r.name).join(" or ")}.`, this.getChoices(house));
+        this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, `${house.name}家族可以放弃1枚权力令牌，在${regions.map(r => r.name).join("或")}放置一枚忠诚令牌。`, this.getChoices(house));
     }
 
     getChoices(house: House): string[] {
         const result = [];
-        result.push("Ignore");
+        result.push("忽略");
         if (house.powerTokens < 1 || !this.game.isLoyaltyTokenAvailable) {
             return result;
         }
 
-        result.push("Activate");
+        result.push("激活");
         return result;
     }
 

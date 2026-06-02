@@ -936,7 +936,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         );
 
       case "planning-phase-began":
-        const content = <b>{data.forVassals && "Vassal "}Planning Phase</b>;
+        const content = <b>{data.forVassals && "附庸"}规划阶段</b>;
         return (
           <Row className="justify-content-center">
             <Col xs="auto">
@@ -1135,7 +1135,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <p>
             House <b>{house.name}</b> resolved a{" "}
-            <b>{data.starred && "Special "}Consolidate Power</b> order in{" "}
+            <b>{data.starred && "特殊"}整固权力</b>令牌于{" "}
             <b>{region.name}</b> to gain <b>{countPowerToken}</b>{" "}
             Power&nbsp;token{countPowerToken != 1 ? "s" : ""}.
           </p>
@@ -2514,9 +2514,9 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const region = this.world.regions.get(data.region);
         return (
           <p>
-            House <b>{this.game.targaryen?.name ?? "Targaryen"}</b> gained{" "}
-            {data.count} Loyalty&nbsp;token{data.count != 1 ? "s" : ""} in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>{this.game.targaryen?.name ?? "坦格利安"}</b>家族在{" "}
+            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>获得了{" "}
+            {data.count} 枚忠诚&nbsp;令牌。
           </p>
         );
       }
@@ -2777,26 +2777,26 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         }));
         return (
           <p>
-            <b>The Faceless Men</b>: House <b>{house.name}</b> chose{" "}
+            <b>无面者</b>：<b>{house.name}</b>家族选择{" "}
             {destroyedUnits.length > 0 ? (
               <>
-                to destroy{" "}
+                摧毁{" "}
                 {joinReactNodes(
                   destroyedUnits.map((unitInfo) => (
                     <span
                       key={`the-faceless-men_${unitInfo.region.id}_${unitInfo.unitType.id}`}
                     >
-                      a <b>{unitInfo.unitType.name}</b> of{" "}
-                      <b>{unitInfo.house?.name ?? "Unknown"}</b> in{" "}
-                      <b>{unitInfo.region.name}</b>
+                      <b>{unitInfo.house?.name ?? "未知"}</b>家族在{" "}
+                      <b>{unitInfo.region.name}</b>的{" "}
+                      <b>{unitInfo.unitType.name}</b>
                     </span>
                   )),
-                  " and ",
+                  "和",
                 )}
-                .
+                。
               </>
             ) : (
-              <>not to destroy any units.</>
+              <>不摧毁任何单位。</>
             )}
           </p>
         );
@@ -3349,9 +3349,9 @@ export default class GameLogListComponent extends Component<GameLogListComponent
       case "live-pbem-switch": {
         return (
           <p>
-            <h5 className="text-center">Game type has been changed</h5>
+            <h5 className="text-center">游戏类型已更改</h5>
             <div className="text-center">
-              It is now <b>{data.isNowPbem ? "PBEM" : "Live"}</b>.
+              当前模式为 <b>{data.isNowPbem ? "PBEM" : "实时"}</b>。
             </div>
           </p>
         );

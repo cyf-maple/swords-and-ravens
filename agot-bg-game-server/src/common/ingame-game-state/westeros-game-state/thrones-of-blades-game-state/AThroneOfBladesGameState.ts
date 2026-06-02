@@ -19,8 +19,8 @@ export default class AThroneOfBladesGameState extends GameState<WesterosGameStat
 
     firstStart(): void {
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(this.game.ironThroneHolder,
-            "The holder of the Iron Throne token can choose between Mustering, Supply, or nothing at all.",
-            ["Mustering", "Supply", "Nothing"]
+            "铁王座令牌的持有者可以选择征兵、补给，或什么都不做。",
+            ["征兵", "补给", "无"]
         );
     }
 

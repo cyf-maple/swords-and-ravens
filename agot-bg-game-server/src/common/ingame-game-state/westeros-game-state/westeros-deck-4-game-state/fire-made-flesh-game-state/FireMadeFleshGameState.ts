@@ -44,7 +44,7 @@ export default class FireMadeFleshGameState extends GameState<WesterosDeck4GameS
     firstStart(house: House): void {
         this.step = FIRE_MADE_FLESH_STEP.CHOOSE_EFFECT;
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house,
-            `House ${house.name} may either: a)\xa0destroy\xa0one\xa0Dragon to move any dragon strength token from the round track to the dragon strength box or b)\xa0place\xa0a\xa0destroyed\xa0Dragon in their home area (if\xa0able) or c)\xa0do\xa0nothing.`, this.getChoices(house).keys);
+            `${house.name}家族可以：a)\xa0摧毁一条龙，将任意龙力量令牌从回合轨道移至龙力量框，或 b)\xa0在其首都（如可能）放置一条已被摧毁的龙，或 c)\xa0什么都不做。`, this.getChoices(house).keys);
     }
 
     getDragonsOnBoard(house: House): Unit[] {
@@ -59,15 +59,15 @@ export default class FireMadeFleshGameState extends GameState<WesterosDeck4GameS
     getChoices(house: House): BetterMap<string, number> {
         const result = new BetterMap<string, number>();
         if (this.step == FIRE_MADE_FLESH_STEP.CHOOSE_EFFECT) {
-            result.set("Ignore", FIRE_MADE_FLESH_EFFECT.IGNORE);
+            result.set("忽略", FIRE_MADE_FLESH_EFFECT.IGNORE);
             const dragons = this.getDragonsOnBoard(house);
             if (this.game.turn < (_.last(this.game.dragonStrengthTokens) as number) && dragons.length > 0) {
-                result.set("Destroy one dragon", FIRE_MADE_FLESH_EFFECT.KILL_DRAGON);
+                result.set("摧毁一条龙", FIRE_MADE_FLESH_EFFECT.KILL_DRAGON);
             }
 
             const capital = this.getOwnedCapital(house);
             if (capital && this.game.getAvailableUnitsOfType(house, dragon) > 0 && !this.game.hasTooMuchArmies(house, new BetterMap([[capital, [dragon]]]))) {
-                result.set(`Place a dragon in ${capital.name}`, FIRE_MADE_FLESH_EFFECT.REGAIN_DESTROYED_DRAGON);
+                result.set(`在${capital.name}放置一条龙`, FIRE_MADE_FLESH_EFFECT.REGAIN_DESTROYED_DRAGON);
             }
 
             return result;
@@ -151,7 +151,7 @@ export default class FireMadeFleshGameState extends GameState<WesterosDeck4GameS
         this.ingame.broadcastRemoveUnits(selectedRegion, [selectedUnit]);
 
         this.step = FIRE_MADE_FLESH_STEP.CHOOSE_DRAGON_STRENGTH_TOKEN;
-        this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, `House ${house.name} must choose a dragon strength token from the round track and place it to the current dragon strength box.`, this.getChoices(house).keys);
+        this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, `${house.name}家族必须从回合轨道选择一枚龙力量令牌并放置到当前龙力量框。`, this.getChoices(house).keys);
     }
 
     onPlayerMessage(player: Player, message: ClientMessage): void {

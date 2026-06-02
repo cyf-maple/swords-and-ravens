@@ -585,7 +585,7 @@ export default class MapComponent extends Component<MapComponentProps> {
                       </b>
                       <small>
                         {" "}
-                        of <b>{controller?.name ?? "Unknown"}</b>
+                        of <b>{controller?.name ?? "未知"}</b>
                         <br />
                         <b>{r.name}</b>
                       </small>
@@ -654,15 +654,15 @@ export default class MapComponent extends Component<MapComponentProps> {
                 <Tooltip id={"garrison-tooltip-" + r.id}>
                   <div className="text-center">
                     {garrisonControllers.get(r.id) == null ? (
-                      <b>Neutral Force token</b>
+                      <b>中立势力令牌</b>
                     ) : (
                       <>
-                        <b>Garrison</b>
+                        <b>驻军</b>
                         <small>
                           {" "}
                           of{" "}
                           <b>
-                            {garrisonControllers.get(r.id)?.name ?? "Unknown"}
+                            {garrisonControllers.get(r.id)?.name ?? "未知"}
                           </b>
                         </small>
                       </>
@@ -1001,12 +1001,12 @@ export default class MapComponent extends Component<MapComponentProps> {
     return (
       <Tooltip id={"order-info"} className="tooltip-w-100">
         <div className="text-center">
-          <b>{order ? order.type.name : "Order token"}</b>
+          <b>{order ? order.type.name : "令牌"}</b>
           <small>
             {" "}
             of{" "}
             <b>
-              {region.getController()?.name ?? "Unknown"}
+              {region.getController()?.name ?? "未知"}
               <br />
               {region.name}
             </b>

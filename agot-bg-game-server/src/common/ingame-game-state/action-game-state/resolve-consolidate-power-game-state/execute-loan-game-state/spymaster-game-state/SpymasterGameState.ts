@@ -34,7 +34,7 @@ export default class SpymasterGameState extends GameState<
 
   get choices(): BetterMap<string, number> {
     const choices = new BetterMap<string, number>();
-    const deckNames = ["First", "Second", "Third", "Fourth"];
+    const deckNames = ["第一", "第二", "第三", "第四"];
     for (let i = 0; i < this.game.westerosDecks.length; i++) {
       const deck = this.game.westerosDecks[i];
       if (deck.filter((wc) => !wc.discarded).length > 0) {
@@ -47,7 +47,7 @@ export default class SpymasterGameState extends GameState<
   firstStart(house: House): void {
     this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
       house,
-      "Select a Westeros deck",
+      "选择一个韦斯特洛牌组",
       this.choices.keys
     );
   }

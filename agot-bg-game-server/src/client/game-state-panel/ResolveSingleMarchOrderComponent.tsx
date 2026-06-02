@@ -403,7 +403,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
                         name="leave-pt-radios"
                         inline
                         type="radio"
-                        label="Yes"
+                        label="是"
                         checked={this.leavePowerToken}
                         onChange={() => this.onLeavePowerTokenChange(true)}
                       />
@@ -412,7 +412,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
                         name="leave-pt-radios"
                         inline
                         type="radio"
-                        label="No"
+                        label="否"
                         checked={this.leavePowerToken == false}
                         onChange={() => this.onLeavePowerTokenChange(false)}
                       />

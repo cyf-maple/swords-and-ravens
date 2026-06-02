@@ -48,7 +48,7 @@ BeforeCombatHouseCardAbilitiesGameState["childGameState"],
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
             house,
             "",
-            ["Activate", "Ignore"]
+            ["激活", "忽略"]
         );
     }
 

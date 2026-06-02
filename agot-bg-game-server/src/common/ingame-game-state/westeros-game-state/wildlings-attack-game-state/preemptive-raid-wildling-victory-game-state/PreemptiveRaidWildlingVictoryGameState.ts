@@ -48,8 +48,8 @@ export default class PreemptiveRaidWildlingVictoryGameState extends GameState<Wi
 
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
             this.parentGameState.lowestBidder,
-            "The lowest bidder chooses",
-            ["Destroy 2 of his units", "Reduce position on his highest influence track"]
+            "最低出价者选择",
+            ["摧毁2支自己的军队", "在其最高影响力轨道上降低位置"]
         );
     }
 
@@ -103,7 +103,7 @@ export default class PreemptiveRaidWildlingVictoryGameState extends GameState<Wi
 
                     this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
                         this.game.ironThroneHolder,
-                        "The holder of the Iron Throne chooses which influence tracks will be reduced",
+                        "铁王座持有者选择将被降低的影响力轨道",
                         highestInfluenceTracks.map(i => this.game.getNameInfluenceTrack(i))
                     );
                 } else {

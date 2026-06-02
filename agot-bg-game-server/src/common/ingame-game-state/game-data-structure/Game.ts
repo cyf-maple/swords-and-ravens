@@ -415,11 +415,11 @@ export default class Game {
 
   getNameInfluenceTrack(i: number): string {
     if (i == 0) {
-      return "Iron Throne";
+      return "铁王座";
     } else if (i == 1) {
-      return "Fiefdoms";
+      return "封邑";
     } else if (i == 2) {
-      return "King's Court";
+      return "国王宫廷";
     } else {
       throw new Error();
     }

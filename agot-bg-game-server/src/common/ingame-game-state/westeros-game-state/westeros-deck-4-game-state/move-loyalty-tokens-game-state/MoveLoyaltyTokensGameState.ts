@@ -83,12 +83,12 @@ export default class MoveLoyaltyTokensGameState extends GameState<WesterosDeck4G
 
     getChoices(house: House): string[] {
         const result = [];
-        result.push("Ignore");
+        result.push("忽略");
         if (house.powerTokens < this.costsToCancelPreviousMovement) {
             return result;
         }
 
-        result.push(`Discard ${this.costsToCancelPreviousMovement} Power token${this.costsToCancelPreviousMovement != 1 ? "s" : ""} to cancel the previous movement`);
+        result.push(`放弃${this.costsToCancelPreviousMovement}枚权力令牌以取消之前的移动`);
         return result;
     }
 

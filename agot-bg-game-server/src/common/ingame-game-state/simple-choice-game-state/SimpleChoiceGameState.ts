@@ -76,7 +76,7 @@ export default class SimpleChoiceGameState extends GameState<ParentGameState> {
     }
 
     actionAfterVassalReplacement(newVassal: House): void {
-        if (!this.description.includes("The holder of the Iron Throne must choose between")) {
+        if (!this.description.includes("铁王座持有者必须在")) {
             super.actionAfterVassalReplacement(newVassal);
             return;
         }

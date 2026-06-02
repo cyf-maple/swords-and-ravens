@@ -178,12 +178,12 @@ export default class VoteComponent extends Component<VoteComponentProps> {
             overlay={
               <Tooltip id="voting-currently-disabled">
                 {reason == "ongoing-combat"
-                  ? "You cannot vote during combat phase"
+                  ? "战斗阶段无法投票"
                   : reason == "ongoing-bidding"
-                    ? "You cannot vote during bidding phase"
+                    ? "竞价阶段无法投票"
                     : reason == "secret-orders-placed"
-                      ? "You cannot vote because the houses to be swapped have already placed orders"
-                      : "Voting is currently not possible"}
+                      ? "因待交换的家族已下达令牌，无法投票"
+                      : "当前无法进行投票"}
               </Tooltip>
             }
             placement="auto"

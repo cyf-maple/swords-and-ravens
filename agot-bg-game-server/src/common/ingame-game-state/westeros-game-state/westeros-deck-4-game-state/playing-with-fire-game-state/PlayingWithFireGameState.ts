@@ -40,8 +40,7 @@ export default class PlayingWithFireGameState extends GameState<WesterosDeck4Gam
     firstStart(house: House): void {
         this.step = PLAYING_WITH_FIRE_STEP.CHOOSE_ACTIVATE;
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house,
-            `House ${house.name} may discard 1\xa0power\xa0token to place a loyalty\xa0token in an uncontrolled land\xa0area and choose another player ` +
-            `to place a unit of their choice in that area.`,
+            `${house.name}家族可以放弃1枚\xa0权力\xa0令牌，在无人控制的陆地\xa0区域放置一枚忠诚\xa0令牌，并选择另一名玩家在该区域放置一个单位。`,
             this.getChoices(house).keys);
     }
 
@@ -58,12 +57,12 @@ export default class PlayingWithFireGameState extends GameState<WesterosDeck4Gam
     getChoices(house: House): BetterMap<string, string> {
         const result = new BetterMap<string, string>();
         if (this.step == PLAYING_WITH_FIRE_STEP.CHOOSE_ACTIVATE) {
-            result.set("Ignore", "Ignore");
+            result.set("忽略", "Ignore");
             if (house.powerTokens < 1 || !this.game.isLoyaltyTokenAvailable || this.getEnemiesWithAtLeastOneAvailableUnit(house).length == 0 || this.getUncontrolledLandAreas().length == 0) {
                 return result;
             }
 
-            result.set("Activate", "Activate");
+            result.set("激活", "Activate");
         } else if (this.step == PLAYING_WITH_FIRE_STEP.CHOOSE_HOUSE) {
             this.getEnemiesWithAtLeastOneAvailableUnit(house).forEach(h => {
                 result.set(h.name, h.id);
@@ -110,7 +109,7 @@ export default class PlayingWithFireGameState extends GameState<WesterosDeck4Gam
 
             const chosenHouse = this.game.houses.get(this.getChoices(house).values[choice]);
             this.step = PLAYING_WITH_FIRE_STEP.CHOOSE_UNIT;
-            this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(chosenHouse, `House ${chosenHouse.name} must choose a unit to place in ${this.region.name}.`, this.getChoices(chosenHouse).keys);
+            this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(chosenHouse, `${chosenHouse.name}家族必须选择要放置在${this.region.name}的单位。`, this.getChoices(chosenHouse).keys);
         } else if (this.step == PLAYING_WITH_FIRE_STEP.CHOOSE_UNIT) {
             if (!this.region) {
                 throw new Error("Region must be set at this point!");
@@ -136,7 +135,7 @@ export default class PlayingWithFireGameState extends GameState<WesterosDeck4Gam
         this.westeros.placeLoyaltyToken(region);
         this.region = region;
         this.step = PLAYING_WITH_FIRE_STEP.CHOOSE_HOUSE;
-        this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, `House ${house.name} must choose an enemy which places a unit in ${region.name}.`, this.getChoices(house).keys);
+        this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, `${house.name}家族必须选择一个在${region.name}放置单位的敌方家族。`, this.getChoices(house).keys);
     }
 
     onPlayerMessage(player: Player, message: ClientMessage): void {

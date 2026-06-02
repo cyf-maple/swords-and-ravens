@@ -143,8 +143,8 @@ export default class DraftHouseCardsGameState extends GameState<
     this.updateDraftState();
     this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
       houseToResolve,
-      "Decide whether to choose an Influence track position or to select a House card.",
-      ["House card", "Influence track"],
+      "决定是选择影响力轨道位置还是选择家族卡。",
+      ["家族卡", "影响力轨道"],
     );
   }
 
@@ -162,7 +162,7 @@ export default class DraftHouseCardsGameState extends GameState<
     this.updateDraftState();
     this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
       house,
-      "Choose an influence track.",
+      "选择一条影响力轨道。",
       this.getInfluenceChoicesForHouse(house).values,
     );
   }
@@ -170,13 +170,13 @@ export default class DraftHouseCardsGameState extends GameState<
   getInfluenceChoicesForHouse(house: House): BetterMap<number, string> {
     const result = new BetterMap<number, string>();
     if (!this.game.ironThroneTrack.includes(house)) {
-      result.set(0, "Iron Throne");
+      result.set(0, "铁王座");
     }
     if (!this.game.fiefdomsTrack.includes(house)) {
-      result.set(1, "Fiefdoms");
+      result.set(1, "封邑");
     }
     if (!this.game.kingsCourtTrack.includes(house)) {
-      result.set(2, "King's Court");
+      result.set(2, "国王宫廷");
     }
     return result;
   }

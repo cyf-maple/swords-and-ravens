@@ -43,7 +43,7 @@ export default class DeclareSupportComponent extends Component<GameStateComponen
                                             onClick={() => this.choose(h)}
                                             disabled={!this.canChoose(h)}
                                         >
-                                            {h.name} ({h == this.props.gameState.combatGameState.attacker ? "Attacker" : "Defender"})
+                                            {h.name} ({h == this.props.gameState.combatGameState.attacker ? "进攻方" : "防守方"})
                                         </Button>
                                     </ConditionalWrap>
                                 </Col>

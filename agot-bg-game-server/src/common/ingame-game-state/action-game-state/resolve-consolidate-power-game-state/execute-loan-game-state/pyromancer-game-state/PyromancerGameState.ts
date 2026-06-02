@@ -57,8 +57,8 @@ export default class PyromancerGameState extends GameState<
 
     this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
       house,
-      "What kind of improvement do you choose?",
-      ["Barrel", "Crown"]
+      "你选择哪种改进？",
+      ["木桶", "王冠"]
     );
   }
 

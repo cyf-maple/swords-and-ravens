@@ -60,7 +60,7 @@ export default class JonConningtonAbilityGameState extends GameState<
 
     getChoices(house: House): BetterMap<string, Region | null> {
         const result = new BetterMap<string, Region | null>();
-        result.set("Ignore", null);
+        result.set("忽略", null);
         if (this.game.getAvailableUnitsOfType(house, knight) == 0) {
             return result;
         }

@@ -197,7 +197,7 @@ export default class PlaceOrdersComponent extends Component<GameStateComponentPr
         if (this.placeOrders.getHousesToPutOrdersForPlayer(this.props.gameClient.authenticatedPlayer).some(
             h => this.placeOrders.game.getPlacedOrders(this.placeOrders.placedOrders, h).entries.some(
                 ([region, order]) => this.placeOrders.game.isOrderRestricted(region, order, this.placeOrders.planningGameState.planningRestrictions)))) {
-            if (!window.confirm("You have placed restricted orders. They will be removed after the messenger raven has been used. Do you want to continue?")) {
+            if (!window.confirm("您放置了受限令牌，这些令牌将在使用信使乌鸦后被移除。确定继续？")) {
                 return;
             }
         }

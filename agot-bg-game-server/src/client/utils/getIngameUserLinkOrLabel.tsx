@@ -7,7 +7,7 @@ import EntireGame from "../../common/EntireGame";
 function banUser(user: User, entireGame: EntireGame): void {
   if (
     !window.confirm(
-      "Are you sure you want to ban '" + user.name + "' from your game?",
+      "您确定要将 '" + user.name + "' 从游戏中封禁吗？",
     )
   ) {
     return;

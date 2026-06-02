@@ -109,7 +109,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
                         </Col>
                       )}
                       <Col xs="auto" style={{ width: "100px" }}>
-                        <b>{this.randomHouses ? "Seat " + (i + 1) : h.name}</b>
+                        <b>{this.randomHouses ? "座位 " + (i + 1) : h.name}</b>
                       </Col>
                       <Col
                         className={classNames({
@@ -216,14 +216,14 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
                             overlay={
                               <Tooltip id="start-game">
                                 {this.readyCheckOngoing
-                                  ? "Ready check is ongoing"
+                                  ? "准备确认进行中"
                                   : canStartGameReason == "not-enough-players"
-                                    ? "More players must join to be able to start the game."
+                                    ? "需要更多玩家加入才能开始游戏。"
                                     : canStartGameReason ==
                                         "targaryen-must-be-a-player-controlled-house"
-                                      ? "House Targaryen must be chosen by a player"
+                                      ? "坦格利安家族必须由玩家选择"
                                       : canStartGameReason == "not-owner"
-                                        ? "Only the owner of the game can start it"
+                                        ? "只有游戏创建者可以开始游戏"
                                         : null}
                               </Tooltip>
                             }
@@ -233,9 +233,9 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
                         )}
                       >
                         {this.lobby.settings.pbem ? (
-                          <span>Start</span>
+                          <span>开始</span>
                         ) : (
-                          <span>Launch Ready Check to start the game</span>
+                          <span>发起准备确认以开始游戏</span>
                         )}
                       </ConditionalWrap>
                     </Button>
@@ -254,9 +254,9 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
                             overlay={
                               <Tooltip id="start-game">
                                 {this.readyCheckOngoing
-                                  ? "Ready check is ongoing"
+                                  ? "准备确认进行中"
                                   : canCancelGameReason == "not-owner"
-                                    ? "Only the owner of the game can cancel it"
+                                    ? "只有游戏创建者可以取消游戏"
                                     : null}
                               </Tooltip>
                             }
@@ -265,7 +265,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
                           </OverlayTrigger>
                         )}
                       >
-                        <>Cancel</>
+                        <>取消</>
                       </ConditionalWrap>
                     </Button>
                   </Col>
@@ -281,7 +281,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
                       <OverlayTrigger
                         overlay={
                           <Tooltip id="mute-tooltip">
-                            {this.props.gameClient.muted ? "Unmute" : "Mute"}
+                            {this.props.gameClient.muted ? "取消静音" : "静音"}
                           </Tooltip>
                         }
                       >
@@ -377,7 +377,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
             </Tooltip>
           }
           placeHolder={
-            isOwner ? "Set password" : "Enter the password to unlock the game"
+            isOwner ? "设置密码" : "输入密码以解锁游戏"
           }
           width={300}
         />

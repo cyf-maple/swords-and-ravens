@@ -42,7 +42,7 @@ export default class ScoreSpecialObjectivesComponent extends Component<GameState
     }
 
     choose(score: boolean): void {
-        if (score == false && !window.confirm("Are you sure not to score your Special Objective card?")) {
+        if (score == false && !window.confirm("您确定不评分您的特殊目标卡吗？")) {
             return;
         }
 

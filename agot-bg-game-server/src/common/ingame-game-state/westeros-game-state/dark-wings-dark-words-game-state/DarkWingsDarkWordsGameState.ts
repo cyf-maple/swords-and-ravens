@@ -21,11 +21,11 @@ export default class DarkWingsDarkWordsGameState extends GameState<WesterosGameS
 
     firstStart(): void {
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(this.game.ravenHolder,
-            "The holder of the Messenger Raven token can choose between Clash of Kings, Game of Thrones, or nothing at all.",
+            "信使乌鸦令牌的持有者可以选择诸王的冲突、权力的游戏，或什么都不做。",
             [
-                "Clash of Kings",
-                "Game of Thrones",
-                "Nothing"
+                "诸王的冲突",
+                "权力的游戏",
+                "无"
             ]
         );
     }

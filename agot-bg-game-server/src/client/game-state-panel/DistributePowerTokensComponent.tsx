@@ -113,7 +113,7 @@ export default class ResolveTiesComponent extends Component<GameStateComponentPr
 
     submit(): void {
         if (this.availablePowerTokensForDistribution > 0) {
-            if (!window.confirm("You haven't distributed all your Power tokens yet. Continue anyway?")) {
+            if (!window.confirm("您尚未分配所有权力令牌，确定继续？")) {
                 return;
             }
         }

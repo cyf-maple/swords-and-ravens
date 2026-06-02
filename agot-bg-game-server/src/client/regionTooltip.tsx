@@ -16,13 +16,13 @@ export function renderRegionTooltip(region: Region): OverlayChildren {
 
     return <Tooltip id={`region-${region.id}-details`} className="tooltip-w-100">
         <div className="text-center">
-            <b>{region.name}</b>{controller && (<small> of <b>{controller.name}</b></small>)}
-            {region.castleLevel > 0 && <><br/>{region.castleLevel == 1 ? "Castle" : "Stronghold"}</>}
+            <b>{region.name}</b>{controller && (<small> 归属 <b>{controller.name}</b></small>)}
+            {region.castleLevel > 0 && <><br/>{region.castleLevel == 1 ? "城堡" : "要塞"}</>}
             {region.superControlPowerToken && region.superControlPowerToken == controller
             ? <>
-                <br/>Capital{region.garrison > 0 && <>&nbsp;with&nbsp;Garrison&nbsp;of&nbsp;<b>{region.garrison}</b></>}
+                <br/>首都{region.garrison > 0 && <>&nbsp;驻军&nbsp;<b>{region.garrison}</b></>}
             </>
-            : region.garrison > 0 && <><br/>{!controller ? "Neutral\xa0force" : "Garrison"}&nbsp;of&nbsp;<b>{region.garrison}</b></>
+            : region.garrison > 0 && <><br/>{!controller ? "中立\xa0势力" : "驻军"}&nbsp;<b>{region.garrison}</b></>
             }
             <div className="d-flex flex-row justify-content-center mt-2">
                 {_.range(0, region.supplyIcons).map((_, i) => {

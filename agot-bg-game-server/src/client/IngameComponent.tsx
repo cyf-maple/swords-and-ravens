@@ -152,19 +152,19 @@ export default class IngameComponent extends Component<IngameComponentProps> {
     }
     return [
       {
-        name: "Iron Throne",
+        name: "铁王座",
         trackToShow: influenceTracks[0],
         realTrack: this.game.influenceTracks[0],
         stars: false,
       },
       {
-        name: "Fiefdoms",
+        name: "封邑",
         trackToShow: influenceTracks[1],
         realTrack: this.game.influenceTracks[1],
         stars: false,
       },
       {
-        name: "King's Court",
+        name: "国王宫廷",
         trackToShow: influenceTracks[2],
         realTrack: this.game.influenceTracks[2],
         stars: true,
@@ -385,7 +385,7 @@ export default class IngameComponent extends Component<IngameComponentProps> {
             placement="auto"
             overlay={
               <Tooltip id="mute-tooltip">
-                {this.gameClient.muted ? "Unmute" : "Mute"}
+                {this.gameClient.muted ? "取消静音" : "静音"}
               </Tooltip>
             }
           >
@@ -677,23 +677,23 @@ export default class IngameComponent extends Component<IngameComponentProps> {
                     overlay={
                       <Tooltip id="cancel-game-vote-tooltip">
                         {canLaunchCancelGameVote
-                          ? "Launch a vote to cancel the game"
+                          ? "发起投票取消游戏"
                           : canLaunchCancelGameVoteReason ==
                               "only-players-can-vote"
-                            ? "Only participating players can vote"
+                            ? "只有参与玩家可以投票"
                             : canLaunchCancelGameVoteReason ==
                                 "already-existing"
-                              ? "A vote to cancel the game is already ongoing"
+                              ? "已有取消游戏的投票进行中"
                               : canLaunchCancelGameVoteReason ==
                                   "already-cancelled"
-                                ? "Game has already been cancelled"
+                                ? "游戏已被取消"
                                 : canLaunchCancelGameVoteReason ==
                                     "already-ended"
-                                  ? "Game has already ended"
+                                  ? "游戏已结束"
                                   : canLaunchCancelGameVoteReason ==
                                       "forbidden-in-tournament-mode"
-                                    ? "Canceling games is not allowed in tournaments"
-                                    : "Vote not possible"}
+                                    ? "锦标赛模式不允许取消游戏"
+                                    : "无法发起投票"}
                       </Tooltip>
                     }
                   >
@@ -713,28 +713,28 @@ export default class IngameComponent extends Component<IngameComponentProps> {
                     overlay={
                       <Tooltip id="end-game-vote-tooltip">
                         {canLaunchEndGameVote
-                          ? "Launch a vote to end the game after the current round"
+                          ? "发起投票在本轮结束后终止游戏"
                           : canLaunchEndGameVoteReason == "game-paused"
-                            ? "The game must be resumed first"
+                            ? "须先恢复游戏"
                             : canLaunchEndGameVoteReason ==
                                 "only-players-can-vote"
-                              ? "Only participating players can vote"
+                              ? "只有参与玩家可以投票"
                               : canLaunchEndGameVoteReason ==
                                   "already-last-turn"
-                                ? "It is already the last round"
+                                ? "当前已是最后一轮"
                                 : canLaunchEndGameVoteReason ==
                                     "already-existing"
-                                  ? "A vote to end the game is already ongoing"
+                                  ? "已有终止游戏的投票进行中"
                                   : canLaunchEndGameVoteReason ==
                                       "already-cancelled"
-                                    ? "Game has already been cancelled"
+                                    ? "游戏已被取消"
                                     : canLaunchEndGameVoteReason ==
                                         "already-ended"
-                                      ? "Game has already ended"
+                                      ? "游戏已结束"
                                       : canLaunchEndGameVoteReason ==
                                           "forbidden-in-tournament-mode"
-                                        ? "Early end is not allowed in tournaments"
-                                        : "Vote not possible"}
+                                        ? "锦标赛模式不允许提前结束游戏"
+                                        : "无法发起投票"}
                       </Tooltip>
                     }
                   >
@@ -755,20 +755,20 @@ export default class IngameComponent extends Component<IngameComponentProps> {
                       overlay={
                         <Tooltip id="pause-game-vote-tooltip">
                           {canLaunchPauseGameVote
-                            ? "Launch a vote to pause the game"
+                            ? "发起投票暂停游戏"
                             : canLaunchPauseGameVoteReason ==
                                 "only-players-can-vote"
-                              ? "Only participating players can vote"
+                              ? "只有参与玩家可以投票"
                               : canLaunchPauseGameVoteReason ==
                                   "already-existing"
-                                ? "A vote to pause the game is already ongoing"
+                                ? "已有暂停游戏的投票进行中"
                                 : canLaunchPauseGameVoteReason ==
                                     "already-cancelled"
-                                  ? "Game has already been cancelled"
+                                  ? "游戏已被取消"
                                   : canLaunchPauseGameVoteReason ==
                                       "already-ended"
-                                    ? "Game has already ended"
-                                    : "Vote not possible"}
+                                    ? "游戏已结束"
+                                    : "无法发起投票"}
                         </Tooltip>
                       }
                     >
@@ -790,20 +790,20 @@ export default class IngameComponent extends Component<IngameComponentProps> {
                       overlay={
                         <Tooltip id="resume-game-vote-tooltip">
                           {canLaunchResumeGameVote
-                            ? "Launch a vote to resume the game"
+                            ? "发起投票恢复游戏"
                             : canLaunchResumeGameVoteReason ==
                                 "only-players-can-vote"
-                              ? "Only participating players can vote"
+                              ? "只有参与玩家可以投票"
                               : canLaunchResumeGameVoteReason ==
                                   "already-existing"
-                                ? "A vote to resume the game is already ongoing"
+                                ? "已有恢复游戏的投票进行中"
                                 : canLaunchResumeGameVoteReason ==
                                     "already-cancelled"
-                                  ? "Game has already been cancelled"
+                                  ? "游戏已被取消"
                                   : canLaunchResumeGameVoteReason ==
                                       "already-ended"
-                                    ? "Game has already ended"
-                                    : "Vote not possible"}
+                                    ? "游戏已结束"
+                                    : "无法发起投票"}
                         </Tooltip>
                       }
                     >
@@ -825,35 +825,35 @@ export default class IngameComponent extends Component<IngameComponentProps> {
                       overlay={
                         <Tooltip id="extend-clocks-vote-tooltip">
                           {canLaunchExtendPlayerClocksVote
-                            ? "Launch a vote to extend all player clocks by 15 minutes"
+                            ? "发起投票将所有玩家时钟延长15分钟"
                             : canLaunchExtendPlayerClocksVoteReason ==
                                 "game-paused"
-                              ? "The game must be resumed first"
+                              ? "须先恢复游戏"
                               : canLaunchExtendPlayerClocksVoteReason ==
                                   "only-players-can-vote"
-                                ? "Only participating players can vote"
+                                ? "只有参与玩家可以投票"
                                 : canLaunchExtendPlayerClocksVoteReason ==
                                     "already-existing"
-                                  ? "A vote to extend all clocks is already ongoing"
+                                  ? "已有延长时钟的投票进行中"
                                   : canLaunchExtendPlayerClocksVoteReason ==
                                       "already-extended"
-                                    ? "Player clocks have already been extended"
+                                    ? "玩家时钟已被延长"
                                     : canLaunchExtendPlayerClocksVoteReason ==
                                         "max-vote-count-reached"
-                                      ? "The maximum amount of votes was reached"
+                                      ? "已达最大投票次数"
                                       : canLaunchExtendPlayerClocksVoteReason ==
                                           "already-cancelled"
-                                        ? "Game has already been cancelled"
+                                        ? "游戏已被取消"
                                         : canLaunchExtendPlayerClocksVoteReason ==
                                             "already-ended"
-                                          ? "Game has already ended"
+                                          ? "游戏已结束"
                                           : canLaunchExtendPlayerClocksVoteReason ==
                                               "forbidden-in-tournament-mode"
-                                            ? "Extending player clocks is not allowed in tournaments"
+                                            ? "锦标赛模式不允许延长玩家时钟"
                                             : canLaunchExtendPlayerClocksVoteReason ==
                                                 "forbidden-by-host"
-                                              ? "Extension of player clocks was deactivated by the game host"
-                                              : "Vote not possible"}
+                                              ? "游戏主机已停用时钟延长功能"
+                                              : "无法发起投票"}
                         </Tooltip>
                       }
                     >
@@ -933,7 +933,7 @@ export default class IngameComponent extends Component<IngameComponentProps> {
     return (
       <div>
         <h5 className="text-center mb-2">
-          {highestBidder ? "Night's watch victory" : "Wildling victory"}
+          {highestBidder ? "守夜人胜利" : "野人胜利"}
         </h5>
         <div className="d-flex justify-content-center">
           <WildlingCardComponent cardType={wildlingCard} />

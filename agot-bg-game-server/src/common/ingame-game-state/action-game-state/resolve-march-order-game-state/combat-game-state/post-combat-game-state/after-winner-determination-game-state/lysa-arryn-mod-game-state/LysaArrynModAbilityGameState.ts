@@ -36,7 +36,7 @@ export default class LysaArrynModAbilityGameState extends GameState<
             .firstStart(
                 house,
                 "",
-                ["Return Lysa Arryn to hand", "Ignore"]
+                ["将莱莎·艾林归还手牌", "忽略"]
             );
     }
 

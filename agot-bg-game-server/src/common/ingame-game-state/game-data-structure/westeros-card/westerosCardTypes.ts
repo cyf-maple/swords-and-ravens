@@ -36,209 +36,209 @@ import DenseFogWesterosCardType from "./DenseFogWesterosCardType";
 
 export const lastDaysOfSummer = new LastDaysOfSummerWesterosCardType(
   "last-days-of-summer",
-  "Last\xa0Days\xa0of\xa0Summer",
-  "Nothing happens.",
-  "Nothing\xa0happens",
+  "夏日\xa0最后\xa0时光",
+  "无事发生。",
+  "无事\xa0发生",
   2,
 );
 export const winterIsComing = new WinterIsComingWesterosCardType(
   "winter-is-coming",
-  "Winter\xa0is\xa0Coming",
-  "Immediately shuffle this deck. Then draw and resolve a new card.",
-  "Reshuffle\xa0deck",
+  "凛冬\xa0将至",
+  "立即洗牌。然后抽取并处理新卡。",
+  "重新\xa0洗牌",
 );
 
 export const supply = new SupplyWesterosCardType(
   "supply",
-  "Supply",
-  "Adjust\xa0Supply\xa0track. Reconcile armies.",
+  "补给",
+  "调整\xa0补给\xa0轨道。协调军队。",
   "",
 );
 export const gameOfThrones = new GameOfThronesWesterosCardType(
   "game-of-thrones",
-  "Game\xa0of\xa0Thrones",
-  "Each house gains Power\xa0tokens for each controlled crown icons and ports.",
-  "Gain\xa0PT",
+  "权力\xa0的\xa0游戏",
+  "每个家族获得其控制区域的王冠图标和港口对应的权力\xa0令牌。",
+  "获得\xa0权力令牌",
 );
 export const mustering = new MusteringWesterosCardType(
   "mustering",
-  "Mustering",
-  "Recruit new units in strongholds and castles.",
+  "征兵",
+  "在要塞和城堡中征召新单位。",
   "",
 );
 export const aThroneOfBlades = new AThroneOfBladesWesterosCardType(
   "a-throne-of-blades",
-  "A\xa0Throne\xa0of\xa0Blades",
-  "The holder of the Iron Throne token chooses whether a) everyone updates their Supply then reconciles armies b) everyone muster units, or c) this card has no effect.",
-  "IT\xa0decides",
+  "刀锋\xa0王座",
+  "铁王座令牌持有者选择：a) 所有人更新补给后协调军队，b) 所有人征召单位，或 c) 此卡无效果。",
+  "铁王座\xa0决定",
   2,
 );
 
 export const aFeastForCrowsMustering =
   new AFeastForCrowsMusteringWesterosCardType(
     "mustering-affc",
-    "Mustering",
-    "Recruit new units in Strongholds and Castles.",
+    "征兵",
+    "在要塞和城堡中征召新单位。",
     "",
     2,
   );
 export const rallyTheMen = new RallyTheMenWesterosCardType(
   "rally-the-men",
-  "Rally\xa0the\xa0Men",
-  "In turn order, players muster new units in every one of their areas containing a Castle.",
-  "Muster in Castles",
+  "聚合\xa0众人",
+  "按回合顺序，玩家在其每个含城堡的区域征召新单位。",
+  "在城堡\xa0征召",
   2,
 );
 export const burdenOfPower = new TheBurdenOfPowerWesterosCardType(
   "the-burden-of-power",
-  "The\xa0Burden\xa0of\xa0Power",
-  "The holder of the Iron Throne token chooses whether a) the Wildling track is reduced to the \x220\x22 position, or b) everyone musters units in Strongholds and Castles",
-  "IT\xa0decides",
+  "权力\xa0的\xa0重负",
+  "铁王座令牌持有者选择：a) 野人轨道降至'0'位置，或 b) 所有人在要塞和城堡中征召单位",
+  "铁王座\xa0决定",
 );
 export const famine = new FamineWesterosCardType(
   "famine",
-  "Famine",
-  "Each player is reduced one position on the Supply track and then, in turn order, reconciles armies.",
-  "Supply -1",
+  "饥荒",
+  "每位玩家在补给轨道上降低一格，然后按回合顺序协调军队。",
+  "补给\xa0-1",
   2,
 );
 export const ironbornRaid = new IronbornRaidWesterosCardType(
   "ironborn-raid",
-  "Ironborn Raid",
-  "Each player with at least 2 scored Objective cards in his play area is reduced one position on the Victory track.",
-  "VP -1",
+  "铁生人\xa0突袭",
+  "每位拥有至少2张已得分目标卡的玩家在胜利轨道上降低一格。",
+  "胜利点\xa0-1",
   2,
 );
 export const shiftingAmbitions = new ShiftingAmbitionsWesterosCardType(
   "shifting-ambitions",
-  "Shifting Ambitions",
-  "Each player chooses 1 Objective card from his hand and places it facedown in a common area. Shuffle the facedown cards and flip them faceup. Then, in turn order, each player chooses 1 of these cards and places it into his hand.",
-  "Exchange objectives",
+  "野心\xa0转移",
+  "每位玩家从手中选1张目标卡扣放在公共区域。洗混后翻开，然后按回合顺序每位玩家选1张放入手中。",
+  "交换\xa0目标卡",
   2,
 );
 export const newInformation = new NewInformationWesterosCardType(
   "new-information",
-  "New Information",
-  "In turn order, each player draws one Objective card. Then each player chooses one Objective card in his hand and shuffles it back into the objective deck.",
-  "New objective",
+  "新\xa0情报",
+  "按回合顺序，每位玩家抽1张目标卡。然后每位玩家选1张手中的目标卡洗回目标牌堆。",
+  "新目标\xa0卡",
   2,
 );
 
 export const clashOfKings = new ClashOfKingsWesterosCardType(
   "clash-of-kings",
-  "Clash\xa0of\xa0Kings",
-  "Bid on the three Influence tracks.",
-  "Bid\xa0for\xa0tracks",
+  "诸王\xa0的\xa0冲突",
+  "在三条影响力轨道上进行竞价。",
+  "竞价\xa0轨道",
 );
 export const darkWingsDarkWords = new DarkWingDarkWordsWesterosCardType(
   "dark-wings-dark-words",
-  "Dark\xa0Wings,\xa0Dark\xa0Words",
-  "The holder of the Messenger Raven token chooses whether a) everyone bids on the  three Influence tracks b) everyone collects one Power\xa0token for every power icon present in areas they control, or c) this card has no effect.",
-  "Raven\xa0decides",
+  "黑翼，\xa0黑字",
+  "信使乌鸦令牌持有者选择：a) 所有人在三条影响力轨道上竞价，b) 所有人从其控制区域的权力图标获得权力\xa0令牌，或 c) 此卡无效果。",
+  "乌鸦\xa0决定",
   2,
 );
 
 export const feastForCrows = new FeastForCrowsWesterosCardType(
   "feast-for-crows",
-  "Feast\xa0for\xa0Crows",
-  "Consolidate Power Orders cannot be played during this Planning Phase.",
-  "No\xa0CP",
+  "乌鸦\xa0的\xa0盛宴",
+  "此规划阶段禁止使用巩固权力令牌。",
+  "禁止\xa0巩固权力",
   2,
 );
 export const seaOfStorms = new SeaOfStormsWesterosCardType(
   "sea-of-storms",
-  "Sea\xa0of\xa0Storms",
-  "Raid Orders cannot be played during this Planning Phase.",
-  "No\xa0raids",
+  "风暴\xa0之海",
+  "此规划阶段禁止使用突袭令牌。",
+  "禁止\xa0突袭",
   2,
 );
 export const webOfLies = new WebOfLiesWesterosCardType(
   "web-of-lies",
-  "Web\xa0of\xa0Lies",
-  "Support Orders cannot be played during this Planning Phase.",
-  "No\xa0support",
+  "谎言\xa0之网",
+  "此规划阶段禁止使用支援令牌。",
+  "禁止\xa0支援",
   2,
 );
 export const stormOfSwords = new StormOfSwordsWesterosCardType(
   "storm-of-swords",
-  "Storm\xa0of\xa0Swords",
-  "Defense Orders cannot be played during this Planning Phase.",
-  "No\xa0defense",
+  "剑刃\xa0风暴",
+  "此规划阶段禁止使用防御令牌。",
+  "禁止\xa0防御",
   2,
 );
 export const rainsOfAutumn = new RainsOfAutumnWesterosCardType(
   "rains-of-autumn",
-  "Rains\xa0of\xa0Autumn",
-  "March +1 Orders cannot be played this Planning Phase.",
-  "No\xa0M+1",
+  "秋\xa0之\xa0雨",
+  "此规划阶段禁止使用进军+1令牌。",
+  "禁止\xa0进军+1",
   2,
 );
 export const putToTheSword = new PutToTheSwordWesterosCardType(
   "put-to-the-sword",
-  "Put\xa0to\xa0the\xa0Sword",
-  "The holder of the Valyrian Steel Blade chooses one of the following conditions for this Planning Phase: a) Defense Orders cannot be played b) March +1 Orders cannot be played, or c) no restrictions.",
-  "VSB\xa0decides",
+  "刀下\xa0留情",
+  "瓦雷利亚钢剑持有者为此规划阶段选择以下条件之一：a) 禁止防御令牌，b) 禁止进军+1令牌，或 c) 无限制。",
+  "钢剑\xa0决定",
 );
 export const wildlingsAttack = new WildlingsAttackWesterosCardType(
   "wildlings-attack",
-  "Wildlings\xa0Attack",
-  "The wildlings attack Westeros.",
+  "野人\xa0攻击",
+  "野人攻击韦斯特洛。",
   "",
 );
 export const denseFog = new DenseFogWesterosCardType(
   "dense-fog",
-  "Dense\xa0Fog",
-  "Visibility distance is reduced by one this round.",
+  "浓雾",
+  "本回合能见度降低一格。",
   "",
   2,
 );
 
 export const domesticDisputes = new DomesticDisputesWesterosCardType(
   "domestic-disputes",
-  "Domestic\xa0Disputes",
-  "The Targaryen player may discard 1 Power\xa0token to choose up to 4 other houses. Place 1 loyalty\xa0token on the home areas of those houses.",
-  "Loyalty\xa0tokens in home areas",
+  "国内\xa0争端",
+  "坦格利安玩家可放弃1枚权力\xa0令牌，选择最多4个其他家族，在其本家区域各放置1枚忠诚\xa0令牌。",
+  "在本家区域\xa0放置忠诚令牌",
   0,
   ["storms-end"],
 );
 export const emptyPromises = new EmptyPromisesWesterosCardType(
   "empty-promises",
-  "Empty\xa0Promises",
-  "The Targaryen player may discard 1 Power\xa0token to place a loyalty\xa0token on either: The Mountains of the Moon or Moat Cailin.",
-  "Place loyalty\xa0tokens",
+  "空头\xa0承诺",
+  "坦格利安玩家可放弃1枚权力\xa0令牌，在月亮山脉或护城河要塞之一放置忠诚\xa0令牌。",
+  "放置\xa0忠诚令牌",
   0,
   ["the-stony-shore"],
   ["the-mountains-of-the-moon", "moat-cailin"],
 );
 export const fireMadeFlesh = new FireMadeFleshWesterosCardType(
   "fire-made-flesh",
-  "Fire\xa0Made\xa0Flesh",
-  "The Targaryen player may either: a) destroy one Dragon to move any dragon strength token from the round track to the dragon strength box or b) place a destroyed Dragon in their home area (if able) or c) do nothing.",
-  "Increase dragon strength or regain dragon",
+  "血肉\xa0之火",
+  "坦格利安玩家可选择：a) 消灭一条龙以将任一回合轨道上的龙力量令牌移至龙力量格，b) 将一条被消灭的龙放回本家区域（如可），或 c) 无行动。",
+  "增加龙力\xa0或夺回龙",
   0,
   ["the-reach"],
 );
 export const playingWithFire = new PlayingWithFireWesterosCardType(
   "playing-with-fire",
-  "Playing\xa0With\xa0Fire",
-  "The Targaryen player may discard 1 Power\xa0token to choose 1 uncontrolled land area and 1 other player. Place 1 loyalty\xa0token and 1 unit from the chosen player (of their choice) in the chosen area.",
-  "Place loyalty\xa0token in an uncontrolled area",
+  "玩火",
+  "坦格利安玩家可放弃1枚权力\xa0令牌，选择1个无人控制的陆地区域和1个其他玩家。在该区域放置1枚忠诚\xa0令牌和所选玩家自选的1个单位。",
+  "在无人控制区域\xa0放置忠诚令牌",
   0,
   ["riverrun", "the-arbor"],
 );
 export const scatteringDissent = new ScatteringDissentWesterosCardType(
   "scattering-dissent",
-  "Scattering\xa0Dissent",
-  "In reverse turn order, each player moves a loyalty\xa0token to an adjacent area (if able). The Targaryen player may cancel each movement as it happens by discarding 1 Power\xa0token.",
-  "Move loyalty\xa0tokens in reverse order",
+  "驱散\xa0异见",
+  "按逆回合顺序，每位玩家将1枚忠诚\xa0令牌移至相邻区域（如可）。坦格利安玩家可放弃1枚权力\xa0令牌取消每次移动。",
+  "逆序\xa0移动忠诚令牌",
   0,
   ["karhold", "oldtown"],
 );
 export const southronAmbitions = new SouthronAmbitionsWesterosCardType(
   "southron-ambitions",
-  "Southron\xa0Ambitions",
-  "The Targaryen player may discard 1 Power\xa0token to place a loyalty\xa0token on either: Blackwater or The Boneway",
-  "Place loyalty\xa0tokens",
+  "南方\xa0野心",
+  "坦格利安玩家可放弃1枚权力\xa0令牌，在黑水湾或龙骨之路之一放置忠诚\xa0令牌。",
+  "放置\xa0忠诚令牌",
   0,
   ["searoad-marches", "dornish-marches"],
   ["blackwater", "the-boneway"],
@@ -246,33 +246,33 @@ export const southronAmbitions = new SouthronAmbitionsWesterosCardType(
 export const strongholdsOfResistance =
   new StrongholdsOfResistanceWesterosCardType(
     "strongholds-of-resistance",
-    "Strongholds\xa0of\xa0Resistance",
-    "The Targaryen player may discard 1 Power\xa0token to place a loyalty\xa0token on either: Harrenhal or White Harbor",
-    "Place loyalty\xa0tokens",
+    "抵抗\xa0要塞",
+    "坦格利安玩家可放弃1枚权力\xa0令牌，在哈伦堡或白港之一放置忠诚\xa0令牌。",
+    "放置\xa0忠诚令牌",
     0,
     ["seagard"],
     ["harrenhal", "white-harbor"],
   );
 export const theLongPlan = new TheLongPlanWesterosCardType(
   "the-long-plan",
-  "The\xa0Long\xa0Plan",
-  "The Targaryen player may discard 1 Power\xa0token to choose 1 other player. The chosen player places 1 loyalty\xa0token in 2 different land areas.",
-  "Other player places 2 loyalty\xa0tokens",
+  "长远\xa0谋略",
+  "坦格利安玩家可放弃1枚权力\xa0令牌，选择1个其他玩家。所选玩家在2个不同陆地区域各放置1枚忠诚\xa0令牌。",
+  "其他玩家\xa0放置2枚忠诚令牌",
   0,
   ["castle-black", "yronwood"],
 );
 export const wateringTheSeed = new WateringTheSeedWesterosCardType(
   "watering-the-seed",
-  "Watering\xa0the\xa0Seed",
-  "The Targaryen player may discard Power\xa0tokens equal to their current position on the victory track to place 1 loyalty\xa0token on 2 different land areas they do not control and that are adjacent to a river.",
-  "Place loyalty\xa0tokens adjacent to a river",
+  "浇灌\xa0种子",
+  "坦格利安玩家可放弃与其胜利轨道当前位置等量的权力\xa0令牌，在其未控制且毗邻河流的2个不同陆地区域各放置1枚忠诚\xa0令牌。",
+  "在河流旁\xa0放置忠诚令牌",
   0,
 );
 export const wordSpreadsQuickly = new WordSpreadsQuicklyWesterosCardType(
   "word-spreads-quickly",
-  "Word\xa0Spreads\xa0Quickly",
-  "In turn order, each player moves a loyalty\xa0token to an adjacent area (if able). The Targaryen player may cancel each movement as it happens by discarding 2 Power\xa0tokens.",
-  "Move loyalty\xa0tokens in turn order",
+  "流言\xa0四散",
+  "按回合顺序，每位玩家将1枚忠诚\xa0令牌移至相邻区域（如可）。坦格利安玩家可放弃2枚权力\xa0令牌取消每次移动。",
+  "顺序\xa0移动忠诚令牌",
   0,
   ["crackclaw-point", "three-towers"],
 );

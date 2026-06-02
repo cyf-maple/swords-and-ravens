@@ -27,21 +27,18 @@ export default class ResolveRetreatComponent extends Component<GameStateComponen
                 {this.props.gameState.childGameState instanceof SelectRegionGameState ? (
                     <>
                         <Col xs={12} className="text-center">
-                            House <b>{this.props.gameState.childGameState.house.name}</b> must choose the retreat location
-                            of the defeated army.
+                            <b>{this.props.gameState.childGameState.house.name}</b>家族必须为败军选择撤退地点。
                         </Col>
                         {unitCountToBeDestroyed > 0 && this.selectRegionComponent && this.selectRegionComponent.selectedRegion && (
                             <Col xs={12} className="text-center">
-                                <b>{unitCountToBeDestroyed}</b> unit{unitCountToBeDestroyed > 1 ? "s" : ""} must
-                                be destroyed if you retreat to <b>{this.selectRegionComponent.selectedRegion.name}</b>.
+                                撤退至 <b>{this.selectRegionComponent.selectedRegion.name}</b> 将摧毁 <b>{unitCountToBeDestroyed}</b> 支单位。
                             </Col>
                         )}
                     </>
                 ) : this.props.gameState.childGameState instanceof SelectUnitsGameState ? (
                     <Col xs={12} className="text-center">
-                        House <b>{this.props.gameState.childGameState.house.name}</b> must
-                        choose <b>{this.props.gameState.childGameState.count}</b> unit{this.props.gameState.childGameState.count > 1 ? "s" : ""} as
-                        casualties, for remaining units to retreat to <b>{this.props.gameState.retreatRegion?.name ?? "Unknown"}</b>.
+                        <b>{this.props.gameState.childGameState.house.name}</b>家族必须选择
+                        <b>{this.props.gameState.childGameState.count}</b>支单位作为伤亡，剩余单位撤退至 <b>{this.props.gameState.retreatRegion?.name ?? "未知"}</b>。
                     </Col>
                 ) : null}
                 {renderChildGameState(this.props, [

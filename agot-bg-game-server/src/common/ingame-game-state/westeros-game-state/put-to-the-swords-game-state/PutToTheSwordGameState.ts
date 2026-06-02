@@ -20,8 +20,8 @@ export default class PutToTheSwordGameState extends GameState<WesterosGameState,
     firstStart(): void {
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
             this.game.valyrianSteelBladeHolder,
-            "The holder of the Valyrian Steel Blade can choose between No March +1 Orders, no Defense Orders, or no restrictions.",
-            ["No March +1 Orders", "No Defense Orders", "No restrictions"]
+            "瓦雷利亚钢剑的持有者可以选择禁止进军+1令牌、禁止防御令牌，或无限制。",
+            ["禁止进军+1令牌", "禁止防御令牌", "无限制"]
         );
     }
 

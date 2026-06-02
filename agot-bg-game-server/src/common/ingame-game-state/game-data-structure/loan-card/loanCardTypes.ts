@@ -15,83 +15,75 @@ import VanguardCavalryLoanCardType from "./VanguardCavalryLoanCardType";
 
 export const customsOfficer = new CustomsOfficerLoanCardType(
   "customs-officer",
-  "Customs Officer",
-  "Gain 10 Power tokens.",
+  "海关官员",
+  "获得10枚权力令牌。",
 );
 
 export const expertArtificer = new ExpertArtificerLoanCardType(
   "expert-artificer",
-  "Expert Artificer",
-  "Choose any land area and place a power improvement there.\n" +
-    "Then, gain 8 Power tokens.",
+  "能工巧匠",
+  "选择任意陆地区域并在那里放置一个权力改进。\n然后获得8枚权力令牌。",
 );
 
 export const fullHost = new FullHostLoanCardType(
   "full-host",
-  "Full Host",
-  "Place a Footman, a Knight, a Siege Engine and a Ship in areas you control\n" +
-    "or already have units.",
+  "满编部队",
+  "在你控制或已有单位的区域放置一名步兵、一名骑士、一台攻城器械和一艘舰船。",
 );
 
 export const loyalMaester = new LoyalMaesterLoanCardType(
   "loyal-maester",
-  "Loyal Maester",
-  "Choose any two land areas and place one supply improvement on each.",
+  "忠诚学士",
+  "选择任意两个陆地区域，在每个区域放置一个补给改进。",
 );
 
 export const masterAtArms = new MasterAtArmsLoanCardType(
   "master-at-arms",
-  "Master-at-Arms",
-  "Choose any two areas that contain a castle.\n" +
-    "Improve those castles to strongholds.",
+  "武术总管",
+  "选择任意两个含城堡的区域。\n将这些城堡升级为要塞。",
 );
 
 export const pyromancer = new PyromancerLoanCardType(
   "pyromancer",
-  "Pyromancer",
-  "Choose any area that contains a castle and degrade it.\n" +
-    "Then place either a power improvement or a supply improvement in that area.",
+  "野火术士",
+  "选择任意一个含城堡的区域并降级该城堡。\n然后在该区域放置一个权力改进或补给改进。",
 );
 
 export const savvySteward = new SavvyStewardLoanCardType(
   "savvy-steward",
-  "Savvy Steward",
-  "Choose any land area and place a supply improvement there.\n" +
-    "Then, move up one position on the supply track.",
+  "精明管事",
+  "选择任意陆地区域并在那里放置一个补给改进。\n然后在补给轨道上提升一格。",
 );
 
 export const seaRaiders = new SeaRaidersLoanCardType(
   "sea-raiders",
-  "Sea Raiders",
-  "Place a Footman and 3 Ships in areas you control or already have units.",
+  "海上劫掠者",
+  "在你控制或已有单位的区域放置一名步兵和3艘舰船。",
 );
 
 export const siegeEngineers = new SiegeEngineersLoanCardType(
   "siege-engineers",
-  "Siege Engineers",
-  "Place a Footman and 2 Siege Engines in areas you control or already have units.",
+  "攻城工程师",
+  "在你控制或已有单位的区域放置一名步兵和2台攻城器械。",
 );
 
 export const spymaster = new SpymasterLoanCardType(
   "spymaster",
-  "Spymaster",
-  "Draw the top two cards of any one Westeros deck. After secretly reading them,\n" +
-    "put any number of them on the bottom of the deck in any order\n" +
-    "and the rest on top of the deck in any order.",
+  "谍报长官",
+  "从任意一个韦斯特洛牌组顶部抽取两张牌。秘密查看后，\n以任意顺序将其中任意数量放回牌组底部，\n其余以任意顺序放回牌组顶部。",
 );
 
 export const theFacelessMen = new TheFacelessMenLoanCardType(
   "the-faceless-men",
-  "The Faceless Men",
-  "Destroy one Knight in any one area  and one Footman in any one other area.\n" +
-    "The units may belong to any player or vassal.",
+  "无面者",
+  "在任意一个区域摧毁一名骑士，在另一个区域摧毁一名步兵。\n这些单位可属于任意玩家或附庸。",
   true,
 );
 
 export const vanguardCavalry = new VanguardCavalryLoanCardType(
   "vanguard-cavalry",
-  "Vanguard Cavalry",
-  "Place 3 Knights in areas you control or already have units.",
+  "先锋骑兵",
+  "在你控制或已有单位的区域放置3名骑士。",
 );
 
 const loanCardTypes = new BetterMap<string, LoanCardType>([

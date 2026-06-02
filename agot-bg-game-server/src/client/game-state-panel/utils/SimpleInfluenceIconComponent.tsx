@@ -30,7 +30,7 @@ export default class SimpleInfluenceIconComponent extends Component<SimpleInflue
       <OverlayTrigger
         overlay={
           <Tooltip id="influence-icon">
-            <b>{this.house?.name ?? "Unknown house"}</b>
+            <b>{this.house?.name ?? "未知家族"}</b>
           </Tooltip>
         }
         placement="bottom"

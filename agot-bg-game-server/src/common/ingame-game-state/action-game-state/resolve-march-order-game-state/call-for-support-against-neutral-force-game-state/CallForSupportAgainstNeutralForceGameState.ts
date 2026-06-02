@@ -44,8 +44,8 @@ export default class CallForSupportAgainstNeutralForceGameState extends GameStat
         }
 
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(next.house,
-            `House ${next.house.name} may provide support against the Neutral Force in ${next.region.name}.`,
-            ["Grant support", "Refuse support"]);
+            `${next.house.name}家族可以在${next.region.name}提供支援对抗中立势力。`,
+            ["提供支援", "拒绝支援"]);
     }
 
     getNextHouseToCallForSupport(): { house: House, region: Region } | null {
@@ -96,8 +96,8 @@ export default class CallForSupportAgainstNeutralForceGameState extends GameStat
 
         if (next) {
             this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(next.house,
-                `House ${next.house.name} may provide support against the Neutral Force in ${next.region.name}.`,
-                ["Grant support", "Refuse support"]);
+                `${next.house.name}家族可以在${next.region.name}提供支援对抗中立势力。`,
+                ["提供支援", "拒绝支援"]);
         } else {
             this.parentGameState.onCallForSupportAgainstNeutralForceGameStateEnd(this.houseThatResolvesMarchOrder, this.supportersPerRegion);
         }

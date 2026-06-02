@@ -59,7 +59,7 @@ export default class UserLabel extends Component<UserLabelProps> {
             <OverlayTrigger
               overlay={
                 <Tooltip id={`${this.user.id}-connection-tooltip`}>
-                  {this.user.connected ? "Connected" : "Disconnected"}
+                  {this.user.connected ? "已连接" : "已断开"}
                 </Tooltip>
               }
             >
@@ -233,19 +233,19 @@ export default class UserLabel extends Component<UserLabelProps> {
               overlay={
                 <Tooltip id="replace-player-tooltip">
                   {canLaunchReplacePlayerVoteReason == "already-playing"
-                    ? "You are already playing in this game"
+                    ? "您已在本游戏中"
                     : canLaunchReplacePlayerVoteReason == "ongoing-vote"
-                      ? "A vote is already ongoing"
+                      ? "已有投票进行中"
                       : canLaunchReplacePlayerVoteReason == "game-cancelled"
-                        ? "The game has been cancelled"
+                        ? "游戏已被取消"
                         : canLaunchReplacePlayerVoteReason == "game-ended"
-                          ? "The game has ended"
+                          ? "游戏已结束"
                           : canLaunchReplacePlayerVoteReason == "game-paused"
-                            ? "The game must be resumed first"
+                            ? "须先恢复游戏"
                             : canLaunchReplacePlayerVoteReason ==
                                 "forbidden-in-tournament-mode"
-                              ? "Replacing players is not allowed in tournaments"
-                              : "Vote not possible"}
+                              ? "锦标赛模式不允许替换玩家"
+                              : "无法发起投票"}
                 </Tooltip>
               }
               placement="auto"
@@ -260,7 +260,7 @@ export default class UserLabel extends Component<UserLabelProps> {
               onClick={() => this.onLaunchReplacePlayerVoteClick()}
               disabled={!canLaunchReplacePlayerVote}
             >
-              Offer to replace this player
+              提议替换此玩家
             </NavDropdown.Item>
           </div>
         </ConditionalWrap>
@@ -272,31 +272,31 @@ export default class UserLabel extends Component<UserLabelProps> {
               overlay={
                 <Tooltip id="replace-player-by-vassal-tooltip">
                   {canLaunchReplacePlayerByVassalVoteReason == "ongoing-vote"
-                    ? "A vote is already ongoing"
+                    ? "已有投票进行中"
                     : canLaunchReplacePlayerByVassalVoteReason ==
                         "game-cancelled"
-                      ? "The game has been cancelled"
+                      ? "游戏已被取消"
                       : canLaunchReplacePlayerByVassalVoteReason == "game-ended"
-                        ? "The game has ended"
+                        ? "游戏已结束"
                         : canLaunchReplacePlayerByVassalVoteReason ==
                             "only-players-can-vote"
-                          ? "Only players can vote"
+                          ? "只有玩家可以投票"
                           : canLaunchReplacePlayerByVassalVoteReason ==
                               "game-paused"
-                            ? "The game must be resumed first"
+                            ? "须先恢复游戏"
                             : canLaunchReplacePlayerByVassalVoteReason ==
                                 "min-player-count-reached"
-                              ? "Minimum player count reached"
+                              ? "已达最低玩家数量"
                               : canLaunchReplacePlayerByVassalVoteReason ==
                                   "vassalizing-yourself-is-forbidden"
-                                ? "To avoid abuse you can no longer vassalize yourself"
+                                ? "为防止滥用，您不能再将自己设为附庸"
                                 : canLaunchReplacePlayerByVassalVoteReason ==
                                     "only-possible-when-defeated"
-                                  ? "Vassal replacement is allowed only when the house is considered defeated"
+                                  ? "只有当家族被视为失败时才能替换为附庸"
                                   : canLaunchReplacePlayerByVassalVoteReason ==
                                       "ongoing-draft"
-                                    ? "During draft mode players cannot be replaced by vassals"
-                                    : "Vote not possible"}
+                                    ? "选秀模式下玩家不能被附庸替换"
+                                    : "无法发起投票"}
                 </Tooltip>
               }
               placement="auto"
@@ -311,7 +311,7 @@ export default class UserLabel extends Component<UserLabelProps> {
               onClick={() => this.onLaunchReplacePlayerByVassalVoteClick()}
               disabled={!canLaunchReplacePlayerByVassalVote}
             >
-              Launch a vote to replace this player by a vassal
+              发起投票将此玩家替换为附庸
             </NavDropdown.Item>
           </div>
         </ConditionalWrap>
@@ -323,24 +323,24 @@ export default class UserLabel extends Component<UserLabelProps> {
               overlay={
                 <Tooltip id="swap-houses-tooltip">
                   {canLaunchSwapHousesVoteReason == "ongoing-vote"
-                    ? "A vote is already ongoing"
+                    ? "已有投票进行中"
                     : canLaunchSwapHousesVoteReason == "game-cancelled"
-                      ? "The game has been cancelled"
+                      ? "游戏已被取消"
                       : canLaunchSwapHousesVoteReason == "game-ended"
-                        ? "The game has ended"
+                        ? "游戏已结束"
                         : canLaunchSwapHousesVoteReason ==
                             "only-players-can-vote"
-                          ? "Only players can vote"
+                          ? "只有玩家可以投票"
                           : canLaunchSwapHousesVoteReason ==
                               "cannot-swap-with-yourself"
-                            ? "You cannot swap houses with yourself"
+                            ? "您不能与自己互换家族"
                             : canLaunchSwapHousesVoteReason ==
                                 "secret-objectives-chosen"
-                              ? `You or ${this.player!.user.name} has already chosen their secret objectives`
+                              ? `您或 ${this.player!.user.name} 已选择了秘密目标`
                               : canLaunchSwapHousesVoteReason ==
                                   "forbidden-in-tournament-mode"
-                                ? "Swapping houses is not allowed in tournaments"
-                                : "Vote not possible"}
+                                ? "锦标赛模式不允许互换家族"
+                                : "无法发起投票"}
                 </Tooltip>
               }
               placement="auto"
@@ -355,7 +355,7 @@ export default class UserLabel extends Component<UserLabelProps> {
               onClick={() => this.onLaunchSwapHousesVoteClick()}
               disabled={!canLaunchSwapHousesVote}
             >
-              Launch a vote to swap houses with this player
+              发起投票与此玩家互换家族
             </NavDropdown.Item>
           </div>
         </ConditionalWrap>
@@ -367,18 +367,18 @@ export default class UserLabel extends Component<UserLabelProps> {
               overlay={
                 <Tooltip id="declare-winner-tooltip">
                   {canLaunchDeclareWinnerVoteReason == "ongoing-vote"
-                    ? "A vote is already ongoing"
+                    ? "已有投票进行中"
                     : canLaunchDeclareWinnerVoteReason == "game-cancelled"
-                      ? "The game has been cancelled"
+                      ? "游戏已被取消"
                       : canLaunchDeclareWinnerVoteReason == "game-ended"
-                        ? "The game has ended"
+                        ? "游戏已结束"
                         : canLaunchDeclareWinnerVoteReason ==
                             "only-players-can-vote"
-                          ? "Only players can vote"
+                          ? "只有玩家可以投票"
                           : canLaunchDeclareWinnerVoteReason ==
                               "forbidden-in-tournament-mode"
-                            ? "Declaring a winner is not allowed in tournaments"
-                            : "Vote not possible"}
+                            ? "锦标赛模式不允许宣布获胜者"
+                            : "无法发起投票"}
                 </Tooltip>
               }
               placement="auto"
@@ -393,7 +393,7 @@ export default class UserLabel extends Component<UserLabelProps> {
               onClick={() => this.onLaunchDeclareWinnerClick()}
               disabled={!canLaunchDeclareWinnerVote}
             >
-              Launch a vote to declare {this.player!.house.name} the winner
+              发起投票宣布 {this.player!.house.name} 获胜
             </NavDropdown.Item>
           </div>
         </ConditionalWrap>
@@ -410,7 +410,7 @@ export default class UserLabel extends Component<UserLabelProps> {
 
     if (
       window.confirm(
-        `Do you want to launch a vote to replace ${this.player!.user.name} who controls house ${this.player!.house.name}?`,
+        `您要发起投票替换控制 ${this.player!.house.name} 家族的 ${this.player!.user.name} 吗？`,
       )
     ) {
       this.ingame.launchReplacePlayerVote(this.player!);
@@ -426,7 +426,7 @@ export default class UserLabel extends Component<UserLabelProps> {
 
     if (
       window.confirm(
-        `Do you want to launch a vote to replace ${this.player!.user.name} who controls house ${this.player!.house.name} by a vassal?`,
+        `您要发起投票将控制 ${this.player!.house.name} 家族的 ${this.player!.user.name} 替换为附庸吗？`,
       )
     ) {
       this.ingame.launchReplacePlayerByVassalVote(this.player!);
@@ -442,7 +442,7 @@ export default class UserLabel extends Component<UserLabelProps> {
 
     if (
       window.confirm(
-        `Do you want to launch a vote to swap houses with ${this.player!.user.name} who controls house ${this.player!.house.name}?`,
+        `您要发起投票与控制 ${this.player!.house.name} 家族的 ${this.player!.user.name} 互换家族吗？`,
       )
     ) {
       this.ingame.launchSwapHousesVote(this.player!);
@@ -458,7 +458,7 @@ export default class UserLabel extends Component<UserLabelProps> {
 
     if (
       window.confirm(
-        `Do you want to launch a vote to declare House ${this.player!.house.name} the winner?`,
+        `您要发起投票宣布 ${this.player!.house.name} 家族获胜吗？`,
       )
     ) {
       this.ingame.launchDeclareWinnerVote(this.player!.house);

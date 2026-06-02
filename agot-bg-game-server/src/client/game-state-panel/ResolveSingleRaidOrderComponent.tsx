@@ -82,7 +82,7 @@ export default class ResolveSingleRaidOrderComponent extends Component<GameState
     confirm(): void {
         if (this.selectedOrderRegion) {
             if (!this.selectedTargetRegion) {
-                if (!window.confirm('Are you sure not to use your Raid order?')) {
+                if (!window.confirm("您确定不使用您的突袭令牌吗？")) {
                     return;
                 }
             }

@@ -35,7 +35,7 @@ export default class SerGerrisDrinkwaterAbilityGameState extends GameState<
 
     getChoices(house: House): BetterMap<string, number> {
         const choices = new BetterMap<string, number>();
-        choices.set("Ignore", -1);
+        choices.set("忽略", -1);
 
         for (let trackI = 0; trackI < this.game.influenceTracks.length; trackI++) {
             const influenceTrack = this.game.getInfluenceTrackByI(trackI);

@@ -94,7 +94,7 @@ export default class WesterosDeck4GameState extends GameState<
           1,
           regions,
           4,
-          "House Targaryen may place loyalty\xa0tokens in up to 4 capitals.",
+          "坦格利安家族可在最多4个首都放置忠诚\xa0令牌。",
           true,
         );
         break;
@@ -110,7 +110,7 @@ export default class WesterosDeck4GameState extends GameState<
           this.game.getVictoryPoints(this.game.targaryen),
           regions,
           2,
-          "House Targaryen may place 1 loyalty\xa0token on 2 different regions adjacent to a river.",
+          "坦格利安家族可在2个毗邻河流的不同区域各放置1枚忠诚\xa0令牌。",
           false,
         );
         break;

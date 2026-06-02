@@ -2205,7 +2205,7 @@ export default class IngameGameState extends GameState<
   }
 
   launchCancelGameVote(): void {
-    if (window.confirm("Do you want to launch a vote to cancel the game?")) {
+    if (window.confirm("您要发起投票取消游戏吗？")) {
       this.entireGame.sendMessageToServer({
         type: "launch-cancel-game-vote",
       });
@@ -2215,7 +2215,7 @@ export default class IngameGameState extends GameState<
   launchEndGameVote(): void {
     if (
       window.confirm(
-        "Do you want to launch a vote to end the game after the current round?",
+        "您要发起投票在本轮结束后结束游戏吗？",
       )
     ) {
       this.entireGame.sendMessageToServer({
@@ -2225,7 +2225,7 @@ export default class IngameGameState extends GameState<
   }
 
   launchPauseGameVote(): void {
-    if (window.confirm("Do you want to launch a vote to pause the game?")) {
+    if (window.confirm("您要发起投票暂停游戏吗？")) {
       this.entireGame.sendMessageToServer({
         type: "launch-pause-game-vote",
       });
@@ -2233,7 +2233,7 @@ export default class IngameGameState extends GameState<
   }
 
   launchResumeGameVote(): void {
-    if (window.confirm("Do you want to launch a vote to resume the game?")) {
+    if (window.confirm("您要发起投票恢复游戏吗？")) {
       this.entireGame.sendMessageToServer({
         type: "launch-resume-game-vote",
       });
@@ -2243,7 +2243,7 @@ export default class IngameGameState extends GameState<
   launchExtendPlayerClocksVote(): void {
     if (
       window.confirm(
-        "Do you want to launch a vote to extend all player clocks by 15 minutes?",
+        "您要发起投票将所有玩家的时钟延长15分钟吗？",
       )
     ) {
       this.entireGame.sendMessageToServer({

@@ -181,14 +181,14 @@ export default class ChooseHouseCardComponent extends Component<
                           onClick={() => {
                             if (
                               window.confirm(
-                                "Are you sure you want to refuse all the support you have received?",
+                                "您确定要拒绝所有收到的支援吗？",
                               )
                             ) {
                               this.props.gameState.refuseSupport();
                             }
                           }}
                         >
-                          Refuse ALL received support
+                          拒绝所有收到的支援
                         </Button>
                       </Col>
                     )}
@@ -204,8 +204,8 @@ export default class ChooseHouseCardComponent extends Component<
                             if (
                               window.confirm(
                                 commandedHouse == supportingHouse
-                                  ? "Are you sure you want to refuse your own support?"
-                                  : `Are you sure you want to refuse the support you have received from House ${supportingHouse.name}?`,
+                                  ? "您确定要拒绝自己的支援吗？"
+                                  : `您确定要拒绝来自 ${supportingHouse.name} 家族的支援吗？`,
                               )
                             ) {
                               this.props.gameState.refuseSupport(
@@ -215,8 +215,8 @@ export default class ChooseHouseCardComponent extends Component<
                           }}
                         >
                           {commandedHouse == supportingHouse
-                            ? "Refuse own support"
-                            : `Refuse support from ${supportingHouse.name}`}
+                            ? "拒绝自己的支援"
+                            : `拒绝来自 ${supportingHouse.name} 的支援`}
                         </Button>
                       </Col>
                     ))}

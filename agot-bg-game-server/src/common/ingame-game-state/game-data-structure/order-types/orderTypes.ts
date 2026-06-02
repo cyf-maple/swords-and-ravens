@@ -10,28 +10,28 @@ import DefenseMusterOrderType from "./DefenseMusterOrderType";
 import RegionKind from "../RegionKind";
 import IronBankOrderType from "./IronBankOrderType";
 
-export const marchMinusOne = new MarchOrderType("march-minus-one", "March -1", false, -1);
-export const march = new MarchOrderType("march", "March", false, 0);
-export const marchPlusOne = new MarchOrderType("march-plus-one", "March +1", true, 1);
+export const marchMinusOne = new MarchOrderType("march-minus-one", "进军 -1", false, -1);
+export const march = new MarchOrderType("march", "进军", false, 0);
+export const marchPlusOne = new MarchOrderType("march-plus-one", "进军 +1", true, 1);
 
-export const defensePlusOne = new DefenseOrderType("defense-plus-one", "Defense +1", false, 1);
-export const defensePlusTwo = new DefenseOrderType("defense-plus-two", "Defense +2", true, 2);
-export const defensePlusThree = new DefenseOrderType("defense-plus-three", "Defense +3", false, 3);
+export const defensePlusOne = new DefenseOrderType("defense-plus-one", "防御 +1", false, 1);
+export const defensePlusTwo = new DefenseOrderType("defense-plus-two", "防御 +2", true, 2);
+export const defensePlusThree = new DefenseOrderType("defense-plus-three", "防御 +3", false, 3);
 
-export const support = new SupportOrderType("support", "Support", false);
-export const supportPlusOne = new SupportOrderType("support-plus-one", "Support +1", true, 1);
+export const support = new SupportOrderType("support", "支援", false);
+export const supportPlusOne = new SupportOrderType("support-plus-one", "支援 +1", true, 1);
 
-export const consolidatePower = new ConsolidatePowerOrderType("consolidate-power", "Consolidate Power", false);
-export const specialConsolidatePower = new ConsolidatePowerOrderType("special-consolidate-power", "Special Consolidate Power", true);
+export const consolidatePower = new ConsolidatePowerOrderType("consolidate-power", "巩固权力", false);
+export const specialConsolidatePower = new ConsolidatePowerOrderType("special-consolidate-power", "特殊巩固权力", true);
 
-export const raid = new RaidOrderType("raid", "Raid", false);
-export const specialRaid = new RaidOrderType("special-raid", "Special Raid", true);
+export const raid = new RaidOrderType("raid", "突袭", false);
+export const specialRaid = new RaidOrderType("special-raid", "特殊突袭", true);
 
-export const raidSupportPlusOne = new RaidSupportOrderType("raid-support-plus-one", "Raid/Support +1", false, 1);
+export const raidSupportPlusOne = new RaidSupportOrderType("raid-support-plus-one", "突袭/支援 +1", false, 1);
 export const defensePlusOneMuster = new DefenseMusterOrderType();
 
-export const seaMarchMinusOne = new MarchOrderType("sea-march", "Sea March -1", false, -1, RegionKind.SEA);
-export const seaSupport = new SupportOrderType("sea-support", "Sea Support", false, 0, RegionKind.SEA);
+export const seaMarchMinusOne = new MarchOrderType("sea-march", "海上进军 -1", false, -1, RegionKind.SEA);
+export const seaSupport = new SupportOrderType("sea-support", "海上支援", false, 0, RegionKind.SEA);
 export const seaIronBank = new IronBankOrderType();
 
 const orderTypes = new BetterMap<string, OrderType>([

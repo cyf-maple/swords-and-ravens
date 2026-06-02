@@ -56,40 +56,35 @@ export default class PlayerMusteringComponent extends Component<
         <Col xs={12} className="text-center">
           {this.isStarredConsolidatePowerMusteringType ? (
             <>
-              House <b>{this.house.name}</b> can resolve their Special
-              Consolidate Power order in{" "}
-              {this.props.gameState.regions[0]?.name ?? "Unknown"}.
+              <b>{this.house.name}</b>家族可以在{" "}
+              {this.props.gameState.regions[0]?.name ?? "未知"}解决特殊整固权力令牌。
             </>
           ) : this.props.gameState.type ==
             PlayerMusteringType.MUSTERING_WESTEROS_CARD ? (
             this.props.gameState.ingame.isVassalHouse(this.house) ? (
               <>
-                Vassal house <b>{this.house.name}</b> can muster units in their
-                home area.
+                附庸家族<b>{this.house.name}</b>可以在其根据地征召单位。
               </>
             ) : (
               <>
-                Players can muster units in their controlled Strongholds and
-                Castles.
+                所有玩家可以在其控制的要塞和城堡征召单位。
               </>
             )
           ) : this.props.gameState.type ==
             PlayerMusteringType.THE_HORDE_DESCENDS_WILDLING_CARD ? (
             <>
-              House <b>{this.house.name}</b> can muster units in one of their
-              controlled Strongholds or Castles.
+              <b>{this.house.name}</b>家族可以在其控制的某个要塞或城堡征召单位。
             </>
           ) : this.props.gameState.type ==
             PlayerMusteringType.DEFENSE_MUSTER_ORDER ? (
             <>
-              Vassal house <b>{this.house.name}</b> can resolve their
-              Defense/Muster order in{" "}
-              {this.props.gameState.regions[0]?.name ?? "Unknown"}.
+              附庸家族<b>{this.house.name}</b>可以在{" "}
+              {this.props.gameState.regions[0]?.name ?? "未知"}解决防御/征召令牌。
             </>
           ) : (
             this.props.gameState.type ==
               PlayerMusteringType.RALLY_THE_MEN_WESTEROS_CARD && (
-              <>Players can muster units in their controlled Castles.</>
+              <>所有玩家可以在其控制的城堡征召单位。</>
             )
           )}
         </Col>
@@ -99,19 +94,19 @@ export default class PlayerMusteringComponent extends Component<
               <Col xs={12}>
                 <>
                   {this.musterings.values[0].length > 0 && (
-                    <p>Your recruitments:</p>
+                    <p>您的征召计划：</p>
                   )}
                   {this.musterings.entries.map(([r, musterings]) => (
                     <div key={`planned-recruitments_${r.id}`}>
-                      From <b>{r.name}</b>
+                      来自 <b>{r.name}</b>
                       <ul>
                         {musterings.map(({ region, from, to }, i) => (
                           <li
                             onClick={() => this.removeMustering(musterings, i)}
                             key={`planned-mustering_${i}`}
                           >
-                            {from ? "Upgrading to " : "Recruiting "} a {to.name}
-                            {r != region && " in " + region.name}
+                            {from ? "升级为" : "招募"} {to.name}
+                            {r != region && "（位于" + region.name + "）"}
                           </li>
                         ))}
                       </ul>

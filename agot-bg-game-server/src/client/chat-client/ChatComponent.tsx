@@ -400,27 +400,27 @@ export default class ChatComponent extends Component<ChatComponentProps> {
                           },
                           {
                             category: Categories.SMILEYS_PEOPLE,
-                            name: "Smileys & People",
+                            name: "表情与人物",
                           },
                           {
                             category: Categories.ANIMALS_NATURE,
-                            name: "Animals & Nature",
+                            name: "动物与自然",
                           },
                           {
                             category: Categories.FOOD_DRINK,
-                            name: "Food & Drink",
+                            name: "食物与饮品",
                           },
                           {
                             category: Categories.TRAVEL_PLACES,
-                            name: "Travel & Places",
+                            name: "旅行与地点",
                           },
                           {
                             category: Categories.ACTIVITIES,
-                            name: "Activities",
+                            name: "活动",
                           },
                           {
                             category: Categories.OBJECTS,
-                            name: "Objects",
+                            name: "物品",
                           },
                         ]}
                       />

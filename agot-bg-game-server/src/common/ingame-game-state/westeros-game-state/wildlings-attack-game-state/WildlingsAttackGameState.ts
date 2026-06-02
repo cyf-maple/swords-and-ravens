@@ -247,7 +247,7 @@ export default class WildlingsAttackGameState extends GameState<
       if (this.highestBidders.length > 1) {
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
           this.game.ironThroneHolder,
-          "The holder of the Iron Throne must choose between the highest bidders",
+          "铁王座持有者必须在最高出价者中进行选择",
           this.highestBidders.map((h) => h.name),
         );
         return;
@@ -265,7 +265,7 @@ export default class WildlingsAttackGameState extends GameState<
       if (this.lowestBidders.length > 1) {
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
           this.game.ironThroneHolder,
-          "The holder of the Iron Throne must choose between the lowest bidders",
+          "铁王座持有者必须在最低出价者中进行选择",
           this.lowestBidders.map((h) => h.name),
         );
         return;

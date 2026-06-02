@@ -47,7 +47,7 @@ export default class BronnAbilityGameState extends GameState<
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
             this.enemy,
             "",
-            ["Activate", "Ignore"]
+            ["激活", "忽略"]
         );
     }
 

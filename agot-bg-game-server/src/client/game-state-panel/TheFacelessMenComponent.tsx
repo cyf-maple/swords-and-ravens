@@ -77,7 +77,7 @@ export default class TheFacelessMenComponent extends Component<GameStateComponen
     }
 
     confirm(): void {
-        if (this.unitsToRemove.size < 2 && !window.confirm("You haven't selected all the targets yet. Are you sure you want to continue?")) {
+        if (this.unitsToRemove.size < 2 && !window.confirm("您尚未选择所有目标，确定继续？")) {
             return;
         }
         this.props.gameState.sendSelectUnits(this.unitsToRemove.entries);

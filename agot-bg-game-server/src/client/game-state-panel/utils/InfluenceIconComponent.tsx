@@ -32,12 +32,12 @@ export default class InfluenceIconComponent extends Component<InfluenceIconCompo
     let isTokenHolder = false;
     try {
       const tokenHolder =
-        this.props.name == "Iron Throne"
+        this.props.name == "铁王座"
           ? this.ingame.game.ironThroneHolder
           : this.ingame.game.getTokenHolder(this.track);
       isTokenHolder = tokenHolder == this.house;
 
-      if (this.props.name == "Fiefdoms" && this.house) {
+      if (this.props.name == "封邑" && this.house) {
         // Highlight vassals of token holder as well
         const possibleCommander = this.ingame.game.vassalRelations.tryGet(
           this.house,
@@ -55,7 +55,7 @@ export default class InfluenceIconComponent extends Component<InfluenceIconCompo
         key={`influence-icon-${this.house?.id ?? "unknown"}-${this.props.ingame.stateVersion}`}
         overlay={
           <Tooltip id="influence-icon">
-            <b>{this.house?.name ?? "Unknown"}</b>
+            <b>{this.house?.name ?? "未知"}</b>
           </Tooltip>
         }
         placement="bottom"

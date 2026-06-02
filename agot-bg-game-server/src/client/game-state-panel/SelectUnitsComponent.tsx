@@ -68,13 +68,13 @@ export default class SelectUnitsComponent extends Component<GameStateComponentPr
 
     confirm(): void {
         if (this.selectedUnits.size == 0) {
-            if (!window.confirm("You haven't selected any unit yet. Continue anyway?")) {
+            if (!window.confirm("您尚未选择任何单位，确定继续？")) {
                 return;
             }
         }
 
         if (this.props.gameState.canBeSkipped && this.selectedUnits.size < this.props.gameState.count) {
-            if (!window.confirm("You haven't selected all possible units yet. Continue anyway?")) {
+            if (!window.confirm("您尚未选择所有可选单位，确定继续？")) {
                 return;
             }
         }

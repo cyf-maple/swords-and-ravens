@@ -37,7 +37,7 @@ export default class SelectHouseCardComponent extends Component<
               <Row className="justify-content-center mb-2">
                 <input
                   className="form-control"
-                  placeholder="Filter by house card name or strength"
+                  placeholder="按家族卡名称或战斗力筛选"
                   type="text"
                   value={this.nameFilter}
                   onChange={(e) => (this.nameFilter = e.target.value)}

@@ -19,9 +19,9 @@ export default class SimpleChoiceComponent extends Component<GameStateComponentP
                     {this.props.gameClient.doesControlHouse(this.props.gameState.house) ? (
                         <Row className="justify-content-center">
                             {this.props.gameState.choices.map((s, i) => {
-                                const variant = s == "Ignore"
+                                const variant = s == "忽略"
                                     ? "danger"
-                                    : s == "Activate"
+                                    : s == "激活"
                                         ? "success"
                                         : undefined;
                                 return <Col xs="auto" key={`simple-choice_${i}`}>

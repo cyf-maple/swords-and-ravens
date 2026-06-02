@@ -36,7 +36,7 @@ export default class AKingBeyondTheWallNightsWatchVictoryGameState extends GameS
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
             highestBidder,
             "",
-            ["Iron Throne Track", "Fiefdoms Track", "King's Court Track"]
+            ["铁王座轨道", "封邑轨道", "国王宫廷轨道"]
         );
     }
 

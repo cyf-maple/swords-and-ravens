@@ -204,40 +204,32 @@ export default class HouseInfoColumn extends Component<HouseInfoColumnProps> {
                 <Tooltip id={`tooltip-tracker-${i}`}>
                   {i == 0 ? (
                     <>
-                      <b>Iron Throne Track</b>
+                      <b>铁王座轨道</b>
                       <br />
-                      All ties (except military ones) are decided by the holder
-                      of the Iron Throne.
+                      所有平局（军事平局除外）由铁王座持有者裁定。
                       <br />
-                      Turn order is decided by this tracker.
+                      回合顺序由此轨道决定。
                     </>
                   ) : i == 1 ? (
                     <>
-                      <b>Fiefdoms Track</b>
+                      <b>封邑轨道</b>
                       <br />
-                      Once per round, the holder of Valyrian Steel Blade can use
-                      the blade to increase by one the combat strength of his
-                      army in a combat.
+                      每轮一次，瓦雷利亚钢剑持有者可使用钢剑将其军队的战斗力提升1点。
                       <br />
-                      In case of a tie in a combat, the winner is the house
-                      which is the highest in this tracker.
+                      战斗平局时，此轨道排名最高的家族获胜。
                       <br />
                       <br />
                       {this.game.valyrianSteelBladeUsed ? (
-                        <>The Valyrian Steel Blade has been used this round.</>
+                        <>瓦雷利亚钢剑本轮已使用。</>
                       ) : (
-                        <>The Valyrian Steel Blade is available.</>
+                        <>瓦雷利亚钢剑可用。</>
                       )}
                     </>
                   ) : (
                     <>
-                      <b>Kings&apos;s Court Track</b>
+                      <b>国王宫廷轨道</b>
                       <br />
-                      At the end of the Planning Phase, the holder of the Raven
-                      may choose to either change one of his placed order, or to
-                      look at the top card of the Wildling deck and decide
-                      whether to leave it at the top or to place it at the
-                      bottom of the deck.
+                      规划阶段结束时，乌鸦持有者可选择更换一个已下达的令牌，或查看野人牌组的顶牌并决定是保留还是移至底部。
                     </>
                   )}
                 </Tooltip>
@@ -300,7 +292,7 @@ export default class HouseInfoColumn extends Component<HouseInfoColumnProps> {
   private unbanUser(user: User): void {
     if (this.gameClient.canActAsOwner()) {
       if (
-        !window.confirm("Are you sure you want to unban '" + user.name + "'?")
+        !window.confirm("您确定要解除对 '" + user.name + "' 的封禁吗？")
       ) {
         return;
       }
@@ -342,7 +334,7 @@ export default class HouseInfoColumn extends Component<HouseInfoColumnProps> {
               placement="auto"
               overlay={
                 <Tooltip id="mute-tooltip">
-                  {this.gameClient.muted ? "Unmute" : "Mute"}
+                  {this.gameClient.muted ? "取消静音" : "静音"}
                 </Tooltip>
               }
             >

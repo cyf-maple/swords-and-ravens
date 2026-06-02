@@ -607,23 +607,23 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
               overlay={
                 <Tooltip id="replace-player-tooltip">
                   {reason == "game-paused"
-                    ? "The game must be resumed first"
+                    ? "须先恢复游戏"
                     : reason == "house-timed-out"
-                      ? "The timer of this vassal house has run out and therefore it can no longer be replaced by a player"
+                      ? "此附庸家族的计时器已耗尽，无法再由玩家替换"
                       : reason == "already-playing"
-                        ? "You are already playing in this game"
+                        ? "您已在本游戏中"
                         : reason == "ongoing-vote"
-                          ? "A vote is already ongoing"
+                          ? "已有投票进行中"
                           : reason == "game-cancelled"
-                            ? "The game has been cancelled"
+                            ? "游戏已被取消"
                             : reason == "game-ended"
-                              ? "The game has ended"
+                              ? "游戏已结束"
                               : reason == "not-a-vassal" ||
                                   reason == "not-a-replaced-vassal"
-                                ? "Only vassals who have replaced a player can be replaced by a player again"
+                                ? "只有替代过玩家的附庸才能再次被玩家替换"
                                 : reason == "forbidden-in-tournament-mode"
-                                  ? "Undoing vassal replacement is not allowed in tournaments"
-                                  : "Vote not possible"}
+                                  ? "锦标赛模式不允许撤销附庸替换"
+                                  : "无法发起投票"}
                 </Tooltip>
               }
               placement="auto"
@@ -637,7 +637,7 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
               onClick={() => this.onLaunchReplaceVassalVoteClick()}
               disabled={!result}
             >
-              Offer to replace this vassal
+              提议替换此附庸
             </NavDropdown.Item>
           </div>
         </ConditionalWrap>
@@ -648,7 +648,7 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
   onLaunchReplaceVassalVoteClick(): void {
     if (
       window.confirm(
-        `Do you want to launch a vote to replace Vassal house ${this.house.name}?`,
+        `您要发起投票替换附庸家族 ${this.house.name} 吗？`,
       )
     ) {
       this.props.ingame.launchReplaceVassalByPlayerVote(this.house);

@@ -35,7 +35,7 @@ export default class MammothRidersNightsWatchVictoryGameState extends GameState<
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
             house,
             "",
-            ["Retrieve a House card", "Ignore"]
+            ["取回一张家族卡", "忽略"]
         );
     }
 

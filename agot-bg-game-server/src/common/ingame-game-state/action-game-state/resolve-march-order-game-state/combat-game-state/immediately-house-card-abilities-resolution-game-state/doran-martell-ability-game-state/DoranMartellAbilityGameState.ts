@@ -70,7 +70,7 @@ export default class DoranMartellAbilityGameState extends GameState<
             this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
                 house,
                 "",
-                ["Iron Throne"]
+                ["铁王座"]
             );
             return;
         }
@@ -78,7 +78,7 @@ export default class DoranMartellAbilityGameState extends GameState<
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
             house,
             "",
-            ["Iron Throne", "Fiefdoms", "King's Court"]
+            ["铁王座", "封邑", "国王宫廷"]
         );
     }
 

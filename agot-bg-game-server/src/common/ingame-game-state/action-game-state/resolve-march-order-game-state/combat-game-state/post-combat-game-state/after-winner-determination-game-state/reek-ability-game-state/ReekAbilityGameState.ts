@@ -36,7 +36,7 @@ export default class ReekAbilityGameState extends GameState<
             .firstStart(
                 house,
                 "",
-                ["Return Reek to Hand", "Ignore"]
+                ["将锐克归还手牌", "忽略"]
             );
     }
 

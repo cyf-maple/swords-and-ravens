@@ -57,7 +57,7 @@ export default class SerIlynPayneAbilityGameState extends GameState<
             .firstStart(
                 house,
                 "",
-                ["Activate", "Ignore"]
+                ["激活", "忽略"]
             );
     }
 

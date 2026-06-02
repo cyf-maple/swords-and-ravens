@@ -43,7 +43,7 @@ export default class AKingBeyondTheWallWildlingVictoryGameState extends Wildling
             this.proceedNextHouse(house);
         } else {
             this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, "", [
-                "Fiefdoms Track (Sword)", "King's Court Track (Raven)"
+                "封邑轨道（剑）", "国王宫廷轨道（乌鸦）"
             ]);
         }
     }

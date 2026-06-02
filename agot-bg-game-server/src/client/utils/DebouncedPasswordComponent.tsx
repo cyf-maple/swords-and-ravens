@@ -45,7 +45,7 @@ export default class DebouncedPasswordComponent extends Component<DebouncedPassw
             </ConditionalWrap>
             <OverlayTrigger
                 overlay={<Tooltip id="show-hide-pw-tooltip">
-                    {this.revealed ? "Hide password" : "Show password"}</Tooltip>
+                    {this.revealed ? "隐藏密码" : "显示密码"}</Tooltip>
                 }
                 placement="top"
             >

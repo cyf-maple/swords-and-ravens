@@ -19,8 +19,8 @@ export default class TheBurdenOfPowerGameState extends GameState<WesterosGameSta
 
     firstStart(): void {
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(this.game.ironThroneHolder,
-            "The holder of the Iron Throne token chooses whether a) the Wilding track is reduced to the \x220\x22 position, or b) everyone musters units in Strongholds and Castles.",
-            ["Reduce the Wildling track to 0", "Mustering"]
+            "铁王座令牌的持有者选择：a) 野人轨道降至'0'位置，或 b) 所有人在要塞和城堡中征召单位。",
+            ["野人轨道降至0", "征兵"]
         );
     }
 

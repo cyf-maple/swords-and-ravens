@@ -45,12 +45,12 @@ export default class ChooseMultipleRegionsForLoyaltyTokenGameState extends GameS
 
     getChoices(house: House): string[] {
         const result = [];
-        result.push("Ignore");
+        result.push("忽略");
         if (house.powerTokens < this.costs || !this.game.isLoyaltyTokenAvailable || this.regions.length == 0) {
             return result;
         }
 
-        result.push("Activate");
+        result.push("激活");
         return result;
     }
 
@@ -98,7 +98,7 @@ export default class ChooseMultipleRegionsForLoyaltyTokenGameState extends GameS
                 this.setChildGameState(new SelectRegionGameState(this)).firstStart(house, this.regions);
                 return;
             }
-            this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, `House ${house.name} can choose to place another loyalty\xa0token.`, ["Place another loyalty token", "Finish"]);
+            this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, `${house.name}家族可以选择再放置一枚忠诚\xa0令牌。`, ["再放置忠诚令牌", "完成"]);
         } else {
             this.westeros.onWesterosCardEnd();
         }

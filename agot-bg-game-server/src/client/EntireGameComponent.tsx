@@ -515,7 +515,7 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
           <FormCheck
             id="show-hide-map-setting"
             type="switch"
-            label="Show map"
+            label="显示地图"
             style={{ marginTop: "-6px" }}
             checked={this.showMapWhileDrafting}
             onChange={() => {
