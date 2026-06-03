@@ -305,9 +305,9 @@ export default class ChatComponent extends Component<ChatComponentProps> {
               overlay={
                 <Tooltip id="mute-tooltip">
                   {this.noMoreMessages ? (
-                    <>There are no more messages</>
+                    <>没有更多消息</>
                   ) : (
-                    <>Load more messages</>
+                    <>加载更多消息</>
                   )}
                 </Tooltip>
               }

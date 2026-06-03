@@ -14,8 +14,7 @@ export default class MaceTyrellASoSAbilityComponent extends Component<GameStateC
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Mace Tyrell</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may choose to place a <b>Support</b> or <b>Defense</b> order in <b>
-                        {this.props.gameState.combatGameState.defendingRegion.name}</b>.
+                    <b>梅斯·提利尔：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以选择在<b>{this.props.gameState.combatGameState.defendingRegion.name}</b>放置一枚<b>支援</b>或<b>防御</b>令牌。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

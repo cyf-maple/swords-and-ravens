@@ -17,8 +17,7 @@ export default class CerseiLannisterAbilityComponent extends Component<GameState
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Cersei Lannister:</b> House <b>{this.props.gameState.childGameState.house.name}</b> can choose to remove one order of
-                    House <b>{this.props.gameState.combatGameState.getEnemy(this.props.gameState.childGameState.house).name}</b>.
+                    <b>瑟曦·兰尼斯特：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以选择移除<b>{this.props.gameState.combatGameState.getEnemy(this.props.gameState.childGameState.house).name}</b>家族的一枚令牌。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

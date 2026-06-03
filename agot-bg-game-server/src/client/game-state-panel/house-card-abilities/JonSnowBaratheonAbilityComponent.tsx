@@ -15,7 +15,7 @@ export default class JonSnowBaratheonAbilityComponent extends Component<GameStat
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Jon Snow:</b> House <b>{this.props.gameState.childGameState.house.name}</b> may decrease or increase the Wildling track by one space (to a minimum of 0 and a maximum of 10).
+                    <b>琼恩·雪诺：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以将野人轨道减少或增加一格（最低0，最高10）。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

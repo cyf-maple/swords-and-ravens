@@ -164,7 +164,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                         </Tooltip>
                       }
                     >
-                      <label htmlFor="only-live-setting">Game clock</label>
+                      <label htmlFor="only-live-setting">游戏时钟</label>
                     </OverlayTrigger>
                   }
                   checked={this.gameSettings.onlyLive}
@@ -222,7 +222,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                         </Tooltip>
                       }
                     >
-                      <label htmlFor="fixed-clock-setting">Fixed clock</label>
+                      <label htmlFor="fixed-clock-setting">固定时钟</label>
                     </OverlayTrigger>
                   }
                   checked={this.gameSettings.fixedClock}
@@ -250,7 +250,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                         </Tooltip>
                       }
                     >
-                      <label htmlFor="private-game-setting">Private Game</label>
+                      <label htmlFor="private-game-setting">私人游戏</label>
                     </OverlayTrigger>
                   }
                   checked={this.gameSettings.private}
@@ -949,7 +949,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                     </Tooltip>
                   }
                 >
-                  <label htmlFor="dragon-war-setting">Dragon War</label>
+                  <label htmlFor="dragon-war-setting">龙战</label>
                 </OverlayTrigger>
               }
               checked={this.gameSettings.dragonWar}
@@ -975,7 +975,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                     </Tooltip>
                   }
                 >
-                  <label htmlFor="dragon-revenge-setting">Dragon Revenge</label>
+                  <label htmlFor="dragon-revenge-setting">龙之复仇</label>
                 </OverlayTrigger>
               }
               checked={this.gameSettings.dragonRevenge}
@@ -1007,7 +1007,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                     </Tooltip>
                   }
                 >
-                  <label htmlFor="random-houses-setting">Random houses</label>
+                  <label htmlFor="random-houses-setting">随机家族</label>
                 </OverlayTrigger>
               }
               checked={this.gameSettings.randomHouses}
@@ -1222,7 +1222,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                     </Tooltip>
                   }
                 >
-                  <label htmlFor="endless-setting">Endless</label>
+                  <label htmlFor="endless-setting">无限</label>
                 </OverlayTrigger>
               }
               checked={this.gameSettings.endless}
@@ -1247,7 +1247,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                     </Tooltip>
                   }
                 >
-                  <label htmlFor="faceless-setting">Faceless</label>
+                  <label htmlFor="faceless-setting">无面者</label>
                 </OverlayTrigger>
               }
               checked={this.gameSettings.faceless}
@@ -1413,7 +1413,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                     </Tooltip>
                   }
                 >
-                  <label htmlFor="hold-vps-setting">Hold victory points</label>
+                  <label htmlFor="hold-vps-setting">持有胜利点</label>
                 </OverlayTrigger>
               }
               checked={this.gameSettings.holdVictoryPointsUntilEndOfRound}

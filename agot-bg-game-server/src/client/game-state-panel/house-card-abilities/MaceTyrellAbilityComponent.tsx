@@ -15,8 +15,7 @@ export default class MaceTyrellAbilityComponent extends Component<GameStateCompo
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Mace Tyrell: </b> House <b>{this.props.gameState.childGameState.house.name}</b> immediately kills a Footman of
-                    House <b>{this.props.gameState.combatGameState.getEnemy(this.props.gameState.childGameState.house).name}</b>.
+                    <b>梅斯·提利尔：</b><b>{this.props.gameState.childGameState.house.name}</b>家族立即消灭<b>{this.props.gameState.combatGameState.getEnemy(this.props.gameState.childGameState.house).name}</b>家族的一支步兵。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SelectUnitsGameState, SelectUnitsComponent]

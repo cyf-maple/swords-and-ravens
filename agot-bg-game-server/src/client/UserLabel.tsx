@@ -170,8 +170,7 @@ export default class UserLabel extends Component<UserLabelProps> {
         placement="auto"
         overlay={
           <Tooltip id={`${this.user.id}-other-users-with-same-ip-tooltip`}>
-            These users {this.ingame ? "play" : "joined"} from the same network
-            as {this.user.name}:
+            以下用户与 {this.user.name} {this.ingame ? "在游戏中" : "加入时"}来自同一网络：
             <br />
             <br />
             {Array.from(this.user.otherUsersFromSameNetwork).map((usr) => (

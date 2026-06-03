@@ -39,32 +39,32 @@ export default class ResolveSingleRaidOrderComponent extends Component<GameState
         return (
             <>
                 <Col xs={12} className="text-center">
-                    House <b>{this.house.name}</b> must resolve one of its Raid Orders.
+                    <b>{this.house.name}</b>家族必须解决一枚突袭令牌。
                 </Col>
                 {this.props.gameClient.doesControlHouse(this.house) ? (
                     this.selectedOrderRegion == null ? (
                         <Col xs={12} className="text-center">
-                            Select a Raid Order token to resolve it.
+                            选择一枚突袭令牌来解决它。
                         </Col>
                     ) : (
                         <>
                             <Col xs={12} className="text-center">
-                                <p>Chosen Raid order: <b>{this.selectedOrderRegion.name}</b></p>
+                                <p>已选突袭令牌：<b>{this.selectedOrderRegion.name}</b></p>
                                 {this.selectedTargetRegion == null ? (
                                     <>
-                                        <p>Click the target order to raid it, or click on <b>Confirm</b> to {this.orderInOrderRegion instanceof RaidSupportOrderType ? "use the order as Support+1 order" : "remove your Raid order"}.</p>
+                                        <p>点击目标令牌进行突袭，或点击<b>确认</b>以{this.orderInOrderRegion instanceof RaidSupportOrderType ? "将令牌用作支援+1令牌" : "移除您的突袭令牌"}。</p>
                                     </>
                                 ) : (
-                                    <>Target: {this.selectedTargetRegion.name}</>
+                                    <>目标：{this.selectedTargetRegion.name}</>
                                 )}
                             </Col>
                             <Col xs={12}>
                                 <Row className="justify-content-center">
                                     <Col xs="auto">
-                                        <Button type="button" variant="success" onClick={() => this.confirm()}>Confirm</Button>
+                                        <Button type="button" variant="success" onClick={() => this.confirm()}>确认</Button>
                                     </Col>
                                     <Col xs="auto">
-                                        <Button type="button" variant="danger" onClick={() => this.reset()}>Reset</Button>
+                                        <Button type="button" variant="danger" onClick={() => this.reset()}>重置</Button>
                                     </Col>
                                 </Row>
                             </Col>
@@ -72,7 +72,7 @@ export default class ResolveSingleRaidOrderComponent extends Component<GameState
                     )
                 ) : (
                     <Col xs={12} className="text-center">
-                        Waiting for {this.props.gameState.ingameGameState.getControllerOfHouse(this.house).house.name}...
+                        等待 {this.props.gameState.ingameGameState.getControllerOfHouse(this.house).house.name}...
                     </Col>
                 )}
             </>

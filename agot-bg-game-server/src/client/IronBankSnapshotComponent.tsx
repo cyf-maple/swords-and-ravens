@@ -130,7 +130,7 @@ export default class IronBankSnapshotComponent extends Component<IronBankSnapsho
                 popperConfig={{ modifiers: [preventOverflow] }}
               >
                 <Col xs={12} className="py-1">
-                  <h5 className="text-center">Interest per round</h5>
+                  <h5 className="text-center">每轮利息</h5>
                 </Col>
               </OverlayTrigger>
               <Col xs="auto" className="py-0">

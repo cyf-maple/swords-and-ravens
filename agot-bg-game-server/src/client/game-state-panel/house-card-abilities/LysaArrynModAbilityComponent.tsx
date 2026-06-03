@@ -14,7 +14,7 @@ export default class LysaArrynFfcAbilityComponent extends Component<GameStateCom
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Lysa Arryn</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may return Lysa Arryn to their hand.
+                    <b>莱莎·艾林：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以将莱莎·艾林归还手牌。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

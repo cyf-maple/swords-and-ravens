@@ -54,25 +54,25 @@ export default class ResolveSingleConsolidatePowerComponent extends Component<Ga
             <>
                 <Col xs={12} className="text-center">
                     {this.gameState.ingame.isVassalHouse(this.house)
-                        ? <>Vassal house <b>{this.house.name}</b> must resolve their Muster&nbsp;order{this.defenseMusterOrderRegion && <> in <b>{this.defenseMusterOrderRegion.name}</b></>}.</>
-                        : <>House <b>{this.house.name}</b> must resolve one of its Consolidate&nbsp;Power{availableOrders.values.some(ot => ot instanceof IronBankOrderType) ? " or Iron\xa0Bank" : ""} orders.</>}
+                        ? <>附庸家族<b>{this.house.name}</b>必须解决其征召&nbsp;令牌{this.defenseMusterOrderRegion && <>（位于<b>{this.defenseMusterOrderRegion.name}</b>）</>}。</>
+                        : <><b>{this.house.name}</b>家族必须解决一枚整固&nbsp;权力{availableOrders.values.some(ot => ot instanceof IronBankOrderType) ? "或铁\xa0行" : ""}令牌。</>}
                 </Col>
                 {this.doesControlCurrentHouse ?
                     <>{this.selectedOrderRegion && this.selectedOrderType
                         ? this.renderGameStateControls(this.selectedOrderRegion, this.selectedOrderType)
-                        : <Col xs={12} className="text-center"><p>Click the order you want to resolve.</p></Col>}
+                        : <Col xs={12} className="text-center"><p>点击您要解决的令牌。</p></Col>}
                         <Col xs={12} className="d-flex justify-content-center">
                             <Button type="button"
                                 variant="danger"
                                 onClick={() => this.reset()}
                             >
-                                Reset
+                                重置
                             </Button>
                         </Col>
                     </>
                     :
                     <Col xs={12} className="text-center">
-                        Waiting for {this.gameState.ingame.getControllerOfHouse(this.house).house.name}...
+                        等待 {this.gameState.ingame.getControllerOfHouse(this.house).house.name}...
                     </Col>}
             </>
         );
@@ -81,7 +81,7 @@ export default class ResolveSingleConsolidatePowerComponent extends Component<Ga
     private renderGameStateControls(orderRegion: Region, orderType: ConsolidatePowerOrderType | IronBankOrderType | DefenseMusterOrderType) {
         return <>
             <Col xs={12} className="text-center">
-                <p><b>{orderType.name}</b> in <b>{orderRegion.name}</b></p>
+                <p><b>{orderType.name}</b> 位于 <b>{orderRegion.name}</b></p>
             </Col>
             <Col xs={12}>
                 <Row className="justify-content-center">
@@ -91,7 +91,7 @@ export default class ResolveSingleConsolidatePowerComponent extends Component<Ga
                                 this.gameState.chooseMustering(orderRegion as Region);
                                 this.reset();
                             } }>
-                                Muster in {orderRegion.name}
+                                在 {orderRegion.name} 征召
                             </Button>
                         </Col>
                         <Col xs={12} className="d-flex justify-content-center">
@@ -99,7 +99,7 @@ export default class ResolveSingleConsolidatePowerComponent extends Component<Ga
                                 this.gameState.chooseRemoveOrder(orderRegion as Region);
                                 this.reset();
                             } }>
-                                Ignore and remove order
+                                忽略并移除令牌
                             </Button>
                         </Col>
                     </>}
@@ -110,7 +110,7 @@ export default class ResolveSingleConsolidatePowerComponent extends Component<Ga
                                     this.gameState.chooseMustering(orderRegion as Region);
                                     this.reset();
                                 } }>
-                                    Muster in {orderRegion.name}
+                                    在 {orderRegion.name} 征召
                                 </Button>
                             </Col>}
                         <Col xs="auto">
@@ -128,7 +128,7 @@ export default class ResolveSingleConsolidatePowerComponent extends Component<Ga
                                 this.gameState.choosePurchaseLoan(purchasable.slotIndex, orderRegion as Region);
                                 this.reset();
                             } }>
-                                Pay {purchasable.costs} Power token{purchasable.costs != 1 ? "s" : ""} to purchase {purchasable.loan.name}
+                                支付 {purchasable.costs} 枚权力令牌购买 {purchasable.loan.name}
                             </Button>
                         </Col>
                         )}
@@ -137,7 +137,7 @@ export default class ResolveSingleConsolidatePowerComponent extends Component<Ga
                                 this.gameState.chooseRemoveOrder(orderRegion as Region);
                                 this.reset();
                             } }>
-                                Ignore and remove order
+                                忽略并移除令牌
                             </Button>
                         </Col>
                     </>}
@@ -147,7 +147,7 @@ export default class ResolveSingleConsolidatePowerComponent extends Component<Ga
     }
 
     private getPowerTokenButtonText(powerTokenCount: number): string {
-        return `Gain ${powerTokenCount} Power token${powerTokenCount != 1 ? "s" : ""}`;
+        return `获得 ${powerTokenCount} 枚权力令牌`;
     }
 
     private modifyOrdersOnMap(): [Region, PartialRecursive<OrderOnMapProperties>][] {

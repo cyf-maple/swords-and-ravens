@@ -74,8 +74,8 @@ export default class ResolveSinglePlaceOrdersForVassalsComponent extends Compone
                 <Row className="justify-content-center">
                     <Col xs={12} className="text-center">
                         <>
-                            House <b>{this.house.name}</b> must now place orders for
-                            {houses.length == 1 ? <> House {houses[0]}</> : <> {joinNaturalLanguage(houses)}</>}.
+                            <b>{this.house.name}</b>家族现在必须为
+                            {houses.length == 1 ? <> {houses[0]}</> : <> {joinNaturalLanguage(houses)}</>}下达令牌。
                         </>
                     </Col>
                     {this.singlePlaceOrders.planningGameState.planningRestrictions.map(pr => this.restrictionToWesterosCardTypeMap.tryGet(pr, null))
@@ -93,14 +93,14 @@ export default class ResolveSinglePlaceOrdersForVassalsComponent extends Compone
                                         onClick={() => this.onSubmitClick()}
                                         variant="success"
                                     >
-                                        Submit
+                                        提交
                                     </Button>
                                 </Col>
                             </Row>
                         )}
                         <Row>
                             <Col xs={12} className="text-center mt-3">
-                                Waiting for {this.house.name}...
+                                等待 {this.house.name}...
                             </Col>
                         </Row>
                     </Col>

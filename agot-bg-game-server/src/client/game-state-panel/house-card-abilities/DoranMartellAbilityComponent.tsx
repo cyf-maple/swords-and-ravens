@@ -15,8 +15,7 @@ export default class DoranMartellAbilityComponent extends Component<GameStateCom
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Doran Martell: </b> House <b>{this.props.gameState.childGameState.house.name}</b> must move
-                    House <b>{this.props.gameState.combatGameState.getEnemy(this.props.gameState.childGameState.house).name}</b> to the bottom of one influence track of their choice.
+                    <b>多兰·马泰尔：</b><b>{this.props.gameState.childGameState.house.name}</b>家族必须将<b>{this.props.gameState.combatGameState.getEnemy(this.props.gameState.childGameState.house).name}</b>家族移至其选择的一条影响力轨道底部。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent]

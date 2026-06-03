@@ -34,11 +34,11 @@ export default class UseValyrianSteelBladeComponent extends Component<
     ) : (
       <>
         <Col xs={12} className="text-center">
-          {this.house.name} may choose to use the Valyrian Steel Blade to{" "}
+          {this.house.name}家族可以选择使用瓦雷利亚钢剑
           {this.gameState.forNewTidesOfBattleCard
-            ? "draw a new Tides of Battle card"
-            : "increase their combat strength by 1"}
-          .
+            ? "抽取新的战潮卡"
+            : "将战斗力提升1点"}
+          。
         </Col>
         <Col xs={12}>
           {this.props.gameClient.doesControlHouse(this.house) ? (
@@ -57,8 +57,7 @@ export default class UseValyrianSteelBladeComponent extends Component<
                           className="text-center pl-2 pt-1 pr-2 pb-2"
                         >
                           <small>
-                            <b>Warning:</b> Using the Valyrian Steel Blade
-                            won&apos;t change the outcome of the battle.
+                            <b>警告：</b>使用瓦雷利亚钢剑不会改变战斗结果。
                           </small>
                         </Alert>
                       </Col>
@@ -73,7 +72,7 @@ export default class UseValyrianSteelBladeComponent extends Component<
                     onClick={() => this.choose(true)}
                     disabled={!houseCardsAreRevealed}
                   >
-                    Use it
+                    使用
                   </Button>
                 </Col>
                 <Col xs="auto">
@@ -83,14 +82,14 @@ export default class UseValyrianSteelBladeComponent extends Component<
                     onClick={() => this.choose(false)}
                     disabled={!houseCardsAreRevealed}
                   >
-                    Don&apos;t use it
+                    不使用
                   </Button>
                 </Col>
               </Row>
             </>
           ) : (
             <div className="text-center">
-              Waiting for{" "}
+              等待{" "}
               {
                 this.gameState.ingame.getControllerOfHouse(this.house).house
                   .name

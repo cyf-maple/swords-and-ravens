@@ -14,8 +14,7 @@ export default class SerDavosSeaworthASoSAbilityComponent extends Component<Game
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Ser Davos Seaworth</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may discard <b>
-                        2</b> of their available Power tokens to gain <b>1</b> Fortification Icon.
+                    <b>瑟·达佛斯·席渥斯：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以放弃<b>2</b>枚可用权力令牌，获得<b>1</b>个防御图标。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent]

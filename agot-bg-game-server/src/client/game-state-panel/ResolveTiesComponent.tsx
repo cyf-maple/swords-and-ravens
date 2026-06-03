@@ -32,7 +32,7 @@ export default class ResolveTiesComponent extends Component<GameStateComponentPr
         return (
             <>
                 <Col xs={12} className="text-center">
-                    The holder of the Iron Throne can resolve the ties of the bidding.
+                    铁王座持有者可以解决竞价中的平局。
                 </Col>
                 {this.props.gameClient.doesControlHouse(this.props.gameState.decider) ? (
                         <Col xs={12}>
@@ -74,18 +74,18 @@ export default class ResolveTiesComponent extends Component<GameStateComponentPr
                             </Row>
                             <Row className="justify-content-center mt-5">
                                 <Col xs="auto">
-                                    <Button type="button" variant="success" onClick={() => this.submit()}>Resolve</Button>
+                                    <Button type="button" variant="success" onClick={() => this.submit()}>解决</Button>
                                 </Col>
                             </Row>
                         </Col>
                 ) : <>
                     <Col xs={12}>
-                        <p className="text-center">Bidding results:</p>
+                        <p className="text-center">竞价结果：</p>
                         <div className="d-flex justify-content-center">
                             <HouseNumberResultsComponent results={results} keyPrefix="resolve-ties"/>
                         </div>
                     </Col>
-                    <Col xs={12} className="text-center">Waiting for {this.props.gameState.decider.name}...</Col>
+                    <Col xs={12} className="text-center">等待 {this.props.gameState.decider.name}...</Col>
                 </>}
             </>
         );

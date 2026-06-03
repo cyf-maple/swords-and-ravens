@@ -64,7 +64,7 @@ export default class PlayerReconcileArmiesComponent extends Component<GameStateC
         return (
                 <Row className="p-2">
                     <Col xs={12} className="text-center">
-                        <b>{this.props.gameState.house.name}</b> must reconcile their armies according to their supply limits.
+                        <b>{this.props.gameState.house.name}</b>家族必须根据其补给上限调整军队。
                     </Col>
                     {this.props.gameClient.doesControlHouse(this.house) ? (
                         <>
@@ -72,23 +72,23 @@ export default class PlayerReconcileArmiesComponent extends Component<GameStateC
                                 <Row className="justify-content-center" style={{paddingBottom: 10}}>
                                     <ul>
                                         {this.unitsToRemove.entries.map(([region, units]) => (
-                                            <li key={`player-reconcile-armies_${region.id}`}>{joinReactNodes(units.map((u, i) => <b key={`reconcile-component_${region.id}_${u.id}_${i}`}>{u.type.name}</b>), ", ")} in <b>{region.name}</b></li>
+                                            <li key={`player-reconcile-armies_${region.id}`}>{joinReactNodes(units.map((u, i) => <b key={`reconcile-component_${region.id}_${u.id}_${i}`}>{u.type.name}</b>), "、")}（位于<b>{region.name}</b>）</li>
                                         ))}
                                     </ul>
                                 </Row>
                                 <Row className="justify-content-center">
                                     <Col xs="auto">
-                                        <Button type="button" variant="success" disabled={notEnough || tooMuch} onClick={() => this.confirm()}>Confirm</Button>
+                                        <Button type="button" variant="success" disabled={notEnough || tooMuch} onClick={() => this.confirm()}>确认</Button>
                                     </Col>
                                     <Col xs="auto">
-                                        <Button type="button" variant="danger" disabled={this.unitsToRemove.size == 0} onClick={() => this.reset()}>Reset</Button>
+                                        <Button type="button" variant="danger" disabled={this.unitsToRemove.size == 0} onClick={() => this.reset()}>重置</Button>
                                     </Col>
                                 </Row>
-                                {tooMuch && <Row className="mt-1 justify-content-center">You removed too much units!</Row>}
+                                {tooMuch && <Row className="mt-1 justify-content-center">您移除的单位过多！</Row>}
                             </Col>
                         </>
                     ) : (
-                            <Col xs={12} className="text-center">Waiting for {this.props.gameState.parentGameState.ingame.getControllerOfHouse(this.house).house.name}...</Col>
+                            <Col xs={12} className="text-center">等待 {this.props.gameState.parentGameState.ingame.getControllerOfHouse(this.house).house.name}...</Col>
                         )}
                 </Row>
         );

@@ -111,7 +111,7 @@ export default class VoteComponent extends Component<VoteComponentProps> {
                 disabled={disabled}
                 onClick={() => this.vote.vote(true)}
               >
-                {this.wrapVoteButtons(<>Accept</>, disabled, reason)}
+                {this.wrapVoteButtons(<>接受</>, disabled, reason)}
               </Button>
               <br />
               <Button
@@ -122,7 +122,7 @@ export default class VoteComponent extends Component<VoteComponentProps> {
                 disabled={disabled}
                 onClick={() => this.vote.vote(false)}
               >
-                {this.wrapVoteButtons(<>Refuse</>, disabled, reason)}
+                {this.wrapVoteButtons(<>拒绝</>, disabled, reason)}
               </Button>
             </Col>
             <Col>

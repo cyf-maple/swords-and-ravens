@@ -127,7 +127,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
               <hr className="red" />
             </Col>
             <Col xs="auto" style={{ color: "red" }}>
-              <h6>New log entries</h6>
+              <h6>新日志条目</h6>
             </Col>
             <Col xs={true}>
               <hr className="red" />
@@ -159,7 +159,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
               <OverlayTrigger
                 overlay={
                   <Tooltip id="logs-tooltip">
-                    This action has been resolved automatically.
+                    此操作已自动处理。
                   </Tooltip>
                 }
                 placement="auto"
@@ -202,7 +202,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
                 <hr className="red" />
               </Col>
               <Col xs="auto" style={{ color: "red" }}>
-                <h6>New log entries</h6>
+                <h6>新日志条目</h6>
               </Col>
               <Col xs={true}>
                 <hr className="red" />
@@ -228,28 +228,28 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         switch (data.action) {
           case PlayerActionType.ORDERS_PLACED:
-            text = "placed their orders";
+            text = "已下达了令牌";
             break;
           case PlayerActionType.BID_MADE:
-            text = "made their bid";
+            text = "已完成出价";
             break;
           case PlayerActionType.HOUSE_CARD_CHOSEN:
-            text = "chose their House card";
+            text = "已选择家族卡";
             break;
           default:
-            text = "Invalid PlayerActionType received";
+            text = "收到无效的玩家操作类型";
             break;
         }
         return (
           <p>
-            House <b>{house.name}</b> {text}
+            <b>{house.name}</b>家族{text}
             {forHouses ? (
               <>
                 {" "}
-                for{" "}
+                代替{" "}
                 {forHouses.length == 1 ? (
                   <>
-                    Vassal house{" "}
+                    附庸家族{" "}
                     <b key={`for_vassal_house_${forHouses[0].id}`}>
                       {forHouses[0].name}
                     </b>
@@ -259,14 +259,14 @@ export default class GameLogListComponent extends Component<GameLogListComponent
                     forHouses.map((h) => (
                       <b key={`for_vassal_house_${h.id}`}>{h.name}</b>
                     )),
-                    ", ",
+                    "、",
                   )
                 )}
               </>
             ) : (
               <></>
             )}
-            .
+            。
           </p>
         );
       }
@@ -278,12 +278,12 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <div id="gamelog-round-0" className="text-center mb-4">
-              <h4>The war of the {assignments.length} kings has begun!</h4>
+              <h4>{assignments.length}王之战已开始！</h4>
             </div>
             {assignments.map(([house, user]) => (
               <p key={`${house.id}_${user.id}`}>
-                {this.renderHouseName(house)} is controlled by{" "}
-                <b>{getUserLinkOrLabel(user)}</b>.
+                {this.renderHouseName(house)}由{" "}
+                <b>{getUserLinkOrLabel(user)}</b>控制。
               </p>
             ))}
           </>
@@ -297,7 +297,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
             </Col>
             <Col xs="auto">
               <h3 id={`gamelog-round-${data.turn}`}>
-                Round <b>{data.turn}</b>
+                第 <b>{data.turn}</b> 轮
               </h3>
             </Col>
             <Col xs={true}>
@@ -314,14 +314,13 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         if (supported) {
           return (
             <p>
-              House <b>{supporter.name}</b> supported House{" "}
-              <b>{supported.name}</b>.
+              <b>{supporter.name}</b>家族支援了<b>{supported.name}</b>家族。
             </p>
           );
         } else {
           return (
             <p>
-              House <b>{supporter.name}</b> supported no-one.
+              <b>{supporter.name}</b>家族没有支援任何人。
             </p>
           );
         }
@@ -331,15 +330,14 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const from = data.from ? this.game.houses.get(data.from) : null;
         return (
           <p>
-            House <b>{house.name}</b> chose to refuse{" "}
-            {from == null ? "all" : ""} the support they received
+            <b>{house.name}</b>家族选择拒绝{from == null ? "全部" : ""}所收到的支援
             {from ? (
               <>
                 {" "}
-                from House <b>{from.name}</b>
+                来自<b>{from.name}</b>家族
               </>
             ) : null}
-            .
+            。
           </p>
         );
       }
@@ -370,27 +368,26 @@ export default class GameLogListComponent extends Component<GameLogListComponent
               <img src={crossedSwordsImage} width="32px" />
             </Col>
             <Col>
-              House <b>{attacker.name}</b> attacked{" "}
+              <b>{attacker.name}</b>家族从<b>{attackingRegion.name}</b>进攻了{" "}
               {attacked ? (
                 <>
-                  House <b>{attacked.name}</b>
+                  <b>{attacked.name}</b>家族
                 </>
               ) : (
                 <>
-                  a <b>Neutral Force</b>
+                  <b>中立势力</b>
                 </>
               )}{" "}
-              from <b>{attackingRegion.name}</b> to <b>{attackedRegion.name}</b>{" "}
-              with{" "}
+              的<b>{attackedRegion.name}</b>，带领了{" "}
               <>
                 {joinReactNodes(
                   army.map((ut, i) => (
                     <b key={`attack_${ut.id}_${i}`}>{ut.name}</b>
                   )),
-                  ", ",
+                  "、",
                 )}
               </>
-              .
+              。
             </Col>
           </Row>
         );
@@ -403,7 +400,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
             <Row className="align-items-center">
               <Col>
                 <p>
-                  House <b>{house.name}</b> resolved a <b>March</b> order.
+                  <b>{house.name}</b>家族执行了<b>进军</b>令牌。
                 </p>
               </Col>
             </Row>
@@ -430,8 +427,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
               {moves.length > 0 ? (
                 <>
                   <p>
-                    House <b>{house.name}</b> marched from{" "}
-                    <b>{startingRegion.name}</b>:
+                    <b>{house.name}</b>家族从<b>{startingRegion.name}</b>进军：
                   </p>
                   <ul>
                     {moves.map(([region, unitTypes]) => (
@@ -442,9 +438,9 @@ export default class GameLogListComponent extends Component<GameLogListComponent
                               {ut.name}
                             </b>
                           )),
-                          ", ",
+                          "、",
                         )}{" "}
-                        to <b>{region.name}</b>
+                        至<b>{region.name}</b>
                       </li>
                     ))}
                   </ul>
@@ -452,8 +448,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
               ) : (
                 <>
                   <p>
-                    House <b>{house.name}</b> removed their March Order in{" "}
-                    <b>{startingRegion.name}</b>.
+                    <b>{house.name}</b>家族移除了在<b>{startingRegion.name}</b>的进军令牌。
                   </p>
                 </>
               )}
@@ -467,9 +462,8 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b> left{" "}
-            {data.leftPowerToken ? <>behind a</> : <b>no</b>} Power&nbsp;token
-            in <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
+            {data.leftPowerToken ? <>留下了一枚</> : <><b>没有</b>留下</>}权力&nbsp;令牌。
           </p>
         );
       }
@@ -499,7 +493,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <>
-            <p>Westeros cards were drawn:</p>
+            <p>韦斯特洛卡已抽取：</p>
             <Row className="justify-content-around">
               {drawnWesterosCardTypes.map((wct, i) => (
                 <Col xs="auto" key={`${wct.id}_${i}`}>
@@ -517,7 +511,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
             </Row>
             {data.addedWildlingStrength > 0 && (
               <p style={{ marginTop: "1.0em" }}>
-                Wildling Threat increased by {data.addedWildlingStrength}
+                野人威胁增加了 {data.addedWildlingStrength}
               </p>
             )}
           </>
@@ -556,11 +550,10 @@ export default class GameLogListComponent extends Component<GameLogListComponent
               <CombatInfoComponent housesCombatData={houseCombatDatas} />
             </div>
             <p className="text-center mt-4">
-              House{" "}
               <b style={{ color: winner.color, fontSize: "1.25rem" }}>
                 {winner.name}
               </b>{" "}
-              won the battle!
+              家族赢得了战斗！
             </p>
           </>
         );
@@ -572,7 +565,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <p>
-              Wildling card revealed: <b>{wildlingCard.type.name}</b>
+              野人卡揭示：<b>{wildlingCard.type.name}</b>
             </p>
             <Row className="justify-content-center">
               <Col xs="auto">
@@ -597,8 +590,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <p>
-              Wildling bidding results for Wildling Threat{" "}
-              <b>{data.wildlingStrength}</b>:
+              野人威胁值为<b>{data.wildlingStrength}</b>时的野人出价结果：
             </p>
             <div className="mt-1">
               <HouseNumberResultsComponent
@@ -608,11 +600,11 @@ export default class GameLogListComponent extends Component<GameLogListComponent
             </div>
             {data.nightsWatchVictory ? (
               <p className="text-center">
-                The <b>Night&apos;s Watch</b> won!
+                <b>守夜人</b>获胜！
               </p>
             ) : (
               <p className="text-center">
-                The <b>Wildlings</b> won!
+                <b>野人</b>获胜！
               </p>
             )}
           </>
@@ -623,7 +615,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{lowestBidder.name}</b> was chosen as the lowest bidder.
+            <b>{lowestBidder.name}</b>家族被选为最低出价者。
           </p>
         );
       }
@@ -632,7 +624,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{highestBidder.name}</b> was chosen as the highest bidder.
+            <b>{highestBidder.name}</b>家族被选为最高出价者。
           </p>
         );
 
@@ -657,7 +649,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <>
             {musterings.length == 0 && (
               <p>
-                House <b>{house.name}</b> mustered nothing.
+                <b>{house.name}</b>家族没有征召任何部队。
               </p>
             )}
             {musterings.length > 0 && (
@@ -665,13 +657,13 @@ export default class GameLogListComponent extends Component<GameLogListComponent
                 {musterings.map(([originatingRegion, recruitments]) => (
                   <div key={`$mustering_${originatingRegion.id}`}>
                     <p>
-                      House <b>{house.name}</b> mustered in{" "}
+                      <b>{house.name}</b>家族在{" "}
                       <b>
                         {this.fogOfWar
                           ? fogOfWarPlaceholder
                           : originatingRegion.name}
                       </b>
-                      .
+                      征召了部队。
                     </p>
                     {!this.fogOfWar && (
                       <ul>
@@ -679,11 +671,11 @@ export default class GameLogListComponent extends Component<GameLogListComponent
                           <li key={"recruitment-" + region.id + "-" + i}>
                             {from ? (
                               <>
-                                A <b>{to.name}</b> from a <b>{from.name}</b>
+                                由<b>{from.name}</b>升级为<b>{to.name}</b>
                                 {originatingRegion != region && (
                                   <>
                                     {" "}
-                                    to{" "}
+                                    至{" "}
                                     <b>
                                       {this.fogOfWar
                                         ? fogOfWarPlaceholder
@@ -694,11 +686,11 @@ export default class GameLogListComponent extends Component<GameLogListComponent
                               </>
                             ) : (
                               <>
-                                A <b>{to.name}</b>
+                                一个<b>{to.name}</b>
                                 {originatingRegion != region && (
                                   <>
                                     {" "}
-                                    to{" "}
+                                    至{" "}
                                     <b>
                                       {this.fogOfWar
                                         ? fogOfWarPlaceholder
@@ -723,9 +715,9 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const winner = this.game.houses.get(data.winner);
         return (
           <h4 className="text-center">
-            Game has ended.
+            游戏已结束。
             <br />
-            {this.renderHouseName(winner)} has won this Game of Thrones!
+            {this.renderHouseName(winner)}赢得了权力的游戏！
           </h4>
         );
       }
@@ -734,9 +726,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b>, holder of the Messenger Raven token,
-            chose to look at the top card of the Wildling deck and to move it at
-            the bottom of the deck.
+            <b>{house.name}</b>家族，信使乌鸦令牌持有者，选择查看野人牌堆顶部的卡牌并将其移至牌堆底部。
           </p>
         );
       }
@@ -745,9 +735,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b>, holder of the Messenger Raven token,
-            chose to look at the top card of the Wildling deck and to leave it
-            at the top of the deck.
+            <b>{house.name}</b>家族，信使乌鸦令牌持有者，选择查看野人牌堆顶部的卡牌并将其留在牌堆顶部。
           </p>
         );
       }
@@ -759,11 +747,10 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b>, holder of the Messenger Raven token,
-            chose to replace a{" "}
-            <b>{this.fogOfWar ? "" : originalOrder.type.name}</b> order with a{" "}
-            <b>{this.fogOfWar ? "" : newOrder.type.name}</b> order in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : orderRegion.name}</b>.
+            <b>{house.name}</b>家族，信使乌鸦令牌持有者，选择将{" "}
+            <b>{this.fogOfWar ? "" : orderRegion.name}</b>中的
+            <b>{this.fogOfWar ? "" : originalOrder.type.name}</b>令牌替换为{" "}
+            <b>{this.fogOfWar ? "" : newOrder.type.name}</b>令牌。
           </p>
         );
       }
@@ -772,7 +759,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b> did not use the Messenger Raven token.
+            <b>{house.name}</b>家族没有使用信使乌鸦令牌。
           </p>
         );
       }
@@ -791,7 +778,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         if (this.fogOfWar) {
           return (
             <p>
-              <b>House {raider.name}</b> resolved a <b>Raid</b> order.
+              <b>{raider.name}</b>家族执行了<b>突袭</b>令牌。
             </p>
           );
         }
@@ -801,22 +788,17 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           return (
             <>
               <p>
-                House <b>{raider.name}</b> raided House <b>{raidee.name}</b>
-                &apos;s <b>{orderRaided.type.name} Order</b> in{" "}
-                <b>{raidedRegion.name}</b> from <b>{raiderRegion.name}</b>.
+                <b>{raider.name}</b>家族从<b>{raiderRegion.name}</b>突袭了<b>{raidee.name}</b>
+                家族在<b>{raidedRegion.name}</b>的<b>{orderRaided.type.name}令牌</b>。
               </p>
               {data.raiderGainedPowerToken && (
                 <p>
-                  House <b>{raider.name}</b> gained{" "}
-                  {data.raiderGainedPowerToken ? "a" : "no"} Power&nbsp;token
-                  from this raid.
+                  <b>{raider.name}</b>家族从此次突袭中{data.raiderGainedPowerToken ? "获得了" : "没有获得"}权力&nbsp;令牌。
                 </p>
               )}
               {data.raidedHouseLostPowerToken != null && (
                 <p>
-                  House <b>{raidee.name}</b> lost{" "}
-                  {data.raidedHouseLostPowerToken ? "a" : "no"} Power&nbsp;token
-                  from this raid.
+                  <b>{raidee.name}</b>家族从此次突袭中{data.raidedHouseLostPowerToken ? "失去了" : "没有失去"}权力&nbsp;令牌。
                 </p>
               )}
             </>
@@ -824,8 +806,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         } else {
           return (
             <p>
-              <b>House {raider.name}</b> raided nothing from{" "}
-              <b>{raiderRegion.name}</b>.
+              <b>{raider.name}</b>家族从<b>{raiderRegion.name}</b>突袭了空区域。
             </p>
           );
         }
@@ -835,13 +816,13 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b>, holder of the Iron Throne token, chose to
+            <b>{house.name}</b>家族，铁王座令牌持有者，选择
             {data.choice == 0 ? (
-              <> trigger a Mustering.</>
+              <>触发征召。</>
             ) : data.choice == 1 ? (
-              <> trigger a Supply.</>
+              <>触发补给。</>
             ) : (
-              <> trigger nothing.</>
+              <>不触发任何事件。</>
             )}
           </p>
         );
@@ -851,11 +832,11 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b>, holder of the Iron Throne token, chose to
+            <b>{house.name}</b>家族，铁王座令牌持有者，选择
             {data.choice == 0 ? (
-              <> reduce the Wildling track to the &quot;0&quot; position.</>
+              <>将野人轨道重置为"0"位置。</>
             ) : (
-              <> trigger a Mustering.</>
+              <>触发征召。</>
             )}
           </p>
         );
@@ -865,14 +846,13 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b>, holder of the Messenger Raven token,
-            chose to
+            <b>{house.name}</b>家族，信使乌鸦令牌持有者，选择
             {data.choice == 0 ? (
-              <> trigger a Clash of Kings.</>
+              <>触发王权争霸。</>
             ) : data.choice == 1 ? (
-              <> trigger a Game of Thrones.</>
+              <>触发权力的游戏。</>
             ) : (
-              <> trigger nothing.</>
+              <>不触发任何事件。</>
             )}
           </p>
         );
@@ -882,22 +862,19 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b>, holder of the Valyrian Steel Blade token,
-            chose to
+            <b>{house.name}</b>家族，瓦雷利亚钢剑令牌持有者，选择
             {data.choice == 0 ? (
               <>
                 {" "}
-                forbid <b>March +1</b> Orders from being played during this
-                Planning Phase.
+                在本规划阶段禁止使用<b>进军+1</b>令牌。
               </>
             ) : data.choice == 1 ? (
               <>
                 {" "}
-                forbid <b>Defense</b> Orders from being played during this
-                Planning Phase.
+                在本规划阶段禁止使用<b>防御</b>令牌。
               </>
             ) : (
-              <> forbid nothing.</>
+              <>不禁止任何令牌。</>
             )}
           </p>
         );
@@ -907,9 +884,8 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Winter is Coming</b>: The Westeros deck {data.deckIndex + 1} was
-            shuffled and the new Westeros card drawn is{" "}
-            <b>{drawnCardType.name}</b>.
+            <b>凛冬将至</b>：韦斯特洛牌组 {data.deckIndex + 1} 已洗牌，新抽到的韦斯特洛卡为{" "}
+            <b>{drawnCardType.name}</b>。
           </p>
         );
 
@@ -918,7 +894,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <Row className="justify-content-center">
             <Col xs="auto">
               <h4>
-                <b>Westeros Phase</b>
+                <b>韦斯特洛阶段</b>
               </h4>
             </Col>
           </Row>
@@ -929,7 +905,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <Row className="justify-content-center">
             <Col xs="auto">
               <h5>
-                <b>Claim Vassals</b>
+                <b>宣称附庸</b>
               </h5>
             </Col>
           </Row>
@@ -950,7 +926,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <Row className="justify-content-center">
             <Col xs="auto">
               <h5>
-                <b>Draft House cards</b>
+                <b>起草家族卡</b>
               </h5>
             </Col>
           </Row>
@@ -961,7 +937,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const houseCard = this.allHouseCards.get(data.houseCard);
         return (
           <p>
-            House <b>{house.name}</b> picked <b>{houseCard.name}</b>.
+            <b>{house.name}</b>家族选取了<b>{houseCard.name}</b>。
           </p>
         );
       }
@@ -970,7 +946,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            House <b>{house.name}</b> has chosen their House cards.
+            <b>{house.name}</b>家族已选择了他们的家族卡。
           </p>
         );
       }
@@ -980,7 +956,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <Row className="justify-content-center">
             <Col xs="auto">
               <h4>
-                <b>Action Phase</b>
+                <b>行动阶段</b>
               </h4>
             </Col>
           </Row>
@@ -991,7 +967,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <Row className="justify-content-center">
             <Col xs="auto">
               <h5>
-                <b>Resolve Raid Orders</b>
+                <b>处理突袭令牌</b>
               </h5>
             </Col>
           </Row>
@@ -1002,7 +978,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <Row className="justify-content-center">
             <Col xs="auto">
               <h5>
-                <b>Resolve March Orders</b>
+                <b>处理进军令牌</b>
               </h5>
             </Col>
           </Row>
@@ -1013,7 +989,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <Row className="justify-content-center">
             <Col xs="auto">
               <h5>
-                <b>Resolve Consolidate Power Orders</b>
+                <b>处理整固权力令牌</b>
               </h5>
             </Col>
           </Row>
@@ -1024,11 +1000,11 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b> used the <b>Valyrian Steel Blade</b> to{" "}
+            <b>{house.name}</b>家族使用了<b>瓦雷利亚钢剑</b>
             {data.forNewTidesOfBattleCard
-              ? "draw a new Tides of Battle card"
-              : "increase their combat strength by 1"}
-            .
+              ? "抽取一张新的战潮卡"
+              : "将其战斗力提高了1"}
+            。
           </p>
         );
       }
@@ -1043,7 +1019,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <ul>
             {houseCards.map(([h, hc]) => (
               <li key={`housecard-chosen_${h.id}_${hc.id}`}>
-                House <b>{h.name}</b> chose <b>{hc.name}</b>
+                <b>{h.name}</b>家族选择了<b>{hc.name}</b>
               </li>
             ))}
           </ul>
@@ -1057,8 +1033,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <p>
-              Final order of{" "}
-              <b>{this.game.getNameInfluenceTrack(data.trackerI)}</b> track:
+              <b>{this.game.getNameInfluenceTrack(data.trackerI)}</b>轨道的最终顺序：
             </p>
             <Row className="mb-2 mt-1 ml-2">
               {finalOrder.map((h) => (
@@ -1086,13 +1061,11 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <>
             {distributor != null ? (
               <p>
-                House <b>{distributor.name}</b> adapted the biddings for{" "}
-                <b>{this.game.getNameInfluenceTrack(data.trackerI)}</b> track:
+                <b>{distributor.name}</b>家族调整了<b>{this.game.getNameInfluenceTrack(data.trackerI)}</b>轨道的出价：
               </p>
             ) : (
               <p>
-                Houses bid for{" "}
-                <b>{this.game.getNameInfluenceTrack(data.trackerI)}</b> track:
+                各家族为<b>{this.game.getNameInfluenceTrack(data.trackerI)}</b>轨道竞标：
               </p>
             )}
 
@@ -1112,8 +1085,8 @@ export default class GameLogListComponent extends Component<GameLogListComponent
               <img src={mammothImage} width="24px" />
             </Col>
             <Col>
-              <b>Wildling Threat</b> reached <b>{data.wildlingStrength}</b>,
-              triggering a <b>Wildling Attack</b>!
+              <b>野人威胁</b>达到了<b>{data.wildlingStrength}</b>，
+              触发了<b>野人攻击</b>！
             </Col>
           </Row>
         );
@@ -1126,18 +1099,15 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         if (this.fogOfWar) {
           return (
             <p>
-              House <b>{house.name}</b> resolved a <b>Consolidate Power</b>{" "}
-              order.
+              <b>{house.name}</b>家族执行了<b>整固权力</b>令牌。
             </p>
           );
         }
 
         return (
           <p>
-            House <b>{house.name}</b> resolved a{" "}
-            <b>{data.starred && "特殊"}整固权力</b>令牌于{" "}
-            <b>{region.name}</b> to gain <b>{countPowerToken}</b>{" "}
-            Power&nbsp;token{countPowerToken != 1 ? "s" : ""}.
+            <b>{house.name}</b>家族在<b>{region.name}</b>执行了{" "}
+            <b>{data.starred && "特殊"}整固权力</b>令牌，获得了<b>{countPowerToken}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -1154,20 +1124,20 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <p>
-              House <b>{house.name}</b> reconciled their armies by destroying:
+              <b>{house.name}</b>家族通过以下方式调整了他们的军队：
             </p>
             <ul>
               {armies.map(([region, unitTypes]) => (
                 <li key={`armies-reconciled_${region.id}`}>
+                  在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>销毁了{" "}
                   {joinReactNodes(
                     unitTypes.map((ut, i) => (
                       <b key={`armies-reconciled_${region.id}_${ut.id}_${i}`}>
                         {ut.name}
                       </b>
                     )),
-                    ", ",
-                  )}{" "}
-                  in <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
+                    "、",
+                  )}
                 </li>
               ))}
             </ul>
@@ -1180,8 +1150,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b> did not use <b>{houseCard.name}&apos;s</b>{" "}
-            ability.
+            <b>{house.name}</b>家族没有使用<b>{houseCard.name}</b>的能力。
           </p>
         );
       }
@@ -1191,8 +1160,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const houseCard = this.allHouseCards.get(data.houseCard);
         return (
           <p>
-            <b>Patchface</b>: House <b>{house.name}</b> decided to discard{" "}
-            <b>{houseCard.name}</b> from House <b>{affectedHouse.name}</b>.
+            <b>Patchface</b>：<b>{house.name}</b>家族决定从<b>{affectedHouse.name}</b>家族弃置<b>{houseCard.name}</b>。
           </p>
         );
       }
@@ -1201,10 +1169,8 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const houseCard = this.allHouseCards.get(data.houseCard);
         return (
           <p>
-            <b>Melisandre</b>: House <b>{house.name}</b> discarded{" "}
-            <b>{houseCard.combatStrength}</b> Power token
-            {houseCard.combatStrength != 1 ? "s" : ""} to return{" "}
-            <b>{houseCard.name}</b> to hand.
+            <b>Melisandre</b>：<b>{house.name}</b>家族弃置了{" "}
+            <b>{houseCard.combatStrength}</b>枚权力令牌，将<b>{houseCard.name}</b>返回手中。
           </p>
         );
       }
@@ -1216,8 +1182,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         }
         return (
           <p>
-            <b>Jon Snow</b>: House <b>{house.name}</b> decided to{" "}
-            <b>{wilddlingStatus}</b> the Wildling track by one space.
+            <b>Jon Snow</b>：<b>{house.name}</b>家族决定将野人轨道<b>{wilddlingStatus === "increase" ? "增加" : "减少"}</b>一格。
           </p>
         );
       }
@@ -1233,16 +1198,13 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         const skippedAddition = skippedHouse ? (
           <>
-            , causing House <b>{skippedHouse.name}</b>&apos;s turn to be skipped
-            until the next pass of the <b>Iron Throne</b> track
+            ，导致<b>{skippedHouse.name}</b>家族在<b>铁王座</b>轨道下次轮转前跳过其回合
           </>
         ) : null;
 
         return (
           <p>
-            <b>Doran Martell</b>: House <b>{house.name}</b> decided to move
-            House <b>{affectedHouse.name}</b> to the bottom of the{" "}
-            <b>{influenceTrack}</b> track{skippedAddition}.
+            <b>Doran Martell</b>：<b>{house.name}</b>家族决定将<b>{affectedHouse.name}</b>家族移至<b>{influenceTrack}</b>轨道底部{skippedAddition}。
           </p>
         );
       }
@@ -1254,8 +1216,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Ser Gerris Drinkwater</b>: House <b>{house.name}</b> decided to
-            increase his position on <b>{influenceTrack}</b> track.
+            <b>Ser Gerris Drinkwater</b>：<b>{house.name}</b>家族决定提升其在<b>{influenceTrack}</b>轨道上的位置。
           </p>
         );
       }
@@ -1264,8 +1225,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Reek</b>: House <b>{house.name}</b> decided to return <b>Reek</b>{" "}
-            to hand.
+            <b>Reek</b>：<b>{house.name}</b>家族决定将<b>Reek</b>返回手中。
           </p>
         );
       }
@@ -1275,8 +1235,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Reek</b>: <b>{houseCard.name}</b> of House <b>{house.name}</b>{" "}
-            was returned to hand.
+            <b>Reek</b>：<b>{house.name}</b>家族的<b>{houseCard.name}</b>已返回手中。
           </p>
         );
       }
@@ -1285,8 +1244,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Lysa Arryn</b>: House <b>{house.name}</b> decided to return{" "}
-            <b>Lysa Arryn</b> to hand.
+            <b>Lysa Arryn</b>：<b>{house.name}</b>家族决定将<b>Lysa Arryn</b>返回手中。
           </p>
         );
       }
@@ -1296,9 +1254,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Qyburn</b>: House <b>{house.name}</b> decided to use the combat
-            strength <b>{houseCard.combatStrength}</b> from{" "}
-            <b>{houseCard.name}</b>.
+            <b>Qyburn</b>：<b>{house.name}</b>家族决定使用<b>{houseCard.name}</b>的战斗力<b>{houseCard.combatStrength}</b>。
             <div style={{ display: "flex", justifyContent: "center" }}>
               <HouseCardComponent houseCard={houseCard} size="small" />
             </div>
@@ -1311,8 +1267,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Aeron Damphair</b>: House <b>{house.name}</b> decided to increase
-            the combat strength of this card by <b>{tokens}</b>.
+            <b>Aeron Damphair</b>：<b>{house.name}</b>家族决定将此卡的战斗力增加<b>{tokens}</b>点。
           </p>
         );
       }
@@ -1321,8 +1276,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Rodrik the Reader</b>: House <b>{house.name}</b> decided to
-            choose a card from Westeros Deck <b>{data.westerosDeckI + 1}</b>.
+            <b>Rodrik the Reader</b>：<b>{house.name}</b>家族决定从韦斯特洛牌组<b>{data.westerosDeckI + 1}</b>中选择一张卡。
           </p>
         );
       }
@@ -1333,9 +1287,8 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Tyrion Lannister</b>: House <b>{house.name}</b>{" "}
-            {!chooseToReplace && "didn't "}force{chooseToReplace && "d"} House{" "}
-            <b>{affectedHouse.name}</b> to choose a new House card.
+            <b>Tyrion Lannister</b>：<b>{house.name}</b>家族
+            {chooseToReplace ? "迫使" : "没有迫使"}<b>{affectedHouse.name}</b>家族选择一张新的家族卡。
           </p>
         );
       }
@@ -1347,11 +1300,11 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return newHouseCard ? (
           <p>
-            House <b>{affectedHouse.name}</b> chose <b>{newHouseCard.name}.</b>
+            <b>{affectedHouse.name}</b>家族选择了<b>{newHouseCard.name}。</b>
           </p>
         ) : (
           <p>
-            House <b>{affectedHouse.name}</b> had no other available House card.
+            <b>{affectedHouse.name}</b>家族没有其他可用的家族卡。
           </p>
         );
       }
@@ -1360,8 +1313,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Arianne Martell</b>: House <b>{enemyHouse.name}</b> cannot move
-            their army into the embattled area.
+            <b>Arianne Martell</b>：<b>{enemyHouse.name}</b>家族无法将军队移入交战区域。
           </p>
         );
       }
@@ -1371,8 +1323,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Arianne Martell</b>: House <b>{house.name}</b> forced House{" "}
-            <b>{enemyHouse.name}</b> to retreat.
+            <b>Arianne Martell</b>：<b>{house.name}</b>家族迫使<b>{enemyHouse.name}</b>家族撤退。
           </p>
         );
       }
@@ -1384,20 +1335,18 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return returnedHouseCards.length > 0 ? (
           <p>
-            <b>Roose Bolton</b>: House <b>{house.name}</b> took back all
-            discarded House cards (
+            <b>Roose Bolton</b>：<b>{house.name}</b>家族取回了所有弃置的家族卡（
             {joinReactNodes(
               returnedHouseCards.map((hc) => (
                 <b key={`roose_${hc.id}`}>{hc.name}</b>
               )),
-              ", ",
+              "、",
             )}
-            ).
+            ）。
           </p>
         ) : (
           <p>
-            <b>Roose Bolton</b>: House <b>{house.name}</b> had no discarded
-            House cards.
+            <b>Roose Bolton</b>：<b>{house.name}</b>家族没有弃置的家族卡。
           </p>
         );
       }
@@ -1407,8 +1356,8 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Loras Tyrell</b>: The <b>{order.type.name}</b> Order was moved to{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : embattledRegion.name}</b>.
+            <b>Loras Tyrell</b>：<b>{order.type.name}</b>令牌已移至{" "}
+            <b>{this.fogOfWar ? fogOfWarPlaceholder : embattledRegion.name}</b>。
           </p>
         );
 
@@ -1418,9 +1367,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Queen of Thorns</b>: There were no orders of House{" "}
-            <b>{affectedHouse.name}</b> that could have been removed by House{" "}
-            <b>{house.name}</b>.
+            <b>Queen of Thorns</b>：<b>{house.name}</b>家族没有可以移除<b>{affectedHouse.name}</b>家族令牌的机会。
           </p>
         );
       }
@@ -1432,10 +1379,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Queen of Thorns</b>: House <b>{house.name}</b> removed a{" "}
-            <b>{removedOrder.type.name}</b> Order of House{" "}
-            <b>{affectedHouse.name}</b> in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>Queen of Thorns</b>：<b>{house.name}</b>家族移除了<b>{affectedHouse.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的<b>{removedOrder.type.name}</b>令牌。
           </p>
         );
       }
@@ -1445,9 +1389,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Tywin Lannister</b>: House <b>{house.name}</b> gained{" "}
-            <b>{powerTokensGained}</b> Power&nbsp;token
-            {powerTokensGained != 1 ? "s" : ""}.
+            <b>Tywin Lannister</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -1457,9 +1399,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Qarl the Maid</b>: House <b>{house.name}</b> gained{" "}
-            <b>{powerTokensGained}</b> Power&nbsp;token
-            {powerTokensGained != 1 ? "s" : ""}.
+            <b>Qarl the Maid</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -1468,8 +1408,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Renly Baratheon</b>: House <b>{house.name}</b> had no available
-            Knight to upgrade to.
+            <b>Renly Baratheon</b>：<b>{house.name}</b>家族没有可用的骑士可以升级。
           </p>
         );
       }
@@ -1478,8 +1417,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Renly Baratheon</b>: House <b>{house.name}</b> had no available
-            Footman to upgrade.
+            <b>Renly Baratheon</b>：<b>{house.name}</b>家族没有可用的步兵可以升级。
           </p>
         );
       }
@@ -1489,24 +1427,21 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Renly Baratheon</b>: House <b>{house.name}</b> upgraded a Footman
-            to a Knight in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>Renly Baratheon</b>：<b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>将步兵升级为骑士。
           </p>
         );
       }
       case "mace-tyrell-casualties-prevented": {
         return (
           <p>
-            <b>Mace Tyrell</b>: Casualties were prevented by{" "}
-            <b>The Blackfish</b>.
+            <b>Mace Tyrell</b>：伤亡由<b>The Blackfish</b>阻止了。
           </p>
         );
       }
       case "mace-tyrell-no-footman-available":
         return (
           <p>
-            <b>Mace Tyrell</b>: No enemy Footman was available to be destroyed.
+            <b>Mace Tyrell</b>：没有可销毁的敌方步兵。
           </p>
         );
 
@@ -1516,9 +1451,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Mace Tyrell</b>: House <b>{house.name}</b> destroyed an enemy
-            Footman in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>Mace Tyrell</b>：<b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>消灭了一个敌方步兵。
           </p>
         );
       }
@@ -1528,16 +1461,14 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Ser Ilyn Payne</b>: House <b>{house.name}</b> destroyed an enemy
-            Footman in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>Ser Ilyn Payne</b>：<b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>消灭了一个敌方步兵。
           </p>
         );
       }
       case "cersei-lannister-no-order-available":
         return (
           <p>
-            <b>Cersei Lannister</b>: There were no Order tokens to be removed.
+            <b>Cersei Lannister</b>：没有可以移除的令牌。
           </p>
         );
 
@@ -1549,9 +1480,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Cersei Lannister</b>: House <b>{house.name}</b> removed a{" "}
-            <b>{removedOrder.type.name}</b> Order of <b>{affectedHouse.name}</b>{" "}
-            in <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>Cersei Lannister</b>：<b>{house.name}</b>家族移除了<b>{affectedHouse.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的<b>{removedOrder.type.name}</b>令牌。
           </p>
         );
       }
@@ -1562,8 +1491,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>{houseCard.name}</b>: House <b>{house.name}</b> chose the retreat
-            location of the retreating army of <b>{affectedHouse.name}</b>.
+            <b>{houseCard.name}</b>：<b>{house.name}</b>家族选择了<b>{affectedHouse.name}</b>家族撤退军队的位置。
           </p>
         );
       }
@@ -1573,9 +1501,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const regionTo = this.game.world.regions.get(data.regionTo);
         return (
           <p>
-            House <b>{house.name}</b> retreats from{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : regionFrom.name}</b> to{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : regionTo.name}</b>.
+            <b>{house.name}</b>家族从<b>{this.fogOfWar ? fogOfWarPlaceholder : regionFrom.name}</b>撤退至<b>{this.fogOfWar ? fogOfWarPlaceholder : regionTo.name}</b>。
           </p>
         );
       }
@@ -1585,9 +1511,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b> was not able to retreat{" "}
-            {data.isAttacker ? "to" : "from"}{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>{house.name}</b>家族无法{data.isAttacker ? "撤退至" : "从"}<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>{data.isAttacker ? "" : "撤退"}。
           </p>
         );
       }
@@ -1596,8 +1520,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const units = data.units.map((ut) => unitTypes.get(ut).name);
         return (
           <p>
-            House <b>{house.name}</b> suffered casualties from the retreat and
-            chose these units to be destroyed:{" "}
+            <b>{house.name}</b>家族因撤退而遭受了伤亡，选择销毁这些单位：{" "}
             <>
               {joinReactNodes(
                 units.map((unitType, i) => (
@@ -1605,10 +1528,10 @@ export default class GameLogListComponent extends Component<GameLogListComponent
                     {unitType}
                   </b>
                 )),
-                ", ",
+                "、",
               )}
             </>
-            .
+            。
           </p>
         );
       }
@@ -1618,14 +1541,11 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const port = this.world.regions.get(data.port);
         return data.shipCount > 0 ? (
           <p>
-            House <b>{newController.name}</b> converted {data.shipCount} ship
-            {data.shipCount == 1 ? "" : "s"} from House{" "}
-            <b>{oldController.name}</b> in <b>{port.name}</b>.
+            <b>{newController.name}</b>家族在<b>{port.name}</b>将<b>{oldController.name}</b>家族的{data.shipCount}艘船只转化为己方。
           </p>
         ) : (
           <p>
-            House <b>{newController.name}</b> destroyed all{" "}
-            <b>{oldController.name}</b> ships in <b>{port.name}</b>.
+            <b>{newController.name}</b>家族摧毁了<b>{port.name}</b>中所有<b>{oldController.name}</b>家族的船只。
           </p>
         );
       }
@@ -1635,16 +1555,14 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const castle = this.game.world.regions.get(data.castle);
         return (
           <p>
-            House <b>{house.name}</b> lost {data.shipCount} Ship
-            {data.shipCount > 1 ? "s" : ""} in <b>{port.name}</b> because{" "}
-            <b>{castle.name}</b> is empty now.
+            <b>{house.name}</b>家族在<b>{port.name}</b>失去了{data.shipCount}艘船，因为<b>{castle.name}</b>现在是空的。
           </p>
         );
       }
       case "silence-at-the-wall-executed":
         return (
           <p>
-            <b>Silence at the Wall</b>: Nothing happened.
+            <b>长城的沉默</b>：什么都没有发生。
           </p>
         );
 
@@ -1654,15 +1572,13 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         if (data.choice == 0) {
           return (
             <p>
-              <b>Preemptive Raid</b>: House <b>{house.name}</b> chose to kill 2
-              of their units.
+              <b>先发制人的突袭</b>：<b>{house.name}</b>家族选择消灭2个己方单位。
             </p>
           );
         } else {
           return (
             <p>
-              <b>Preemptive Raid</b>: House <b>{house.name}</b> chose to reduce
-              2 positions on their highest Influence track.
+              <b>先发制人的突袭</b>：<b>{house.name}</b>家族选择在其最高影响力轨道上降低2个位置。
             </p>
           );
         }
@@ -1677,15 +1593,13 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         if (chooser == null) {
           return (
             <p>
-              House <b>{house.name}</b> was reduced 2 positions on the{" "}
-              <b>{trackName}</b> track.
+              <b>{house.name}</b>家族在<b>{trackName}</b>轨道上降低了2个位置。
             </p>
           );
         } else {
           return (
             <p>
-              <b>House {chooser.name}</b> chose to reduce House{" "}
-              <b>{house.name}</b> 2 positions on the <b>{trackName}</b> track.
+              <b>{chooser.name}</b>家族选择将<b>{house.name}</b>家族在<b>{trackName}</b>轨道上降低2个位置。
             </p>
           );
         }
@@ -1702,30 +1616,28 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b>
+            <b>{house.name}</b>家族
             {units.length > 0 ? (
               <>
-                {" "}
-                chose to destroy{" "}
+                选择销毁{" "}
                 {joinReactNodes(
                   units.map(([region, unitTypes]) => (
                     <span key={`preemptive_${region.id}`}>
+                      在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的{" "}
                       {joinReactNodes(
                         unitTypes.map((ut, i) => (
                           <b key={`preemptive_${ut.id}_${i}`}>{ut.name}</b>
                         )),
-                        ", ",
-                      )}{" "}
-                      in{" "}
-                      <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
+                        "、",
+                      )}
                     </span>
                   )),
-                  " and ",
+                  "和",
                 )}
-                .
+                。
               </>
             ) : (
-              <> had no units to destroy.</>
+              <>没有单位可以销毁。</>
             )}
           </p>
         );
@@ -1735,9 +1647,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Preemptive Raid</b>: A new Wildlings Attack with strength{" "}
-            <b>{data.wildlingStrength}</b> was triggered where House{" "}
-            <b>{house.name}</b> will not be participating.
+            <b>先发制人的突袭</b>：触发了一次新的野人攻击，强度为<b>{data.wildlingStrength}</b>，<b>{house.name}</b>家族将不会参与。
           </p>
         );
       }
@@ -1749,22 +1659,22 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Massing on the Milkwater</b>: House <b>{house.name}</b>{" "}
+            <b>牛奶河畔的集结</b>：<b>{house.name}</b>家族{" "}
             {houseCardsReturned.length > 0 ? (
               <>
-                took back{" "}
+                取回了{" "}
                 {joinReactNodes(
                   houseCardsReturned.map((hc) => (
                     <b key={`massing-on-the-milkwater-cards-back_${hc.id}`}>
                       {hc.name}
                     </b>
                   )),
-                  ", ",
+                  "、",
                 )}
-                .
+                。
               </>
             ) : (
-              <>had no House cards on their discard pile.</>
+              <>弃置堆中没有家族卡。</>
             )}
           </p>
         );
@@ -1774,9 +1684,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Massing on the Milkwater</b>: House <b>{lowestBidder.name}</b>{" "}
-            discards all House cards with the highest combat strength, all other
-            houses must discard one House card.
+            <b>牛奶河畔的集结</b>：<b>{lowestBidder.name}</b>家族弃置所有战斗力最高的家族卡，所有其他家族必须弃置一张家族卡。
           </p>
         );
       }
@@ -1788,20 +1696,20 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return houseCardsUsed.length > 0 ? (
           <p>
-            House <b>{house.name}</b> discarded{" "}
+            <b>{house.name}</b>家族弃置了{" "}
             {joinReactNodes(
               houseCardsUsed.map((hc) => (
                 <b key={`massing-on-the-milkwater-cards-removed_${hc.id}`}>
                   {hc.name}
                 </b>
               )),
-              ", ",
+              "、",
             )}
-            .
+            。
           </p>
         ) : (
           <p>
-            House <b>{house.name}</b> did not discard a House card.
+            <b>{house.name}</b>家族没有弃置家族卡。
           </p>
         );
       }
@@ -1811,8 +1719,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>A King Beyond the Wall</b>: House <b>{house.name}</b> chose to
-            move at the top of the <b>{trackName}</b> track.
+            <b>长城外的王</b>：<b>{house.name}</b>家族选择移至<b>{trackName}</b>轨道顶部。
           </p>
         );
       }
@@ -1821,8 +1728,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>A King Beyond the Wall</b>: House <b>{lowestBidder.name}</b> was
-            moved to the bottom of all influence tracks.
+            <b>长城外的王</b>：<b>{lowestBidder.name}</b>家族被移至所有影响力轨道的底部。
           </p>
         );
 
@@ -1832,8 +1738,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>A King Beyond the Wall</b>: House <b>{house.name}</b> chose to
-            move at the bottom of the <b>{trackName}</b> influence track.
+            <b>长城外的王</b>：<b>{house.name}</b>家族选择移至<b>{trackName}</b>影响力轨道底部。
           </p>
         );
       }
@@ -1846,30 +1751,28 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Mammoth Riders</b>: House <b>{house.name}</b>
+            <b>猛犸象骑士</b>：<b>{house.name}</b>家族
             {units.length > 0 ? (
               <>
-                {" "}
-                chose to destroy{" "}
+                选择销毁{" "}
                 {joinReactNodes(
                   units.map(([region, unitTypes]) => (
                     <span key={`mammoth-riders_${region.id}`}>
+                      在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的{" "}
                       {joinReactNodes(
                         unitTypes.map((ut, i) => (
                           <b key={`mammoth-riders_${ut.id}_${i}`}>{ut.name}</b>
                         )),
-                        ", ",
-                      )}{" "}
-                      in{" "}
-                      <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
+                        "、",
+                      )}
                     </span>
                   )),
-                  ", ",
+                  "、",
                 )}
-                .
+                。
               </>
             ) : (
-              <> had no units to destroy.</>
+              <>没有单位可以销毁。</>
             )}
           </p>
         );
@@ -1880,8 +1783,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Mammoth Riders</b>: House <b>{house.name}</b> chose to regain{" "}
-            <b>{houseCard.name}</b>.
+            <b>猛犸象骑士</b>：<b>{house.name}</b>家族选择取回<b>{houseCard.name}</b>。
           </p>
         );
       }
@@ -1890,8 +1792,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>The Horde Descends</b>: House <b>{house.name}</b> may muster
-            forces in any one Castle or Stronghold they control.
+            <b>蛮兵来袭</b>：<b>{house.name}</b>家族可以在其控制的任意一个城堡或要塞中征召部队。
           </p>
         );
       }
@@ -1904,32 +1805,30 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>The Horde Descends</b>: House <b>{house.name}</b>
+            <b>蛮兵来袭</b>：<b>{house.name}</b>家族
             {units.length > 0 ? (
               <>
-                {" "}
-                chose to destroy{" "}
+                选择销毁{" "}
                 {joinReactNodes(
                   units.map(([region, unitTypes]) => (
                     <span key={`the-horde-descends_${region.id}`}>
+                      在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的{" "}
                       {joinReactNodes(
                         unitTypes.map((ut, i) => (
                           <b key={`the-horde-descends_${ut.id}_${i}`}>
                             {ut.name}
                           </b>
                         )),
-                        ", ",
-                      )}{" "}
-                      in{" "}
-                      <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
+                        "、",
+                      )}
                     </span>
                   )),
-                  ", ",
+                  "、",
                 )}
-                .
+                。
               </>
             ) : (
-              <> had no units to destroy.</>
+              <>没有单位可以销毁。</>
             )}
           </p>
         );
@@ -1945,23 +1844,20 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <p>
             {units.length > 0 ? (
               <>
-                <b>Crow Killers</b>: House <b>{house.name}</b> replaced{" "}
+                <b>乌鸦杀手</b>：<b>{house.name}</b>家族将{" "}
                 {joinReactNodes(
                   units.map(([region, unitTypes], i) => (
                     <span key={`crow-killers-replace_${i}`}>
-                      <b>{unitTypes.length}</b> Knight
-                      {unitTypes.length != 1 ? "s" : ""} in{" "}
-                      <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
+                      <b>{unitTypes.length}</b>个骑士在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
                     </span>
                   )),
-                  ", ",
+                  "、",
                 )}{" "}
-                with Footmen.
+                替换为步兵。
               </>
             ) : (
               <>
-                <b>Crow Killers</b>: House <b>{house.name}</b> had no Knights to
-                replace with Footmen.
+                <b>乌鸦杀手</b>：<b>{house.name}</b>家族没有骑士可以替换为步兵。
               </>
             )}
           </p>
@@ -1976,18 +1872,16 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Crow Killers</b>: House <b>{house.name}</b> had to destroy{" "}
+            <b>乌鸦杀手</b>：<b>{house.name}</b>家族必须销毁{" "}
             {joinReactNodes(
               units.map(([region, unitTypes], i) => (
                 <span key={`crow-killers-kill_${i}`}>
-                  <b>{unitTypes.length}</b> Knight
-                  {unitTypes.length != 1 ? "s" : ""} in{" "}
-                  <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
+                  在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的<b>{unitTypes.length}</b>个骑士
                 </span>
               )),
-              ", ",
+              "、",
             )}
-            .
+            。
           </p>
         );
       }
@@ -2001,23 +1895,20 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return units.length > 0 ? (
           <p>
-            <b>Crow Killers</b>: House <b>{house.name}</b> replaced{" "}
+            <b>乌鸦杀手</b>：<b>{house.name}</b>家族将{" "}
             {joinReactNodes(
               units.map(([region, unitTypes], i) => (
                 <span key={`crow-killers-upgrade_${i}`}>
-                  <b>{unitTypes.length}</b> Footm
-                  {unitTypes.length == 1 ? "a" : "e"}n in{" "}
-                  <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
+                  在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的<b>{unitTypes.length}</b>个步兵
                 </span>
               )),
-              ", ",
+              "、",
             )}{" "}
-            with Knights.
+            替换为骑士。
           </p>
         ) : (
           <p>
-            <b>Crow Killers</b>: House <b>{house.name}</b> was not able to
-            replace any Footman with Knights.
+            <b>乌鸦杀手</b>：<b>{house.name}</b>家族无法将任何步兵替换为骑士。
           </p>
         );
       }
@@ -2026,9 +1917,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Skinchanger Scout</b>: House <b>{house.name}</b> gets back{" "}
-            <b>{data.powerToken}</b> Power&nbsp;token
-            {data.powerToken != 1 ? "s" : ""}.
+            <b>易肤者侦察兵</b>：<b>{house.name}</b>家族取回了<b>{data.powerToken}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2042,15 +1931,12 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <p>
-              <b>Skinchanger Scout</b>: House <b>{house.name}</b> lost all of
-              their Power&nbsp;tokens, all other houses lost 2
-              Power&nbsp;tokens.
+              <b>易肤者侦察兵</b>：<b>{house.name}</b>家族失去了所有权力&nbsp;令牌，所有其他家族失去了2枚权力&nbsp;令牌。
             </p>
             <ul>
               {powerTokensLost.map(([house, amount]) => (
                 <li key={`skinchanger-scout_${house.id}_${amount}`}>
-                  House <b>{house.name}</b> lost <b>{amount}</b>{" "}
-                  Power&nbsp;token{amount != 1 ? "s" : ""}.
+                  <b>{house.name}</b>家族失去了<b>{amount}</b>枚权力&nbsp;令牌。
                 </li>
               ))}
             </ul>
@@ -2062,8 +1948,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Rattleshirt&apos;s Raiders</b>: House <b>{house.name}</b> gained
-            one level of supply, and is now at <b>{data.newSupply}</b>.
+            <b>Rattleshirt的强盗</b>：<b>{house.name}</b>家族获得了一级补给，现在为<b>{data.newSupply}</b>级。
           </p>
         );
 
@@ -2076,12 +1961,11 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <>
-            <b>Rattleshirt&apos;s Raiders</b>: House <b>{lowestBidder.name}</b>{" "}
-            lost 2 levels of supply, all other houses lost 1 levels of supply.
+            <b>Rattleshirt的强盗</b>：<b>{lowestBidder.name}</b>家族失去了2级补给，所有其他家族失去了1级补给。
             <ul>
               {newSupply.map(([house, supply]) => (
                 <li key={`rattleshirts-raiders_${house.id}_${supply}`}>
-                  House <b>{house.name}</b> is now at <b>{supply}</b>.
+                  <b>{house.name}</b>家族现在为<b>{supply}</b>级。
                 </li>
               ))}
             </ul>
@@ -2097,8 +1981,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <ul>
             {gains.map(([house, gain]) => (
               <li key={`got_${house.id}_${gain}`}>
-                House <b>{house.name}</b> gained <b>{gain}</b> Power&nbsp;token
-                {gain != 1 ? "s" : ""}.
+                <b>{house.name}</b>家族获得了<b>{gain}</b>枚权力&nbsp;令牌。
               </li>
             ))}
           </ul>
@@ -2115,34 +1998,32 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <p>
             {killedBecauseWounded.length > 0 && (
               <>
-                House <b>{house.name}</b> suffered battle casualties because
-                these units were wounded:{" "}
+                <b>{house.name}</b>家族因这些单位受伤而遭受战斗伤亡：{" "}
                 <>
                   {joinReactNodes(
                     killedBecauseWounded.map((unitType, i) => (
                       <b key={`wounded_${unitType}_${i}`}>{unitType}</b>
                     )),
-                    ", ",
+                    "、",
                   )}
                 </>
-                .
+                。
               </>
             )}
             {killedBecauseWounded.length > 0 &&
               killedBecauseCantRetreat.length > 0 && <br />}
             {killedBecauseCantRetreat.length > 0 && (
               <>
-                House <b>{house.name}</b> suffered battle casualties because
-                these units can&apos;t retreat:{" "}
+                <b>{house.name}</b>家族因这些单位无法撤退而遭受战斗伤亡：{" "}
                 <>
                   {joinReactNodes(
                     killedBecauseCantRetreat.map((unitType, i) => (
                       <b key={`cant-retreat_${unitType}_${i}`}>{unitType}</b>
                     )),
-                    ", ",
+                    "、",
                   )}
                 </>
-                .
+                。
               </>
             )}
           </p>
@@ -2153,17 +2034,16 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const killed = data.killed.map((utid) => unitTypes.get(utid).name);
         return killed.length > 0 ? (
           <>
-            House <b>{house.name}</b> suffered battle casualties and chose these
-            units to be destroyed:{" "}
+            <b>{house.name}</b>家族遭受了战斗伤亡，选择销毁这些单位：{" "}
             <>
               {joinReactNodes(
                 killed.map((unitType, i) => (
                   <b key={`casualties_${unitType}_${i}`}>{unitType}</b>
                 )),
-                ", ",
+                "、",
               )}
             </>
-            .
+            。
           </>
         ) : (
           <></>
@@ -2176,7 +2056,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <>
-            <p>Supply levels have been adjusted:</p>
+            <p>补给等级已调整：</p>
             <div className="mt-1">
               <HouseNumberResultsComponent
                 results={supplies}
@@ -2197,21 +2077,19 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const newUserLabel = newUser ? getUserLinkOrLabel(newUser) : null;
         const reason =
           data.reason == ReplacementReason.CLOCK_TIMEOUT
-            ? " due to clock timeout"
+            ? "（因计时超时）"
             : data.reason == ReplacementReason.VOTE
-              ? " due to vote"
+              ? "（因投票）"
               : "";
 
         return (
           <>
-            <b>{getUserLinkOrLabel(oldUser)}</b> ({this.renderHouseName(house)})
-            was replaced by {newUserLabel ? <b>{newUserLabel}</b> : " a vassal"}
-            {reason}.<br />
+            <b>{getUserLinkOrLabel(oldUser)}</b>（{this.renderHouseName(house)}）
+            被{newUserLabel ? <b>{newUserLabel}</b> : "附庸"}替代{reason}。<br />
             {newCommanderHouse && (
               <>
-                Until the next vassal claim phase, {this.renderHouseName(house)}{" "}
-                has been randomly assigned to{" "}
-                {this.renderHouseName(newCommanderHouse)}.
+                在下一个附庸宣称阶段之前，{this.renderHouseName(house)}已随机分配给{" "}
+                {this.renderHouseName(newCommanderHouse)}。
               </>
             )}
           </>
@@ -2223,8 +2101,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <>
-            Vassal house <b>{house.name}</b> was replaced by{" "}
-            <b>{getUserLinkOrLabel(user)}</b>.
+            附庸家族<b>{house.name}</b>被<b>{getUserLinkOrLabel(user)}</b>替代。
           </>
         );
       }
@@ -2236,20 +2113,18 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <p>
             {vassals.length > 0 ? (
               <>
-                House <b>{house.name}</b> claimed{" "}
+                <b>{house.name}</b>家族宣称了{" "}
                 {joinReactNodes(
                   vassals.map((v) => (
                     <b key={`vassals-claimed_${v.id}`}>{v.name}</b>
                   )),
-                  ", ",
+                  "、",
                 )}{" "}
-                as vassal{vassals.length > 1 && "s"}.
+                为附庸。
               </>
             ) : (
               <>
-                House <b>{house.name}</b> has declined to command a vassal and
-                has handed their set of vassal order tokens to the next player
-                on the Iron Throne track.
+                <b>{house.name}</b>家族拒绝了指挥附庸，并将其附庸令牌组传给了铁王座轨道上的下一个玩家。
               </>
             )}
           </p>
@@ -2259,8 +2134,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            Commanding House <b>{house.name}</b> gained a Power&nbsp;token for
-            this battle.
+            指挥家族<b>{house.name}</b>因此战获得了一枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2269,8 +2143,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const casualty = unitTypes.get(data.casualty).name;
         return (
           <p>
-            <b>Beric Dondarrion</b>: House <b>{house.name}</b> chose a{" "}
-            <b>{casualty}</b> to be destroyed.
+            <b>Beric Dondarrion</b>：<b>{house.name}</b>家族选择销毁一个<b>{casualty}</b>。
           </p>
         );
       }
@@ -2278,8 +2151,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Varys</b>: House <b>{house.name}</b> is now on top of the
-            Fiefdoms track.
+            <b>Varys</b>：<b>{house.name}</b>家族现在位于封邑轨道顶部。
           </p>
         );
       }
@@ -2291,9 +2163,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>{usedByHouseCard.name}</b>: House <b>{house.name}</b> randomly
-            chose <b>{newHouseCard.name}</b> as{" "}
-            <b>{affectedHouse.name}&apos;s</b> new House card.
+            <b>{usedByHouseCard.name}</b>：<b>{house.name}</b>家族随机选择了<b>{newHouseCard.name}</b>作为<b>{affectedHouse.name}</b>家族的新家族卡。
           </p>
         );
       }
@@ -2302,9 +2172,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const region = this.game.world.regions.get(data.region);
         return (
           <p>
-            <b>Jon Conningtion</b>: House <b>{house.name}</b> chose to recruit a
-            Knight in <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
-            .
+            <b>Jon Connington</b>：<b>{house.name}</b>家族选择在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>招募一个骑士。
           </p>
         );
       }
@@ -2312,8 +2180,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Bronn</b>: House <b>{house.name}</b> chose to discard 2
-            Power&nbsp;tokens to reduce Bron&apos;s combat strength to 0.
+            <b>Bronn</b>：<b>{house.name}</b>家族选择弃置2枚权力&nbsp;令牌，将Bronn的战斗力降至0。
           </p>
         );
       }
@@ -2321,9 +2188,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Littlefinger</b>: House <b>{house.name}</b> gained{" "}
-            <b>{data.powerTokens}</b> Power&nbsp;token
-            {data.powerTokens != 1 ? "s" : ""}.
+            <b>Littlefinger</b>：<b>{house.name}</b>家族获得了<b>{data.powerTokens}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2332,10 +2197,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const affectedHouse = this.game.houses.get(data.affectedHouse);
         return (
           <p>
-            <b>Alayne Stone</b>: House <b>{house.name}</b> forced House{" "}
-            <b>{affectedHouse.name}</b> to discard all their{" "}
-            <b>{data.lostPowerTokens}</b> available Power&nbsp;token
-            {data.lostPowerTokens != 1 ? "s" : ""}.
+            <b>Alayne Stone</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族弃置所有<b>{data.lostPowerTokens}</b>枚可用权力&nbsp;令牌。
           </p>
         );
       }
@@ -2343,9 +2205,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Lysa Arryn</b>: House <b>{house.name}</b> gained{" "}
-            <b>{data.powerTokens}</b> Power&nbsp;token
-            {data.powerTokens != 1 ? "s" : ""}.
+            <b>Lysa Arryn</b>：<b>{house.name}</b>家族获得了<b>{data.powerTokens}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2357,13 +2217,12 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <p>
-              <b>Anya Waynwood</b>:
+              <b>Anya Waynwood</b>：
             </p>
             <ul>
               {gains.map(([house, gain]) => (
                 <li key={`anya-waynwood_${house.id}_${gain}`}>
-                  House <b>{house.name}</b> gained <b>{gain}</b>{" "}
-                  Power&nbsp;token{gain != 1 ? "s" : ""}.
+                  <b>{house.name}</b>家族获得了<b>{gain}</b>枚权力&nbsp;令牌。
                 </li>
               ))}
             </ul>
@@ -2379,15 +2238,13 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Robert Arryn</b>: House <b>{house.name}</b> decided to remove{" "}
-            <b>Robert Arryn</b>{" "}
+            <b>Robert Arryn</b>：<b>{house.name}</b>家族决定将<b>Robert Arryn</b>{" "}
             {removedHouseCard && (
               <>
-                and <b>{removedHouseCard.name}</b> of{" "}
-                <b>{affectedHouse.name}</b>{" "}
+                以及<b>{affectedHouse.name}</b>家族的<b>{removedHouseCard.name}</b>{" "}
               </>
             )}
-            from the game.
+            从游戏中移除。
           </p>
         );
       }
@@ -2397,8 +2254,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>{houseCard.name}</b> of House <b>{house.name}</b> was removed
-            from the game.
+            <b>{house.name}</b>家族的<b>{houseCard.name}</b>已从游戏中移除。
           </p>
         );
       }
@@ -2408,9 +2264,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Viserys Targaryen</b>: House <b>{house.name}</b> decided to add
-            the strength <b>{houseCard.combatStrength}</b> from{" "}
-            <b>{houseCard.name}</b>.
+            <b>Viserys Targaryen</b>：<b>{house.name}</b>家族决定添加<b>{houseCard.name}</b>的战斗力<b>{houseCard.combatStrength}</b>。
           </p>
         );
       }
@@ -2420,9 +2274,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Illyrio Mopatis</b>: House <b>{house.name}</b> gained{" "}
-            <b>{powerTokensGained}</b> Power&nbsp;token
-            {powerTokensGained != 1 ? "s" : ""}.
+            <b>Illyrio Mopatis</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2432,10 +2284,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Daenerys Targaryen</b>: House <b>{house.name}</b> forced House{" "}
-            <b>{affectedHouse.name}</b> to discard{" "}
-            <b>{data.powerTokensDiscarded}</b> Power&nbsp;token
-            {data.powerTokensDiscarded != 1 ? "s" : ""}.
+            <b>Daenerys Targaryen</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族弃置<b>{data.powerTokensDiscarded}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2444,8 +2293,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const houseCard = this.allHouseCards.get(data.houseCard);
         return (
           <p>
-            <b>Missandei</b>: House <b>{house.name}</b> decided to return{" "}
-            <b>{houseCard.name}</b> to hand.
+            <b>Missandei</b>：<b>{house.name}</b>家族决定将<b>{houseCard.name}</b>返回手中。
           </p>
         );
       }
@@ -2459,9 +2307,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
               <img src={presentImage} width="32px" />
             </Col>
             <Col>
-              House <b>{house.name}</b> gifted <b>{data.powerTokens}</b>{" "}
-              Power&nbsp;token{data.powerTokens != 1 ? "s" : ""} to House{" "}
-              <b>{affectedHouse.name}</b>.
+              <b>{house.name}</b>家族赠予了<b>{affectedHouse.name}</b>家族<b>{data.powerTokens}</b>枚权力&nbsp;令牌。
             </Col>
           </Row>
         );
@@ -2471,8 +2317,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const track = this.game.getNameInfluenceTrack(data.trackerI);
         return (
           <p>
-            House <b>{house.name}</b> has chosen position <b>{data.position}</b>{" "}
-            on <b>{track} Track</b>.
+            <b>{house.name}</b>家族已选择<b>{track}轨道</b>的第<b>{data.position}</b>位。
           </p>
         );
       }
@@ -2480,7 +2325,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            House <b>{house.name}</b> has decided ties.
+            <b>{house.name}</b>家族已决定了平局。
           </p>
         );
       }
@@ -2488,16 +2333,14 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         const verb =
           data.discardedPowerTokens == 0
-            ? "place no loyalty\xa0token"
+            ? "不放置忠诚\xa0令牌"
             : data.discardedPowerTokens == 1
-              ? `place ${data.loyaltyTokenCount > 1 ? "loyalty\xa0tokens" : "a loyalty\xa0token"}`
+              ? `放置${data.loyaltyTokenCount > 1 ? "忠诚\xa0令牌" : "一枚忠诚\xa0令牌"}`
               : null;
         return (
           <p>
-            House <b>{house.name}</b> decided to discard{" "}
-            <b>{data.discardedPowerTokens}</b> Power&nbsp;token
-            {data.discardedPowerTokens != 1 && "s"}
-            {verb && ` and ${verb}`}.
+            <b>{house.name}</b>家族决定弃置<b>{data.discardedPowerTokens}</b>枚权力&nbsp;令牌
+            {verb && `并${verb}`}。
           </p>
         );
       }
@@ -2505,8 +2348,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const region = this.world.regions.get(data.region);
         return (
           <p>
-            A loyalty&nbsp;token has been placed in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            一枚忠诚&nbsp;令牌已放置在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>。
           </p>
         );
       }
@@ -2526,34 +2368,27 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         if (data.ignored) {
           return (
             <p>
-              <b>Fire Made Flesh</b>: House <b>{house.name}</b> decided to do
-              nothing.
+              <b>血火同源</b>：<b>{house.name}</b>家族决定什么都不做。
             </p>
           );
         } else if (data.dragonKilledInRegion) {
           const region = this.world.regions.get(data.dragonKilledInRegion);
           return (
             <p>
-              <b>Fire Made Flesh</b>: House <b>{house.name}</b> decided to
-              destroy a dragon in{" "}
-              <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+              <b>血火同源</b>：<b>{house.name}</b>家族决定在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>销毁一条龙。
             </p>
           );
         } else if (data.removedDragonStrengthToken) {
           return (
             <p>
-              <b>Fire Made Flesh</b>: House <b>{house.name}</b> decided to
-              remove the dragon strength token from round{" "}
-              {data.removedDragonStrengthToken}.
+              <b>血火同源</b>：<b>{house.name}</b>家族决定移除第{data.removedDragonStrengthToken}轮的龙力量令牌。
             </p>
           );
         } else if (data.regainedDragonRegion) {
           const region = this.world.regions.get(data.regainedDragonRegion);
           return (
             <p>
-              <b>Fire Made Flesh</b>: House <b>{house.name}</b> decided to place
-              a dragon in{" "}
-              <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+              <b>血火同源</b>：<b>{house.name}</b>家族决定在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>放置一条龙。
             </p>
           );
         } else {
@@ -2567,9 +2402,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Playing with Fire</b>: House <b>{house.name}</b> chose to place a{" "}
-            <b>{unitType.name}</b> in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>玩火自焚</b>：<b>{house.name}</b>家族选择在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>放置一个<b>{unitType.name}</b>。
           </p>
         );
       }
@@ -2579,8 +2412,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>The Long Plan</b>: House <b>{house.name}</b> chose House{" "}
-            <b>{affectedHouse.name}</b> to place 2 loyalty&nbsp;tokens.
+            <b>长远计划</b>：<b>{house.name}</b>家族选择了<b>{affectedHouse.name}</b>家族放置2枚忠诚&nbsp;令牌。
           </p>
         );
       }
@@ -2590,8 +2422,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         if (data.powerTokensDiscardedToCancelMovement == 0) {
           return (
             <p>
-              House <b>{house.name}</b> chose not to cancel the previous
-              movement.
+              <b>{house.name}</b>家族选择不取消之前的移动。
             </p>
           );
         } else if (
@@ -2600,11 +2431,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         ) {
           return (
             <p>
-              House <b>{house.name}</b> discarded{" "}
-              <b>{data.powerTokensDiscardedToCancelMovement}</b>{" "}
-              Power&nbsp;token
-              {data.powerTokensDiscardedToCancelMovement != 1 ? "s" : ""} to
-              cancel the previous movement.
+              <b>{house.name}</b>家族弃置了<b>{data.powerTokensDiscardedToCancelMovement}</b>枚权力&nbsp;令牌以取消之前的移动。
             </p>
           );
         } else if (data.regionFrom && data.regionTo) {
@@ -2613,9 +2440,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
           return (
             <p>
-              House <b>{house.name}</b> moved a loyalty&nbsp;token from{" "}
-              <b>{this.fogOfWar ? fogOfWarPlaceholder : regionFrom.name}</b> to{" "}
-              <b>{this.fogOfWar ? fogOfWarPlaceholder : regionTo.name}</b>.
+              <b>{house.name}</b>家族将一枚忠诚&nbsp;令牌从<b>{this.fogOfWar ? fogOfWarPlaceholder : regionFrom.name}</b>移至<b>{this.fogOfWar ? fogOfWarPlaceholder : regionTo.name}</b>。
             </p>
           );
         } else {
@@ -2630,10 +2455,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <p>
-              House <b>{house.name}</b> resolved an <b>Iron&nbsp;Bank</b> order
-              in <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b> and
-              paid <b>{data.paid}</b> Power&nbsp;token
-              {data.paid != 1 ? "s" : ""} for
+              <b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>执行了<b>铁&nbsp;银行</b>令牌，支付了<b>{data.paid}</b>枚权力&nbsp;令牌，获得了
             </p>
             <div style={{ display: "flex", justifyContent: "center" }}>
               <LoanCardComponent loanCard={loan} />
@@ -2648,13 +2470,11 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return house ? (
           <p>
-            House <b>{house.name}</b> removed their <b>{orderType.name}</b>{" "}
-            order in <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>{house.name}</b>家族移除了在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的<b>{orderType.name}</b>令牌。
           </p>
         ) : (
           <p>
-            A <b>{orderType.name}</b> order has been removed from{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>中的一个<b>{orderType.name}</b>令牌已被移除。
           </p>
         );
       }
@@ -2663,12 +2483,10 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const debt = data.cost + data.paid;
         return (
           <p>
-            House <b>{house.name}</b> paid an interest of{" "}
-            <b>{Math.abs(data.paid)}</b> Power token
-            {Math.abs(data.paid) != 1 ? "s" : ""} to the Iron&nbsp;Bank.
+            <b>{house.name}</b>家族向铁&nbsp;银行支付了<b>{Math.abs(data.paid)}</b>枚权力令牌的利息。
             {debt > 0 ? (
               <>
-                &nbsp;<b>{debt}</b> interest debt could not be paid.
+                &nbsp;<b>{debt}</b>枚利息债务无法支付。
               </>
             ) : (
               ""
@@ -2686,30 +2504,29 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Debts to the Iron&nbsp;Bank</b>:{" "}
+            <b>铁&nbsp;银行债务</b>：{" "}
             {units.length > 0 ? (
               <>
-                House <b>{resolver.name}</b> chose to destroy{" "}
+                <b>{resolver.name}</b>家族选择销毁<b>{house.name}</b>家族的{" "}
                 {joinReactNodes(
                   units.map(([region, unitTypes]) => (
                     <span key={`pay-debt_${region.id}_${house.id}`}>
+                      在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的{" "}
                       {joinReactNodes(
                         unitTypes.map((ut, i) => (
                           <b key={`pay-debt_${ut.id}_${i}`}>{ut.name}</b>
                         )),
-                        ", ",
-                      )}{" "}
-                      in{" "}
-                      <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
+                        "、",
+                      )}
                     </span>
                   )),
-                  ", ",
-                )}{" "}
-                of House <b>{house.name}</b>.
+                  "、",
+                )}
+                。
               </>
             ) : (
               <>
-                House <b>{house.name} </b> had no units to destroy.
+                <b>{house.name}</b>家族没有单位可以销毁。
               </>
             )}
           </p>
@@ -2719,8 +2536,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Customs Officer</b>: House <b>{house.name}</b> gained{" "}
-            <b>{data.gained}</b> Power&nbsp;token{data.gained != 1 ? "s" : ""}.
+            <b>海关官员</b>：<b>{house.name}</b>家族获得了<b>{data.gained}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2736,32 +2552,31 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const loan = loanCardTypes.get(data.loanType);
         return (
           <p>
-            <b>{loan.name}</b>: House <b>{house.name}</b>
+            <b>{loan.name}</b>：<b>{house.name}</b>家族
             {placedSellswords.length > 0 ? (
               <>
                 {" "}
-                chose to place{" "}
+                选择放置{" "}
                 {joinReactNodes(
                   placedSellswords.map(([region, unitTypes]) => (
                     <span key={`place-sellsword_${region.id}`}>
+                      在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的{" "}
                       {joinReactNodes(
                         unitTypes.map((ut, i) => (
                           <b key={`place-sellsword_${region.id}_${ut.id}_${i}`}>
                             {ut.name}
                           </b>
                         )),
-                        ", ",
-                      )}{" "}
-                      in{" "}
-                      <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
+                        "、",
+                      )}
                     </span>
                   )),
-                  " and ",
+                  "和",
                 )}
-                .
+                。
               </>
             ) : (
-              <> placed no sellswords.</>
+              <>没有放置雇佣兵。</>
             )}
           </p>
         );
@@ -2806,9 +2621,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const region = this.world.regions.get(data.region);
         return (
           <p>
-            <b>Pyromancer</b>: House <b>{house.name}</b> chose to degrade{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b> and place
-            a <b>{data.upgradeType}</b> there.
+            <b>炼火师</b>：<b>{house.name}</b>家族选择降级<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>并在那里放置一个<b>{data.upgradeType}</b>。
           </p>
         );
       }
@@ -2817,11 +2630,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const region = this.world.regions.get(data.region);
         return (
           <p>
-            <b>Expert Artificer</b>: House <b>{house.name}</b> chose to place a{" "}
-            <b>Crown</b> in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b> and
-            gained <b>{data.gainedPowerTokens}</b> Power token
-            {data.gainedPowerTokens != 1 ? "s" : ""}.
+            <b>专家工匠</b>：<b>{house.name}</b>家族选择在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>放置一顶<b>皇冠</b>，并获得了<b>{data.gainedPowerTokens}</b>枚权力令牌。
           </p>
         );
       }
@@ -2830,17 +2639,16 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const regions = data.regions.map((rid) => this.world.regions.get(rid));
         return (
           <p>
-            <b>Loyal Maester</b>: House <b>{house.name}</b> chose to place a{" "}
-            <b>Barrel</b> in{" "}
+            <b>忠诚学士</b>：<b>{house.name}</b>家族选择在{" "}
             {joinReactNodes(
               regions.map((r) => (
                 <b key={`loyal_maester_${r.id}`}>
                   {this.fogOfWar ? fogOfWarPlaceholder : r.name}
                 </b>
               )),
-              " and in ",
+              "和",
             )}
-            .
+            放置一个<b>木桶</b>。
           </p>
         );
       }
@@ -2849,17 +2657,16 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const regions = data.regions.map((rid) => this.world.regions.get(rid));
         return (
           <p>
-            <b>Master-at-Arms</b>: House <b>{house.name}</b> chose to upgrade
-            the castles in{" "}
+            <b>军械长</b>：<b>{house.name}</b>家族选择升级{" "}
             {joinReactNodes(
               regions.map((r) => (
                 <b key={`master-at-arms_${r.id}`}>
                   {this.fogOfWar ? fogOfWarPlaceholder : r.name}
                 </b>
               )),
-              " and in ",
+              "和",
             )}
-            .
+            的城堡。
           </p>
         );
       }
@@ -2868,10 +2675,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const region = this.world.regions.get(data.region);
         return (
           <p>
-            <b>Savvy Steward</b>: House <b>{house.name}</b> chose to place a{" "}
-            <b>Barrel</b> in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>. Their
-            new supply level is <b>{data.newSupply}</b>.
+            <b>精明管家</b>：<b>{house.name}</b>家族选择在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>放置一个<b>木桶</b>。其新补给等级为<b>{data.newSupply}</b>。
           </p>
         );
       }
@@ -2880,13 +2684,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Spymaster</b>: House <b>{house.name}</b> chose Westeros deck{" "}
-            <b>{data.westerosDeckI + 1}</b> and put{" "}
-            <b>{data.westerosCardsCountForTopOfDeck}</b> card
-            {data.westerosCardsCountForTopOfDeck != 1 ? "s" : ""} on top of the
-            deck and <b>{data.westerosCardsCountForBottomOfDeck}</b> card
-            {data.westerosCardsCountForBottomOfDeck != 1 ? "s" : ""} to the
-            bottom of the deck.
+            <b>间谍大师</b>：<b>{house.name}</b>家族选择了韦斯特洛牌组<b>{data.westerosDeckI + 1}</b>，将<b>{data.westerosCardsCountForTopOfDeck}</b>张牌放在牌堆顶部，将<b>{data.westerosCardsCountForBottomOfDeck}</b>张牌放在牌堆底部。
           </p>
         );
       }
@@ -2895,7 +2693,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b> has chosen their 3 objectives.
+            <b>{house.name}</b>家族已选择了他们的3个目标。
           </p>
         );
       }
@@ -2904,7 +2702,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b> drew a new Objective card.
+            <b>{house.name}</b>家族抽取了一张新的目标卡。
           </p>
         );
       }
@@ -2913,16 +2711,15 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b>{" "}
+            <b>{house.name}</b>家族{" "}
             {data.scored ? (
               <>
-                scored their Special Objective and now has a total of{" "}
-                <b>{data.newTotal}</b> victory points
+                获得了特殊目标的分数，现在共有<b>{data.newTotal}</b>个胜利点数
               </>
             ) : (
-              <>did not score their Special Objective</>
+              <>没有获得特殊目标的分数</>
             )}
-            .
+            。
           </p>
         );
       }
@@ -2936,10 +2733,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return objective != null ? (
           <>
             <p>
-              House <b>{house.name}</b> scored <b>{objective.name}</b>, awarded{" "}
-              <b>{data.victoryPoints}</b>&nbsp;victory&nbsp;point
-              {data.victoryPoints != 1 ? "s" : ""} and now has a total of{" "}
-              <b>{data.newTotal}</b>&nbsp;victory&nbsp;points.
+              <b>{house.name}</b>家族完成了<b>{objective.name}</b>，获得了<b>{data.victoryPoints}</b>&nbsp;个胜利点数，现在共有<b>{data.newTotal}</b>&nbsp;个胜利点数。
             </p>
             <div style={{ display: "flex", justifyContent: "center" }}>
               <ObjectiveCardComponent objectiveCard={objective} size="small" />
@@ -2947,7 +2741,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           </>
         ) : (
           <>
-            House <b>{house.name}</b> did not score an Objective card.
+            <b>{house.name}</b>家族没有完成目标卡。
           </>
         );
       }
@@ -2955,9 +2749,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Ironborn Raid</b>: House <b>{house.name}</b> was reduced one
-            position on the Victory track and now has a total of{" "}
-            <b>{data.newTotal}</b> victory points.
+            <b>铁人突袭</b>：<b>{house.name}</b>家族在胜利轨道上降低了一个位置，现在共有<b>{data.newTotal}</b>个胜利点数。
           </p>
         );
       }
@@ -2965,8 +2757,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Shifting Ambitions</b>: House <b>{house.name}</b> put one
-            Objective card to the pool.
+            <b>转变野心</b>：<b>{house.name}</b>家族将一张目标卡放入牌池。
           </p>
         );
       }
@@ -2977,8 +2768,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <p>
-              <b>Shifting Ambitions</b>: House <b>{house.name}</b> choose{" "}
-              <b>{objective.name}</b> from the Objective card pool.
+              <b>转变野心</b>：<b>{house.name}</b>家族从目标卡牌池中选择了<b>{objective.name}</b>。
             </p>
             <div style={{ display: "flex", justifyContent: "center" }}>
               <ObjectiveCardComponent objectiveCard={objective} size="small" />
@@ -2991,9 +2781,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>New Information</b>: House <b>{house.name}</b> chose one
-            Objective card in their hand and shuffled it back into the objective
-            deck.
+            <b>新情报</b>：<b>{house.name}</b>家族选择了手中的一张目标卡并将其洗回目标牌组。
           </p>
         );
       }
@@ -3009,7 +2797,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return objectivesOfHouses.map(([house, objectives]) => (
           <Col xs={12} key={`objectives-of-house_${house.id}`}>
             <Col xs={12} className="text-center">
-              Remaining Objectives of House <b>{house.name}</b>.
+              <b>{house.name}</b>家族的剩余目标。
             </Col>
             <Col xs="12">
               <Row className="justify-content-center">
@@ -3028,9 +2816,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            A <b>garrison token</b> with strength <b>{data.strength}</b> was{" "}
-            <b>removed</b> from{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            一枚强度为<b>{data.strength}</b>的<b>驻军令牌</b>已从<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b><b>移除</b>。
           </p>
         );
       }
@@ -3039,9 +2825,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            A <b>garrison token</b> with strength <b>{data.strength}</b> was{" "}
-            <b>returned</b> to{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            一枚强度为<b>{data.strength}</b>的<b>驻军令牌</b>已<b>返回</b>至<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>。
           </p>
         );
       }
@@ -3050,8 +2834,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b> was not able to draw a new Objective card
-            because the deck is empty.
+            <b>{house.name}</b>家族无法抽取新的目标卡，因为牌组已空。
           </p>
         );
       }
@@ -3059,7 +2842,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         if (data.onlySnapshot) return null;
         return (
           <p id={`gamelog-orders-revealed-round-${currentRound}`}>
-            Orders were revealed.
+            令牌已揭示。
           </p>
         );
       }
@@ -3074,19 +2857,18 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{house.name}</b> took back their discarded House cards (
+            <b>{house.name}</b>家族取回了弃置的家族卡（
             {joinReactNodes(
               returnedHouseCards.map((hc) => (
                 <b key={`house-cards-returned_${hc.id}`}>{hc.name}</b>
               )),
-              ", ",
+              "、",
             )}
-            ).
+            ）。
             {houseCardDiscarded ? (
               <>
                 <br />
-                <b>{houseCardDiscarded.name}</b> was played as the last card and
-                remains discarded.
+                <b>{houseCardDiscarded.name}</b>作为最后一张牌被打出，仍处于弃置状态。
               </>
             ) : (
               <></>
@@ -3100,9 +2882,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Balon Greyjoy</b>: House <b>{house.name}</b> gained{" "}
-            <b>{powerTokensGained}</b> Power&nbsp;token
-            {powerTokensGained != 1 ? "s" : ""}.
+            <b>Balon Greyjoy</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -3113,9 +2893,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Mace Tyrell</b>: House <b>{house.name}</b> decided to place a{" "}
-            <b>{order.type.name}</b> order in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>Mace Tyrell</b>：<b>{house.name}</b>家族决定在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>放置一个<b>{order.type.name}</b>令牌。
           </p>
         );
       }
@@ -3124,8 +2902,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const houseCard = this.allHouseCards.get(data.houseCard);
         return (
           <p>
-            <b>Bran Stark</b>: House <b>{house.name}</b> decided to return{" "}
-            <b>{houseCard.name}</b> to hand.
+            <b>Bran Stark</b>：<b>{house.name}</b>家族决定将<b>{houseCard.name}</b>返回手中。
           </p>
         );
       }
@@ -3135,10 +2912,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Cersei Lannister</b>: House <b>{house.name}</b> forced House{" "}
-            <b>{affectedHouse.name}</b> to discard{" "}
-            <b>{data.powerTokensDiscarded}</b> Power&nbsp;token
-            {data.powerTokensDiscarded != 1 ? "s" : ""}.
+            <b>Cersei Lannister</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族弃置<b>{data.powerTokensDiscarded}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -3148,9 +2922,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Doran Martell</b>: House <b>{house.name}</b> moved House{" "}
-            <b>{affectedHouse.name}</b> to the bottom of the <b>Fiefdoms</b>{" "}
-            track.
+            <b>Doran Martell</b>：<b>{house.name}</b>家族将<b>{affectedHouse.name}</b>家族移至<b>封邑</b>轨道底部。
           </p>
         );
       }
@@ -3158,9 +2930,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Melisandre of Asshai</b>: House <b>{house.name}</b> gained{" "}
-            <b>{data.powerTokens}</b> Power&nbsp;token
-            {data.powerTokens != 1 ? "s" : ""}.
+            <b>阿夏的梅丽珊卓</b>：<b>{house.name}</b>家族获得了<b>{data.powerTokens}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -3169,11 +2939,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const affectedHouse = this.game.houses.get(data.affectedHouse);
         return (
           <p>
-            <b>Salladhar Saan</b>: House <b>{house.name}</b> gained{" "}
-            <b>{data.powerTokensGained}</b> Power&nbsp;token
-            {data.powerTokensGained != 1 ? "s" : ""}. House{" "}
-            <b>{affectedHouse.name}</b> lost <b>{data.powerTokensLost}</b>{" "}
-            Power&nbsp;token{data.powerTokensLost != 1 ? "s" : ""}.
+            <b>Salladhar Saan</b>：<b>{house.name}</b>家族获得了<b>{data.powerTokensGained}</b>枚权力&nbsp;令牌。<b>{affectedHouse.name}</b>家族失去了<b>{data.powerTokensLost}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -3181,8 +2947,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Ser Davos Seaworth</b>: House <b>{house.name}</b> has spent{" "}
-            <b>2</b> Power&nbsp;tokens and gained 1 Fortification Icon.
+            <b>Ser Davos Seaworth</b>：<b>{house.name}</b>家族花费了<b>2</b>枚权力&nbsp;令牌并获得了1个防御图标。
           </p>
         );
       }
@@ -3192,8 +2957,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>{houseCard.name}</b> prevented casualties of House{" "}
-            <b>{house.name}</b>.
+            <b>{houseCard.name}</b>阻止了<b>{house.name}</b>家族的伤亡。
           </p>
         );
       }
@@ -3204,9 +2968,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Ser Ilyn Payne</b>: House <b>{house.name}</b> forced House{" "}
-            <b>{affectedHouse.name}</b> to lose a casualty. House{" "}
-            <b>{affectedHouse.name}</b> chose a <b>{unitType.name}</b>.
+            <b>Ser Ilyn Payne</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族承受一个伤亡。<b>{affectedHouse.name}</b>家族选择了一个<b>{unitType.name}</b>。
           </p>
         );
       }
@@ -3216,8 +2978,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Stannis Baratheon</b>: House <b>{house.name}</b> has stolen the
-            Iron Throne dominance token from House <b>{oldThroneOwner.name}</b>.
+            <b>Stannis Baratheon</b>：<b>{house.name}</b>家族从<b>{oldThroneOwner.name}</b>家族夺取了铁王座支配令牌。
           </p>
         );
       }
@@ -3227,18 +2988,15 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Aeron Damphair</b>: House <b>{house.name}</b> chose to discard{" "}
-            <b>2</b> Power tokens to use <b>{newHouseCard.name}</b> as their new
-            House card
+            <b>Aeron Damphair</b>：<b>{house.name}</b>家族选择弃置<b>2</b>枚权力令牌，使用<b>{newHouseCard.name}</b>作为新家族卡
             {data.reducedCombatStrength ? (
               <>
-                {" "}
-                at the cost of <b>-1</b> combat strength
+                ，代价是<b>-1</b>战斗力
               </>
             ) : (
               ""
             )}
-            .
+            。
           </p>
         );
       }
@@ -3248,20 +3006,18 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            A <b>Power token</b> of House <b>{house.name}</b> was removed from{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            <b>{house.name}</b>家族的一枚<b>权力令牌</b>从<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>被移除。
           </p>
         );
       }
       case "game-paused": {
-        return <p>The game was paused by vote.</p>;
+        return <p>游戏已通过投票暂停。</p>;
       }
       case "game-resumed": {
         return (
           <p>
-            The game was{" "}
-            {data.autoResumed ? "automatically resumed" : "resumed by vote"}.
-            Pause time: {secondsToString(data.pauseTimeInSeconds, true)}
+            游戏已{data.autoResumed ? "自动恢复" : "通过投票恢复"}。
+            暂停时间：{secondsToString(data.pauseTimeInSeconds, true)}
           </p>
         );
       }
@@ -3272,18 +3028,17 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            House <b>{supporter.name}</b>{" "}
+            <b>{supporter.name}</b>家族{" "}
             {data.refused ? (
               <>
-                refused to grant support to House <b>{house.name}</b>
+                拒绝向<b>{house.name}</b>家族提供支援
               </>
             ) : (
               <>
-                would support House <b>{house.name}</b>
+                愿意支援<b>{house.name}</b>家族
               </>
             )}{" "}
-            to attack the Neutral Force in{" "}
-            <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>.
+            攻击<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>中的中立势力。
           </p>
         );
       }
@@ -3298,9 +3053,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <>
-            <b>{getUserLinkOrLabel(initiator)}</b> (House{" "}
-            <b>{initiatorHouse.name}</b>) swapped houses with{" "}
-            {<b>{newUserLabel}</b>} (House <b>{swappingHouse.name}</b>).
+            <b>{getUserLinkOrLabel(initiator)}</b>（<b>{initiatorHouse.name}</b>家族）与{<b>{newUserLabel}</b>}（<b>{swappingHouse.name}</b>家族）互换了家族。
           </>
         );
       }
@@ -3310,15 +3063,14 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           : null;
         return (
           <>
-            The execution of{" "}
             {westerosCardType ? (
               <>
-                the Westeros card <b>{westerosCardType.name}</b> :{" "}
+                韦斯特洛卡<b>{westerosCardType.name}</b>的执行：{" "}
               </>
             ) : (
-              <>Westeros deck 4 </>
+              <>韦斯特洛牌组4</>
             )}
-            was skipped because House <b>Targaryen</b> is <b>{data.reason}</b>.
+            已跳过，因为<b>坦格利安</b>家族是<b>{data.reason}</b>。
           </>
         );
       }
@@ -3327,9 +3079,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            There was no further loyalty token available that could have been
-            placed in <b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>
-            .
+            没有可用的忠诚令牌可以放置在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>。
           </p>
         );
       }
@@ -3340,9 +3090,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <>
-            <b>Dragon revenge</b>: The last <b>{unitType.name}</b> of House{" "}
-            <b>{house.name}</b> has been transformed into a <b>Dragon</b> in{" "}
-            <b>{region.name}</b>.
+            <b>龙的复仇</b>：<b>{house.name}</b>家族的最后一个<b>{unitType.name}</b>在<b>{region.name}</b>中被转化为一条<b>龙</b>。
           </>
         );
       }
@@ -3363,7 +3111,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
   renderHouseName(house: House): ReactNode {
     return (
       <>
-        House <b style={{ color: house.color }}>{house.name}</b>
+        <b style={{ color: house.color }}>{house.name}</b>家族
       </>
     );
   }

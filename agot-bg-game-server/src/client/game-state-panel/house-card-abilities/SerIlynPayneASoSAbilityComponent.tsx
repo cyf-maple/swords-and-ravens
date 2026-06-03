@@ -14,7 +14,7 @@ export default class SerIlynPayneASoSAbilityComponent extends Component<GameStat
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Ser Ilyn Payne</b>: House <b>{this.props.gameState.combatGameState.getEnemy(this.props.gameState.house).name}</b> must lose one casualty.
+                    <b>瑟·伊林·佩恩：</b><b>{this.props.gameState.combatGameState.getEnemy(this.props.gameState.house).name}</b>家族必须承受一次伤亡。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SelectUnitsGameState, SelectUnitsComponent]

@@ -17,8 +17,7 @@ export default class SerIlynPayneAbilityComponent extends Component<GameStateCom
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Ser Ilyn Payne</b>: House <b>{this.props.gameState.house.name}</b> may kill a Footman of
-                    House <b>{this.props.gameState.combatGameState.getEnemy(this.props.gameState.house).name}</b>.
+                    <b>瑟·伊林·佩恩：</b><b>{this.props.gameState.house.name}</b>家族可以消灭<b>{this.props.gameState.combatGameState.getEnemy(this.props.gameState.house).name}</b>家族的一支步兵。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

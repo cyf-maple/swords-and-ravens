@@ -17,7 +17,7 @@ export default class BranStarkAbilityComponent extends Component<GameStateCompon
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Bran Stark</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may return one House card from their discard pile.
+                    <b>布兰·史塔克：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以从弃牌堆中取回一张家族卡。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

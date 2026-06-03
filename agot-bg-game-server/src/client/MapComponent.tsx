@@ -559,11 +559,11 @@ export default class MapComponent extends Component<MapComponentProps> {
                 dragonStrength <= -1 ? (
                   <></>
                 ) : dragonStrength <= 1 ? (
-                  <>Baby </>
+                  <>幼龙 </>
                 ) : dragonStrength <= 3 ? (
                   <></>
                 ) : dragonStrength <= 5 ? (
-                  <>Monster </>
+                  <>巨龙 </>
                 ) : (
                   <></>
                 )

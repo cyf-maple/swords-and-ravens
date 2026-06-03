@@ -14,7 +14,7 @@ export default class StannisBaratheonASoSAbilityComponent extends Component<Game
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Stannis Baratheon</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may choose to steal the Iron Throne dominance token and to gain a Sword Icon.
+                    <b>斯坦尼斯·拜拉席恩：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以选择夺取铁王座支配令牌并获得一个剑图标。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent]

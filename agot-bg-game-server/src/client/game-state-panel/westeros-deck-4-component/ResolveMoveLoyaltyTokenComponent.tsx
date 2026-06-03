@@ -25,29 +25,29 @@ export default class ResolveMoveLoyaltyTokenComponent extends Component<GameStat
         return (
             <>
                 <Col xs={12} className="text-center">
-                    House <b>{this.gameState.house.name}</b> must move a loyalty&nbsp;token to an adjacent land area.
+                    <b>{this.gameState.house.name}</b>家族必须将一枚忠诚&nbsp;令牌移至相邻陆地区域。
                 </Col>
                 <Col xs={12} className="mt-2">
                     {this.props.gameClient.doesControlHouse(this.gameState.house) ? (
                         <>
                             <p className="text-center">
-                                Move a loyalty&nbsp;token from {this.from ? <><b>{this.from.name}</b> to </> : ""}{this.to ? <b>{this.to.name}</b> : ""}
+                                将忠诚&nbsp;令牌从 {this.from ? <><b>{this.from.name}</b> 移至 </> : ""}{this.to ? <b>{this.to.name}</b> : ""}
                             </p>
                             <Row className="justify-content-center">
                                 <Col xs="auto">
                                     <Button type="button" variant="success" onClick={() => this.confirm()} disabled={this.from == null || this.to == null}>
-                                        Confirm
+                                        确认
                                     </Button>
                                 </Col>
                                 <Col xs="auto">
                                     <Button type="button" variant="danger" onClick={() => this.reset()} disabled={this.from == null && this.to == null}>
-                                        Reset
+                                        重置
                                     </Button>
                                 </Col>
                             </Row>
                         </>
                     ) : (
-                        <div className="text-center">Waiting for {this.gameState.house.name}...</div>
+                        <div className="text-center">等待 {this.gameState.house.name}...</div>
                     )}
                 </Col>
             </>

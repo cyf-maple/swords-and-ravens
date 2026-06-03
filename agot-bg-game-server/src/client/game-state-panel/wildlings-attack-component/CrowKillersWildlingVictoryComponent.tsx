@@ -19,15 +19,13 @@ export default class CrowKillersWildlingVictoryComponent extends Component<GameS
                 {this.props.gameState.childGameState instanceof SelectUnitsGameState &&
                 (this.props.gameState.step == CrowKillersStep.DEGRADING_KNIGHTS
                     ? <Col xs={12}>
-                        <b>{this.props.gameState.childGameState.house.name}</b> replaces {this.props.gameState.childGameState.count} of their Knights with
-                        available Footmen.
+                        <b>{this.props.gameState.childGameState.house.name}</b>家族将 {this.props.gameState.childGameState.count} 支骑士替换为可用步兵。
                     </Col>
                     : this.props.gameState.step == CrowKillersStep.DESTROYING_KNIGHTS
                         ? <Col xs={12}>
-                            <b>{this.props.gameState.childGameState.house.name}</b> has to destroy {this.props.gameState.childGameState.count} of their Knights before
-                            the rest can be replaced with Footmen.
+                            <b>{this.props.gameState.childGameState.house.name}</b>家族必须先摧毁 {this.props.gameState.childGameState.count} 支骑士，其余骑士才能替换为步兵。
                         </Col>
-                        : <Col xs={12}>Invalid CrowKillersStep!</Col>)}
+                        : <Col xs={12}>无效的乌鸦杀手步骤！</Col>)}
                 {renderChildGameState(this.props, [
                     [SelectUnitsGameState, SelectUnitsComponent],
                     [TakeControlOfEnemyPortGameState, TakeControlOfEnemyPortComponent]

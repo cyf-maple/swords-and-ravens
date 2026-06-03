@@ -51,10 +51,10 @@ export default class ResolveSinglePayDebtComponent extends Component<GameStateCo
             <Row>
                 <Col xs={12} className="text-center">
                     <p>
-                        The holder of the Valyrian Steel Blade destroys one unit for each unpaid interest Power&nbsp;token.
+                        瓦雷利亚钢剑持有者为每枚未偿付利息权力&nbsp;令牌摧毁一支单位。
                     </p>
                     <p>
-                        <b>{this.resolver.name}</b> must destroy <b>{this.props.gameState.debt}</b> unit{this.props.gameState.debt != 1 ? "s" : ""} of House <b>{this.house.name}</b>.
+                        <b>{this.resolver.name}</b>必须摧毁<b>{this.house.name}</b>家族的<b>{this.props.gameState.debt}</b>支单位。
                     </p>
                 </Col>
                 {this.props.gameClient.doesControlHouse(this.resolver) ? (
@@ -69,16 +69,16 @@ export default class ResolveSinglePayDebtComponent extends Component<GameStateCo
                             </Row>
                             <Row className="justify-content-center">
                                 <Col xs="auto">
-                                    <Button type="button" variant="success" disabled={notEnough} onClick={() => this.confirm()}>Confirm</Button>
+                                    <Button type="button" variant="success" disabled={notEnough} onClick={() => this.confirm()}>确认</Button>
                                 </Col>
                                 <Col xs="auto">
-                                    <Button type="button" variant="danger" disabled={this.unitsToRemove.size == 0} onClick={() => this.reset()}>Reset</Button>
+                                    <Button type="button" variant="danger" disabled={this.unitsToRemove.size == 0} onClick={() => this.reset()}>重置</Button>
                                 </Col>
                             </Row>
                         </Col>
                     </>
                 ) : (
-                    <Col xs={12} className="text-center">Waiting for {this.resolver.name}...</Col>
+                    <Col xs={12} className="text-center">等待 {this.resolver.name}...</Col>
                 )}
             </Row>
         );

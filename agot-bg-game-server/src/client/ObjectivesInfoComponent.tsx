@@ -101,37 +101,29 @@ export default class ObjectivesInfoComponent extends Component<ObjectivesInfoCom
 
     renderRulesTooltip(): OverlayChildren {
         return <Tooltip id="affc-rules-tooltip" className="tooltip-w-100">
-            <h5 className="text-center">Objectives</h5>
-            The A Feast for Crows scenario introduces a new way for players to score victory points.<br/>
-            Players no longer use the Victory track to record the number of Castles and Strongholds they control.<br/>
-            Instead, each player now advances on the Victory track by completing the objectives described<br/>
-            on his Objective cards, with the goal of being the first and only player to reach position 7.
+            <h5 className="text-center">目标卡</h5>
+            《群鸦的盛宴》场景引入了玩家获得胜利点的新方式。<br/>
+            玩家不再使用胜利轨道记录控制的城堡和要塞数量。<br/>
+            取而代之，每位玩家通过完成目标卡上描述的目标在胜利轨道上前进，<br/>
+            目标是第一个也是唯一一个到达第7格的玩家。
             <br/><br/>
-            <h5 className="text-center">Scoring and Supply</h5>
-            After each Action phase, players resolve these additional steps:<br/>
+            <h5 className="text-center">得分与补给</h5>
+            每个行动阶段结束后，玩家执行以下附加步骤：<br/>
             <ol className="mb-0 mt-1">
-                <li><b>Update Supply:</b> In turn order, all players update their supply levels (as if they were resolving<br/>
-                the &quot;Supply&quot; Westeros card in the core game) and then reconcile their armies.</li>
-                <li><b>Score Special Objectives:</b> Each round, during this step, each player may choose to score his<br/>
-                Special Objective card (if the criterion described is fulfilled), moving his Victory Point token forward one space.</li>
-                <li><b>Score Other Objectives:</b> In turn order, each player may choose to score one Objective card of his choice<br/>
-                from his objective hand (if the criterion described is fulfilled), placing the scored card faceup in his play areas<br/>
-                and moving his Victory Point token forward a number of spaces equal to the number next to his House sigil<br/>
-                on the scored card. Scored Objective cards remain faceup in a player&apos;s play area for the remainder of the game.
-                <br/>Note, unlike Special Objective cards, these cards can only be scored once.</li>
-                <li><b>Draw Objective Cards:</b> Any player who does not have 3 Objective cards in his objective hand<br/>
-                draws 1 new Objective card and adds it to his objective hand.</li>
+                <li><b>更新补给：</b>按回合顺序，所有玩家更新补给等级（如同在核心游戏中解决"补给"韦斯特洛卡），然后调整军队。</li>
+                <li><b>评分特殊目标：</b>每轮此步骤中，每位玩家可选择评分其特殊目标卡（若满足所述条件），胜利点令牌前进一格。</li>
+                <li><b>评分其他目标：</b>按回合顺序，每位玩家可从目标手牌中选择一张目标卡进行评分（若满足所述条件），将已评分卡面朝上放置在其游玩区域，胜利点令牌前进与该卡上家族标志旁数字相等的格数。已评分目标卡在游戏剩余时间内保持面朝上。<br/>注意，与特殊目标卡不同，这些卡每张只能评分一次。</li>
+                <li><b>抽取目标卡：</b>目标手牌不足3张的玩家抽取1张新目标卡加入手牌。</li>
             </ol>
             <br/>
-            <h5 className="text-center">Winning the Game</h5>
-            After the Draw Objective Cards step, if any one player occupies position 7 of the Victory track, that player wins the game.<br/>
-            If, at this time, two or more players tie by occupying position 7 of the Victory track, the tied player who controls<br/>
-            more total land areas wins. If there is still a tie, the tied player who is highest on the Iron Throne Influence track wins.
+            <h5 className="text-center">赢得游戏</h5>
+            抽取目标卡步骤后，若任一玩家占据胜利轨道第7格，该玩家赢得游戏。<br/>
+            若此时两名或更多玩家同时占据第7格，控制更多陆地区域的并列玩家获胜。<br/>
+            若仍有平局，铁王座影响力轨道排名最高的并列玩家获胜。
             <br/><br/>
-            <h5 className="text-center">FAQ</h5>
-            <i>Q: When playing A Feast for Crows, what are the tiebreakers at the end of Round 10?</i><br/>
-            A: If at the end of Round 10 no player has 7 victory points, the player with the most victory points<br/>
-            who is in the highest position on the Iron Throne is the winner.
+            <h5 className="text-center">常见问题</h5>
+            <i>问：在《群鸦的盛宴》中，第10轮结束时的平局裁决规则是什么？</i><br/>
+            答：若第10轮结束时没有玩家达到7个胜利点，在铁王座排名最高的胜利点最多的玩家获胜。
         </Tooltip>;
     }
 }

@@ -17,10 +17,10 @@ export default class PreemptiveRaidWildlingVictoryComponent extends Component<Ga
         return <>
             {this.props.gameState.childGameState instanceof SelectUnitsGameState
             ?   <Col xs={12} className="text-center">
-                    The lowest bidder destroys 2 units anywhere.
+                    最低出价者在任意位置摧毁2支单位。
                 </Col>
             :   <Col xs={12} className="text-center">
-                    The lowest bidder destroys 2 units or is reduced 2 positions on their highest influence track.
+                    最低出价者摧毁2支单位，或在其最高影响力轨道上降低2个位置。
                 </Col>}
             {renderChildGameState(this.props, [
                 [SimpleChoiceGameState, SimpleChoiceComponent],

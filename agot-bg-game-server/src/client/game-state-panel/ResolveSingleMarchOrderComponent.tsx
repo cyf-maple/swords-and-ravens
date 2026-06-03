@@ -292,15 +292,15 @@ export default class ResolveSingleMarchOrderComponent extends Component<
     return (
       <Tooltip id={`color-legend-tooltip`} className="tooltip-w-100">
         <Col>
-          <h6>Highlighted units legend</h6>
+          <h6>高亮单位图例</h6>
           <div>
-            <b>White</b>: Selectable
+            <b>白色</b>：可选
           </div>
           <div>
-            <b style={{ color: "yellow" }}>Yellow</b>: Selected
+            <b style={{ color: "yellow" }}>黄色</b>：已选
           </div>
           <div>
-            <b style={{ color: "red" }}>Red</b>: Attacking
+            <b style={{ color: "red" }}>红色</b>：进攻中
           </div>
         </Col>
       </Tooltip>
@@ -545,7 +545,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
     }
 
     if (this.plannedMoves.size == 0) {
-      if (!confirm("Do you want to remove your March Order?")) {
+      if (!confirm("您确定要移除您的进军令牌吗？")) {
         return;
       }
     }

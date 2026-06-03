@@ -31,12 +31,12 @@ export default class MoveLoyaltyTokensComponent extends Component<GameStateCompo
                         label={
                             <OverlayTrigger overlay={
                                 <Tooltip id="accept-all-movements-switch-tooltip">
-                                    If this option is enabled, all loyalty token movements will be accepted automatically.
+                                    启用后，所有忠诚令牌的移动将自动接受。
                                 </Tooltip>}
                                 placement="auto"
                                 delay={{ show: 250, hide: 100 }}
                             >
-                                <label htmlFor="accept-all-movements-switch">Accept all movements</label>
+                                <label htmlFor="accept-all-movements-switch">接受所有移动</label>
                             </OverlayTrigger>}
                         checked={this.props.gameState.acceptAllMovements}
                         onChange={() => this.onAcceptAllMovementsChange()}

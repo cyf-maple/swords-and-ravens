@@ -18,8 +18,7 @@ export default class PatchfaceAbilityComponent extends Component<GameStateCompon
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Patchface</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may choose to discard one House card of
-                    House <b>{this.props.gameState.combat.getEnemy(this.props.gameState.childGameState.house).name}</b>.
+                    <b>补丁脸：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以选择弃置<b>{this.props.gameState.combat.getEnemy(this.props.gameState.childGameState.house).name}</b>家族的一张家族卡。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

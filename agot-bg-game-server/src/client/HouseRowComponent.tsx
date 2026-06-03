@@ -134,7 +134,7 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
         </span>
       </>
     ) : (
-      <>Up for grab</>
+      <>可占领</>
     );
 
     const victoryImage = this.props.ingame.entireGame.isFeastForCrows

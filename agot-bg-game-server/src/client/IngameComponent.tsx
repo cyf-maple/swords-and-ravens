@@ -542,9 +542,9 @@ export default class IngameComponent extends Component<IngameComponentProps> {
           }}
         >
           <h3 className="text-center" style={{ color: "red" }}>
-            Useful hint!
+            有用的提示！
             <br />
-            <small>Please read...</small>
+            <small>请阅读...</small>
           </h3>
         </Modal.Header>
         <Modal.Body>

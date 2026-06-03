@@ -17,8 +17,7 @@ export default class SerGerrisDrinkwaterAbilityComponent extends Component<GameS
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Ser Gerris Drinkwater</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may move one position higher
-                    on one Influence track of their choice.
+                    <b>瑟·葛理斯·饮水：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以在其选择的一条影响力轨道上提升一个位置。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

@@ -18,9 +18,7 @@ export default class QyburnAbilityComponent extends Component<GameStateComponent
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Qyburn</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may discard two of available Power tokens
-                    to choose a House card in any player&apos;s discard pile.
-                    Qyburn gains the printed combat strength and combat icons of that card, ignoring its text ability.
+                    <b>奎本：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以放弃2枚可用权力令牌，从任意玩家弃牌堆中选择一张家族卡。奎本获得该卡的印刷战斗力和战斗图标，忽略其文字技能。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

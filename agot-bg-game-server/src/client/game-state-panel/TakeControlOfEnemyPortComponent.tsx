@@ -14,7 +14,7 @@ export default class TakeControlOfEnemyPortComponent extends Component<GameState
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <p>House <b>{this.props.gameState.newController.name}</b> has to choose the amount of ships to convert in <b>{this.props.gameState.port.name}</b>.</p>
+                    <p><b>{this.props.gameState.newController.name}</b>家族必须选择在<b>{this.props.gameState.port.name}</b>转换的船只数量。</p>
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent]

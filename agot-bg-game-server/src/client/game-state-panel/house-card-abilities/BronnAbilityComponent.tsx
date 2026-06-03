@@ -14,7 +14,7 @@ export default class BronnAbilityComponent extends Component<GameStateComponentP
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Bronn</b>: House <b>{this.props.gameState.enemy.name}</b> may discard <b>2</b> of their available Power tokens to reduce Bronn&apos;s combat strength to 0.
+                    <b>布隆：</b><b>{this.props.gameState.enemy.name}</b>家族可以放弃<b>2</b>枚可用权力令牌，将布隆的战斗力降为0。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent]

@@ -59,7 +59,7 @@ export default class PlaceOrdersComponent extends Component<GameStateComponentPr
             <>
                 <Row className="justify-content-center">
                     <Col xs={12} className="text-center">
-                        Players must now place orders in every area where they have at least one unit.
+                        所有玩家现在必须在每个有至少一支单位的区域下达令牌。
                     </Col>
                     {this.placeOrders.parentGameState.planningRestrictions.map(pr => this.restrictionToWesterosCardTypeMap.tryGet(pr, null))
                         .map(prWc => prWc != null ?
@@ -76,7 +76,7 @@ export default class PlaceOrdersComponent extends Component<GameStateComponentPr
                                         onClick={() => this.onReadyClick()}
                                         variant="success"
                                     >
-                                        Ready
+                                        就绪
                                     </Button>
                                 </Col>
                                 <Col xs="auto">
@@ -85,14 +85,14 @@ export default class PlaceOrdersComponent extends Component<GameStateComponentPr
                                         onClick={() => this.onUnreadyClick()}
                                         variant="danger"
                                     >
-                                        Unready
+                                        取消就绪
                                     </Button>
                                 </Col>
                             </Row>
                         )}
                         <Row>
                             <Col xs={12} className="text-center" style={{ marginTop: 10 }}>
-                                Waiting for {this.placeOrders.getNotReadyPlayers().map(p => p.house.name).join(', ')}...
+                                等待 {this.placeOrders.getNotReadyPlayers().map(p => p.house.name).join('、')}...
                             </Col>
                         </Row>
                     </Col>

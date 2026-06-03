@@ -34,11 +34,11 @@ export default class ResolveTiesComponent extends Component<GameStateComponentPr
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>{this.props.gameState.house.name}</b> can distribute their bid of {this.props.gameState.bidOfDistributor} to other houses.
+                    <b>{this.props.gameState.house.name}</b>家族可以将其出价 {this.props.gameState.bidOfDistributor} 分配给其他家族。
                 </Col>
                 {this.props.gameClient.doesControlHouse(this.props.gameState.house) ? (
                     <>
-                        <Col xs={12} className="text-center">Available Power tokens: {this.availablePowerTokensForDistribution}</Col>
+                        <Col xs={12} className="text-center">可用权力令牌：{this.availablePowerTokensForDistribution}</Col>
                         <Col xs={12}>
                             <Row className="justify-content-center">
                                 {this.currentBidResults.entries.map(([h, bid]) => (
@@ -68,19 +68,19 @@ export default class ResolveTiesComponent extends Component<GameStateComponentPr
                             </Row>
                             <Row className="justify-content-center mt-5">
                                 <Col xs="auto">
-                                    <Button type="button" variant="success" onClick={() => this.submit()}>Submit</Button>
+                                    <Button type="button" variant="success" onClick={() => this.submit()}>提交</Button>
                                 </Col>
                             </Row>
                         </Col>
                     </>
                 ) : <>
                     <Col xs={12}>
-                        <p className="text-center">Bidding results:</p>
+                        <p className="text-center">竞价结果：</p>
                         <div className="d-flex justify-content-center">
                             <HouseNumberResultsComponent results={results} keyPrefix="cok"/>
                         </div>
                     </Col>
-                    <Col xs={12} className="text-center">Waiting for {this.props.gameState.house.name}...</Col>
+                    <Col xs={12} className="text-center">等待 {this.props.gameState.house.name}...</Col>
                 </>}
             </>
         );

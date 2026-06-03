@@ -15,7 +15,7 @@ export default class RenlyBaratheonAbilityComponent extends Component<GameStateC
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Renly Baratheon</b>: House <b>{this.props.gameState.childGameState.house.name}</b> can choose one footmen to upgrade to a knight.
+                    <b>雷利·拜拉席恩：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以选择一支步兵升级为骑士。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SelectUnitsGameState, SelectUnitsComponent]

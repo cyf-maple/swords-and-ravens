@@ -22,12 +22,10 @@ export default class AeronDamphairAbilityComponent extends Component<GameStateCo
                 <Col xs={12} className="text-center">
                     {!this.props.gameState.nerfed
                         ? <>
-                            <b>Aeron Damphair:</b> House <b>{this.props.gameState.house.name}</b> may discard any number of available Power tokens
-                            to increase the combat strength of their card by the number of Power tokens discarded.
+                            <b>艾隆·戴姆菲尔：</b><b>{this.props.gameState.house.name}</b>家族可以放弃任意数量的可用权力令牌，以放弃数量相当的战斗力提升。
                         </>
                         : <>
-                            <b>Aeron Damphair:</b> House <b>{this.props.gameState.house.name}</b> may discard one Power token for each House card
-                            in their discard pile to increase the combat strength of their card by the number of Power tokens discarded.
+                            <b>艾隆·戴姆菲尔：</b><b>{this.props.gameState.house.name}</b>家族可以为弃牌堆中每张家族卡放弃1枚权力令牌，以放弃数量相当的战斗力提升。
                         </>
                     }
 
@@ -60,13 +58,13 @@ export default class AeronDamphairAbilityComponent extends Component<GameStateCo
                             <Button type="button" variant="success"
                                 onClick={() => this.props.gameState.sendPowerTokens(this.powerTokens)}
                             >
-                                Confirm
+                                确认
                             </Button>
                         </Col>
                     </>
                 )}
                 <Col xs={12} className="text-center">
-                    Waiting for {this.props.gameState.house.name} ...
+                    等待 {this.props.gameState.house.name}...
                 </Col>
             </>
         );

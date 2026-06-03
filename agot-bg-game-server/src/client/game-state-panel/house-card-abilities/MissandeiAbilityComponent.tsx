@@ -18,7 +18,7 @@ export default class MissandeiAbilityComponent extends Component<GameStateCompon
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Missandei</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may return any House card from their discard pile to their hand.
+                    <b>弥珊黛：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以从弃牌堆取回任意家族卡至手牌。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

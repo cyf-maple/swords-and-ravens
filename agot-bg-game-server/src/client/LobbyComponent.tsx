@@ -166,7 +166,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
                     style={{ height: this.chatHeight, padding: "1rem" }}
                   >
                     <div className="d-flex flex-column h-100">
-                      <span>Spectators:</span>
+                      <span>观战者：</span>
                       <ScrollToBottom
                         className="mb-2 flex-fill-remaining"
                         scrollViewClassName="overflow-x-hidden"
@@ -366,11 +366,10 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
             <Tooltip id="game-password-tooltip">
               {isOwner ? (
                 <>
-                  You can set a password here to prevent strangers from joining
-                  your game.
+                  您可以在此设置密码，以防止陌生人加入您的游戏。
                 </>
               ) : this.lobby.password != "" ? (
-                <>Enter the password here to unlock and join the game.</>
+                <>在此输入密码以解锁并加入游戏。</>
               ) : (
                 <></>
               )}

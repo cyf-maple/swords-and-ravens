@@ -21,9 +21,9 @@ export default class ShiftingAmbitionsComponent extends Component<GameStateCompo
             <Row className="justify-content-center">
                 <Col xs={12} className="text-center">
                     {this.gameState.step == ShiftingAmbitionsStep.CHOOSE_OBJECTIVE_FROM_HAND
-                        ? <>Each house choose 1 Objective card from their hand and places it facedown in a common area.<br/>
-                        <small>(Then the facedown cards are shuffled and flipped faceup and each house chooses 1 of these cards and places it into their hand.)</small></>
-                        : <>In turn order, each house chooses 1 Objective card from the common area and places it into their hand.</>
+                        ? <>每个家族从手牌中选择1张目标卡，面朝下放置到公共区域。<br/>
+                        <small>（然后将面朝下的卡洗混并翻开，每个家族选择1张放入手牌。）</small></>
+                        : <>按回合顺序，每个家族从公共区域选择1张目标卡放入手牌。</>
                     }
                 </Col>
                 {drawPool && <Col xs="12">

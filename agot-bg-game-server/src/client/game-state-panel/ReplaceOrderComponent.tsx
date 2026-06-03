@@ -25,16 +25,15 @@ export default class ReplaceOrderComponent extends Component<GameStateComponentP
         return (
             <>
                 <Col xs={12} className="text-center">
-                    The holder of the Raven token may now choose to replace one of its Order tokens or to look at the top
-                    card of the Wildling deck.
+                    乌鸦令牌持有者现在可以选择替换一枚令牌，或查看野人牌组顶部的卡牌。
                 </Col>
                 {this.props.gameClient.doesControlHouse(this.props.gameState.ravenHolder) ? (
                     <>
                         {this.selectedRegion == null ? (
-                            <Col xs={12} className="text-center">Click the Order token on the map you want to replace.</Col>
+                            <Col xs={12} className="text-center">点击地图上您要替换的令牌。</Col>
                         ) : (
                             <Col xs={12} className="text-center">
-                                Choose which Order token to place on <b>{this.selectedRegion.name}</b>:<br/>
+                                选择要放置在<b>{this.selectedRegion.name}</b>的令牌：<br/>
                                 <OrderGridComponent orders={this.props.gameState.ingameGameState.game.getOrdersListForHouse(this.props.gameState.ravenHolder)}
                                                     selectedOrder={this.selectedOrder}
                                                     availableOrders={this.props.gameState.getAvailableOrders(this.selectedRegion)}
@@ -44,19 +43,19 @@ export default class ReplaceOrderComponent extends Component<GameStateComponentP
                         )}
                         <Col xs={12}>
                             <Col xs={12} className="d-flex justify-content-center">
-                                <Button type="button" variant="success" onClick={() => this.replaceOrder()} disabled={this.selectedOrder == null || this.selectedRegion == null}>Confirm Order token replacement</Button>
+                                <Button type="button" variant="success" onClick={() => this.replaceOrder()} disabled={this.selectedOrder == null || this.selectedRegion == null}>确认替换令牌</Button>
                             </Col>
                             <Col xs={12} className="d-flex justify-content-center">
-                                <Button type="button" onClick={() => this.seeTopWildlingCardInstead()} disabled={this.selectedOrder != null}>Look at the Top Wildling Card instead</Button>
+                                <Button type="button" onClick={() => this.seeTopWildlingCardInstead()} disabled={this.selectedOrder != null}>改为查看野人牌组顶牌</Button>
                             </Col>
                             <Col xs={12} className="d-flex justify-content-center">
-                                <Button type="button" variant="danger" disabled={this.selectedOrder == null && this.selectedRegion == null} onClick={() => this.reset()}>Reset</Button>
+                                <Button type="button" variant="danger" disabled={this.selectedOrder == null && this.selectedRegion == null} onClick={() => this.reset()}>重置</Button>
                             </Col>
                         </Col>
                     </>
                 ) : (
                     <Col xs={12} className="text-center">
-                        Waiting for {this.props.gameState.ravenHolder.name}...
+                        等待 {this.props.gameState.ravenHolder.name}...
                     </Col>
                 )}
             </>

@@ -18,8 +18,7 @@ export default class ViserysTargaryenAbilityComponent extends Component<GameStat
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Viserys Targaryen</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may discard a House card
-                    from their hand to add its printed combat strength to Viserys Targaryens&apos;s combat strength.
+                    <b>威赛里斯·坦格利安：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以从手牌弃置一张家族卡，将其印刷战斗力加到威赛里斯的战斗力上。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

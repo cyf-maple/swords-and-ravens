@@ -27,8 +27,7 @@ export default class AeronDamphairAbilityComponent extends Component<
     return (
       <>
         <Col xs={12} className="text-center">
-          <b>Aeron Damphair:</b> House <b>{childGameState.house.name}</b> may
-          discard 2 Power tokens to change their House card.
+          <b>艾隆·戴姆菲尔：</b><b>{childGameState.house.name}</b>家族可以放弃2枚权力令牌以更换家族卡。
         </Col>
         {showWarning && (
           <Col xs={12}>
@@ -39,8 +38,7 @@ export default class AeronDamphairAbilityComponent extends Component<
                   className="text-center pl-2 pt-1 pr-2 pb-2"
                 >
                   <small>
-                    <b>Warning:</b> This card&apos;s ability will have no effect
-                    because the cancellation phase has already passed!
+                    <b>警告：</b>此卡的技能不会生效，因为取消阶段已经结束！
                   </small>
                 </Alert>
               </Col>

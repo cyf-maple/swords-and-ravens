@@ -19,8 +19,8 @@ export default class QueenOfThornsAbilityComponent extends Component<GameStateCo
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Queen of Thorns</b>: House <b>{this.props.gameState.childGameState.house.name}</b> must remove an enemy Order token {this.removingOrderInEmbattledAreaAllowed ?
-                    "either in the embattled area or " : ""}adjacent to the embattled area.
+                    <b>荆棘女王：</b><b>{this.props.gameState.childGameState.house.name}</b>家族必须移除一枚敌方令牌，{this.removingOrderInEmbattledAreaAllowed ?
+                    "可在交战区内或" : ""}位于交战区相邻处。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SelectOrdersGameState, SelectOrdersComponent]

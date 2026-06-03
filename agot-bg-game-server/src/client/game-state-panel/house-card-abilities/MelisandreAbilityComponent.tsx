@@ -18,8 +18,7 @@ export default class MelisandreAbilityComponent extends Component<GameStateCompo
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Melisandre</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may return any House card from their discard pile (including this card)
-                    by discarding a number of available Power tokens equal to the printed combat strength of that card.
+                    <b>梅丽珊卓：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以从弃牌堆取回任意家族卡（包括此卡），放弃数量等于该卡印刷战斗力的可用权力令牌。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

@@ -16,9 +16,7 @@ export default class SeeTopWildlingCardComponent extends Component<GameStateComp
         return (
             <>
                 <Col xs={12} className="text-center">
-                    The holder of the Messenger Raven sees the card at the top of the Wildling deck
-                    and may choose to either leave it at the top, or put it at the bottom
-                    of the deck.
+                    信使乌鸦持有者可以查看野人牌组顶部的卡牌，并选择将其留在顶部或移至底部。
                 </Col>
                 <Col xs={12}>
                 {this.props.gameState.topWildlingCard && (
@@ -35,14 +33,14 @@ export default class SeeTopWildlingCardComponent extends Component<GameStateComp
                     {this.props.gameClient.doesControlHouse(this.props.gameState.ravenHolder) ? (
                         <Row className="justify-content-center">
                             <Col xs="auto">
-                                <Button type="button" onClick={() => this.choose(SeeTopWildlingCardAction.LEAVE_AT_THE_TOP)}>Keep at the Top</Button>
+                                <Button type="button" onClick={() => this.choose(SeeTopWildlingCardAction.LEAVE_AT_THE_TOP)}>留在顶部</Button>
                             </Col>
                             <Col xs="auto">
-                                <Button type="button" onClick={() => this.choose(SeeTopWildlingCardAction.PUT_AT_BOTTOM)}>Put at the Bottom</Button>
+                                <Button type="button" onClick={() => this.choose(SeeTopWildlingCardAction.PUT_AT_BOTTOM)}>移至底部</Button>
                             </Col>
                         </Row>
                     ) : (
-                        <Col xs={12} className="text-center">Waiting for {this.props.gameState.ravenHolder.name}...</Col>
+                        <Col xs={12} className="text-center">等待 {this.props.gameState.ravenHolder.name}...</Col>
                     )}
                 </Col>
             </>

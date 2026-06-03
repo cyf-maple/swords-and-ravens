@@ -14,7 +14,7 @@ export default class AlayneStoneAbilityComponent extends Component<GameStateComp
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Alayne Stone</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may discard 2 Power tokens to force their opponent to discard all their available Power tokens.
+                    <b>艾莱恩·斯通：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以放弃2枚权力令牌，强制对手放弃其所有可用权力令牌。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

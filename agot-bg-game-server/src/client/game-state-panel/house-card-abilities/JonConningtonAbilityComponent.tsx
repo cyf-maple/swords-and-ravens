@@ -14,7 +14,7 @@ export default class JonConningtonAbilityComponent extends Component<GameStateCo
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Jon Connington</b>: Vassal house <b>{this.props.gameState.house.name}</b> may muster one knight either in the area it retreated to or its home area.
+                    <b>乔恩·康宁顿：</b>附庸家族<b>{this.props.gameState.house.name}</b>可以在其撤退的区域或根据地征召一支骑士。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent]

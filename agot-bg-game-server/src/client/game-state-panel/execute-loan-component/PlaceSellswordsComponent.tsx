@@ -43,7 +43,7 @@ export default class PlaceSellswordsComponent extends Component<GameStateCompone
                         {this.placedSellswords.size > 0 &&
                             <Col xs={12}>
                                 <>
-                                    {this.placedSellswords.size > 0 && <p>Your placements:</p>}
+                                    {this.placedSellswords.size > 0 && <p>您的放置计划：</p>}
                                     {this.placedSellswords.entries.map(([r, placements]) => (
                                         <div key={`sellsword-placements_${r.id}`}>
                                             <b>{r.name}</b>
@@ -62,14 +62,14 @@ export default class PlaceSellswordsComponent extends Component<GameStateCompone
                         {this.props.gameState.anyPlacementPossible(this.placedSellswordTypes) && (
                             <Col xs={12} className="text-center">
                                 {this.props.gameState.regions.length == 1 ?
-                                    <>Click into <b>{this.props.gameState.regions[0].name}</b> to place a sellsword there.</>
-                                  : <>Click on a area to place a sellsword there.</>}
+                                    <>点击<b>{this.props.gameState.regions[0].name}</b>放置一名雇佣兵。</>
+                                  : <>点击一个区域放置一名雇佣兵。</>}
                             </Col>
                         )}
                         <Col xs={12}>
                             <Row className="justify-content-center">
                                 <Col xs="auto">
-                                    <Button type="button" variant="success" disabled={!this.canSubmit()} onClick={() => this.submit()}>Submit</Button>
+                                    <Button type="button" variant="success" disabled={!this.canSubmit()} onClick={() => this.submit()}>提交</Button>
                                 </Col>
                                 <Col xs="auto">
                                     <Button type="button"
@@ -77,7 +77,7 @@ export default class PlaceSellswordsComponent extends Component<GameStateCompone
                                         disabled={this.placedSellswords.size == 0}
                                         onClick={() => this.reset()}
                                     >
-                                        Reset
+                                        重置
                                     </Button>
                                 </Col>
                             </Row>
@@ -85,7 +85,7 @@ export default class PlaceSellswordsComponent extends Component<GameStateCompone
                     </>}
                 {(!this.doesControlCurrentHouse || this.props.gameState.ingame.isVassalHouse(this.house)) &&
                 <Col xs={12} className="text-center">
-                    Waiting for {this.house.name}...
+                    等待 {this.house.name}...
                 </Col>}
             </>
         );

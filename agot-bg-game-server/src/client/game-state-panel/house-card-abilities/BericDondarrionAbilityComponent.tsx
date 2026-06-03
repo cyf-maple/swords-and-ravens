@@ -14,7 +14,7 @@ export default class BericDondarrionAbilityComponent extends Component<GameState
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Beric Dondarrion</b>: House <b>{this.props.gameState.house.name}</b> must destroy 1 unit of their army.
+                    <b>贝里克·唐达里恩：</b><b>{this.props.gameState.house.name}</b>家族必须摧毁其军队中的1支单位。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SelectUnitsGameState, SelectUnitsComponent]

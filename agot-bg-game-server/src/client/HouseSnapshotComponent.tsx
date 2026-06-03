@@ -114,7 +114,7 @@ export default class HouseSnapshotComponent extends Component<HouseSnapshotCompo
                     </span>
                   </>
                 ) : (
-                  <>Up for grab</>
+                  <>可占领</>
                 ))}
             </Col>
             <Col>

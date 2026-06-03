@@ -232,13 +232,13 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
                   {this.settings.removeTobSkulls && (
                     <>
                       <br />
-                      <small>No skulls</small>
+                      <small>无骷髅</small>
                     </>
                   )}
                   {this.settings.limitTob2 && (
                     <>
                       <br />
-                      <small>Only two 2s</small>
+                      <small>仅限两张2</small>
                     </>
                   )}
                 </div>
@@ -262,11 +262,11 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
             overlay={
               <Tooltip id="perpetuum-random-tooltip" className="tooltip-w-100">
                 <div className="p-2 text-center">
-                  <h6>Perpetuum Random</h6>
+                  <h6>无限随机</h6>
                   <small>
-                    When a player plays their last House card,
+                    当玩家打出最后一张家族卡时，
                     <br />
-                    they will receive a new set of random House cards.
+                    他们将获得一套新的随机家族卡。
                   </small>
                 </div>
               </Tooltip>

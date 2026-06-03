@@ -15,7 +15,7 @@ export default class ReekAbilityComponent extends Component<GameStateComponentPr
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>Reek</b>: House <b>{this.props.gameState.childGameState.house.name}</b> may return Reek to their hand.
+                    <b>锐克：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以将锐克归还手牌。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

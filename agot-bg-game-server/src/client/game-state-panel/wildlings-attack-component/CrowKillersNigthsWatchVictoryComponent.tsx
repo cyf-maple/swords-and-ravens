@@ -14,8 +14,7 @@ export default class CrowKillersNigthsWatchVictoryComponent extends Component<Ga
         return (
             <>
                 <Col xs={12}>
-                    <b>{this.props.gameState.childGameState.house.name}</b> may immediately replace up to {this.props.gameState.childGameState.count} of his
-                    Footmen with Knights.
+                    <b>{this.props.gameState.childGameState.house.name}</b>家族可以立即将最多 {this.props.gameState.childGameState.count} 支步兵升级为骑士。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SelectUnitsGameState, SelectUnitsComponent]

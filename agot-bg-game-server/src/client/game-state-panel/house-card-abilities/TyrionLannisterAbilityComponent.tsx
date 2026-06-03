@@ -51,13 +51,12 @@ export default class TyrionLannisterAbilityComponent extends Component<GameState
             <>
                 {this.simpleChoice && (
                     <Col xs={12} className="text-center">
-                        <b>Tyrion Lannister</b>: House <b>{this.house.name}</b> may
-                        cancel House <b>{this.enemy.name}&apos;s</b> House card.
+                        <b>提利昂·兰尼斯特：</b><b>{this.house.name}</b>家族可以取消<b>{this.enemy.name}</b>家族的家族卡。
                     </Col>
                 )}
                 {this.selectHouseCards && (
                     <Col xs={12} className="text-center">
-                        <b>Tyrion Lannister</b>: House <b>{this.enemy.name}</b> has to choose a new House card.
+                        <b>提利昂·兰尼斯特：</b><b>{this.enemy.name}</b>家族必须选择一张新的家族卡。
                     </Col>
                 )}
                 {renderChildGameState(this.props, [

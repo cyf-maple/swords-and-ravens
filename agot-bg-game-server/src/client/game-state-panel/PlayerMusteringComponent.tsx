@@ -124,24 +124,23 @@ export default class PlayerMusteringComponent extends Component<
               <Col xs={12} className="text-center">
                 {this.props.gameState.regions.length == 1 ? (
                   <>
-                    Click{" "}
+                    点击{" "}
                     {this.isStarredConsolidatePowerMusteringType ? (
                       <>
-                        the <b>Special Consolidate Power</b> order or{" "}
+                        <b>特殊整固权力</b>令牌或{" "}
                       </>
                     ) : this.props.gameState.type ==
                       PlayerMusteringType.DEFENSE_MUSTER_ORDER ? (
                       <>
-                        the <b>Defense/Muster</b> order or{" "}
+                        <b>防御/征召</b>令牌或{" "}
                       </>
                     ) : (
                       <></>
                     )}
-                    into <b>{this.props.gameState.regions[0].name}</b> to
-                    initiate a recruitment from there.
+                    <b>{this.props.gameState.regions[0].name}</b>以从那里开始征召。
                   </>
                 ) : (
-                  <>Click on a region to initiate a recruitment from there.</>
+                  <>点击一个区域以从那里开始征召。</>
                 )}
               </Col>
             )}

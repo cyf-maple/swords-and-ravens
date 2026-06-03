@@ -36,14 +36,12 @@ export default class RobertArrynAbilityComponent extends Component<GameStateComp
             <>
                 {this.simpleChoice && (
                     <Col xs={12} className="text-center">
-                        <b>Robert Arryn</b>: House <b>{this.house.name}</b> may
-                        remove <b>Robert Arryn</b> and {joinReactNodes(possibleHouseCardToRemove.map(hc => <b key={`robert-arryn_${hc.id}`}>{hc.name}</b>), " or ")} from
-                        the game.
+                        <b>罗伯特·艾林：</b><b>{this.house.name}</b>家族可以将<b>罗伯特·艾林</b>和{joinReactNodes(possibleHouseCardToRemove.map(hc => <b key={`robert-arryn_${hc.id}`}>{hc.name}</b>), "或")}移出游戏。
                     </Col>
                 )}
                 {this.selectHouseCard && (
                     <Col xs={12} className="text-center">
-                        <b>Robert Arryn</b>: House <b>{this.house.name}</b> has to decide which House card to remove from the game.
+                        <b>罗伯特·艾林：</b><b>{this.house.name}</b>家族必须决定将哪张家族卡移出游戏。
                     </Col>
                 )}
                 {renderChildGameState(this.props, [
