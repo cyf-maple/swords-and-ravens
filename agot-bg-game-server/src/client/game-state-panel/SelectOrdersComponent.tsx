@@ -28,8 +28,8 @@ export default class SelectOrdersComponent extends Component<GameStateComponentP
                         <>
                             {this.selectedRegions.length > 0 &&
                             <Row className="justify-content-center">
-                                <p className="text-center">Selected Order token{this.selectedRegions.length != 1 ? "s" : ""}:<br/>
-                                    {joinReactNodes(this.selectedRegions.map(r => <span key={`select-order_${r.id}`}><b>{this.getOrderInRegion(r)?.type.name ?? "Unknown"}</b> in <b>{r.name}</b></span>), ', ')}
+                                <p className="text-center">已选令牌：<br/>
+                                    {joinReactNodes(this.selectedRegions.map(r => <span key={`select-order_${r.id}`}><b>{this.getOrderInRegion(r)?.type.name ?? "未知"}</b>（位于<b>{r.name}</b>）</span>), '、')}
                                 </p>
                             </Row>}
                             <Row className="justify-content-center">

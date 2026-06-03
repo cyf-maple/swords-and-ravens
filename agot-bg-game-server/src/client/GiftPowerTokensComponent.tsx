@@ -43,7 +43,7 @@ export default class GiftPowerTokensComponent extends Component<GiftPowerTokensC
                     <Col xs="auto">
                         <OverlayTrigger overlay={
                             <Tooltip id="gift-power-tokens-tooltip">
-                                Gift Power tokens to<br/>House <b>{this.toHouse.name}</b>
+                                赠予权力令牌给<br/><b>{this.toHouse.name}</b>家族
                             </Tooltip>}
                             popperConfig={{modifiers: [preventOverflow]}}
                             placement="auto">

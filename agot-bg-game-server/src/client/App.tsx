@@ -80,21 +80,21 @@ export default class App extends Component<AppProps> {
           ConnectionState.INITIALIZING ? (
             <Col xs="auto" className="m-4 p-3 text-center">
               <h4>
-                <span className="loader">Initializing</span>
+                <span className="loader">初始化中</span>
               </h4>
             </Col>
           ) : this.props.gameClient.connectionState ==
             ConnectionState.CONNECTING ? (
             <Col xs="auto" className="m-4 p-3 text-center">
               <h4>
-                <span className="loader">Connecting</span>
+                <span className="loader">连接中</span>
               </h4>
             </Col>
           ) : this.props.gameClient.connectionState ==
             ConnectionState.AUTHENTICATING ? (
             <Col xs="auto" className="m-4 p-3 text-center">
               <h4>
-                <span className="loader">Authenticating</span>
+                <span className="loader">认证中</span>
               </h4>
             </Col>
           ) : this.isConnected ? (
@@ -108,9 +108,9 @@ export default class App extends Component<AppProps> {
               <Col xs="auto" className="m-4 p-3 text-center">
                 <Alert variant="danger">
                   <h4>
-                    The connection to the server is lost.
+                    与服务器的连接已断开。
                     <br />
-                    Please reload this page.
+                    请重新加载此页面。
                   </h4>
                   <button
                     type="submit"
@@ -120,7 +120,7 @@ export default class App extends Component<AppProps> {
                     }}
                   >
                     <FontAwesomeIcon icon={faRotateRight} size="lg" />
-                    <h5 className="ml-2 d-inline">Reload</h5>
+                    <h5 className="ml-2 d-inline">重新加载</h5>
                   </button>
                 </Alert>
               </Col>
@@ -129,7 +129,7 @@ export default class App extends Component<AppProps> {
             ConnectionState.BANNED ? (
             <Col xs="auto" className="m-4 p-3 text-center">
               <Alert variant="danger">
-                <h4>The game host has banned you from this game.</h4>
+                <h4>游戏主机已将您从此游戏中封禁。</h4>
               </Alert>
             </Col>
           ) : (

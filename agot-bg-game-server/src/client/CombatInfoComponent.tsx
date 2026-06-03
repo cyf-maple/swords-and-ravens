@@ -254,7 +254,7 @@ export default class CombatInfoComponent extends Component<CombatInfoComponentPr
             {this.attacker.support}
           </div>
           <div style={{ gridRow: "4", gridColumn: "3" }}>
-            <b>Support</b>
+            <b>支援</b>
           </div>
           <div style={{ gridRow: "4", gridColumn: "4" }}>
             {this.defender.support}
@@ -264,7 +264,7 @@ export default class CombatInfoComponent extends Component<CombatInfoComponentPr
             {this.attacker.houseCardStrength}
           </div>
           <div style={{ gridRow: "5", gridColumn: "3" }}>
-            <b>House card</b>
+            <b>家族卡</b>
           </div>
           <div style={{ gridRow: "5", gridColumn: "4" }}>
             {this.defender.houseCardStrength}
@@ -283,9 +283,9 @@ export default class CombatInfoComponent extends Component<CombatInfoComponentPr
             className={showTob ? "" : "display-none"}
           >
             <b>
-              Tides
+              战
               <br />
-              of Battle
+              潮
             </b>
           </div>
           <div
@@ -308,9 +308,9 @@ export default class CombatInfoComponent extends Component<CombatInfoComponentPr
             className={showVsb ? "" : "display-none"}
           >
             <b>
-              Valyrian Steel
+              瓦雷利亚
               <br />
-              Blade
+              钢剑
             </b>
           </div>
           <div
@@ -350,7 +350,7 @@ export default class CombatInfoComponent extends Component<CombatInfoComponentPr
             <b>{this.attacker.total}</b>
           </div>
           <div style={{ gridRow: "8", gridColumn: "3" }}>
-            <b>Total</b>
+            <b>合计</b>
           </div>
           <div style={{ gridRow: "8", gridColumn: "4" }}>
             <b>{this.defender.total}</b>

@@ -13,10 +13,9 @@ export default class ChooseInitialObjectivesComponent extends Component<GameStat
     render(): ReactNode {
         return <>
             <Col xs={12} className="text-center">
-                Each house chooses 3 out of 5 objective cards.
+                每个家族从5张目标卡中选择3张。
                 {this.props.gameState.entireGame.gameSettings.addPortToTheEyrie && <>
-                    <br/><b>Note:</b> Due to the custom port in The Eyrie, House Arryn scores
-                    only 1 victory point for <i>Mercantile Ventures</i> <small>(the objective about ports)</small>!
+                    <br/><b>注意：</b>由于鹰巢城的自定义港口，艾林家族在<i>商业冒险</i><small>（关于港口的目标）</small>中只能获得1个胜利点！
                 </>}
             </Col>
             {renderChildGameState(this.props, [

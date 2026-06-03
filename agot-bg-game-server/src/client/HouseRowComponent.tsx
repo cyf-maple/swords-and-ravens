@@ -225,10 +225,9 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
                   placement="right"
                   overlay={
                     <Tooltip id={"vassal-house-" + this.house.id}>
-                      <b>Vassal</b>
+                      <b>附庸</b>
                       <br />
-                      At the beginning of the Planning Phase, each player, in
-                      order, can pick a vassal to command this turn.
+                      规划阶段开始时，每位玩家按顺序可以选择一个附庸在本轮中指挥。
                     </Tooltip>
                   }
                 >
@@ -788,12 +787,12 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
         {house == this.game.targaryen && (
           <div className="text-center">
             <br />
-            <h5>Loyalty tokens</h5>
+            <h5>忠诚令牌</h5>
             <h6>
-              On the board: <b>{loyaltyTokensOnBoardCount}</b>
+              场上：<b>{loyaltyTokensOnBoardCount}</b>
             </h6>
             <h6>
-              Loyalty Pool:{" "}
+              忠诚令牌池：{" "}
               <b>{MAX_LOYALTY_TOKEN_COUNT - loyaltyTokensOnBoardCount}</b>
             </h6>
           </div>
@@ -811,18 +810,18 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
       <Popover id={this.house.id + "-power-popover"} className="px-3 pt-2">
         <Col>
           <Row className="justify-content-center">
-            <h4>{this.house.name}&apos;s Power</h4>
+            <h4>{this.house.name}家族的权力</h4>
           </Row>
           <Row className="justify-content-center">
             <Col xs="auto">
               <h5>
-                <small>Available:</small> <b>{availablePower}</b>
+                <small>可用：</small> <b>{availablePower}</b>
               </h5>
               <h5>
-                <small>On the board:</small> <b>{powerTokensOnBoard}</b>
+                <small>场上：</small> <b>{powerTokensOnBoard}</b>
               </h5>
               <h5>
-                <small>Power Pool:</small> <b>{powerInPool}</b>
+                <small>权力令牌池：</small> <b>{powerInPool}</b>
               </h5>
             </Col>
           </Row>
@@ -853,16 +852,16 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
   ): OverlayChildren {
     return (
       <Tooltip id={this.house.id + "-power-tooltip"} className="tooltip-w-100">
-        <h4>{this.house.name}&apos;s Power</h4>
+        <h4>{this.house.name}家族的权力</h4>
         <div className="text-center">
           <h5>
-            <small>Available:</small> <b>{availablePower}</b>
+            <small>可用：</small> <b>{availablePower}</b>
           </h5>
           <h5>
-            <small>On the board:</small> <b>{powerTokensOnBoard}</b>
+            <small>场上：</small> <b>{powerTokensOnBoard}</b>
           </h5>
           <h5>
-            <small>Power Pool:</small> <b>{powerInPool}</b>
+            <small>权力令牌池：</small> <b>{powerInPool}</b>
           </h5>
         </div>
       </Tooltip>

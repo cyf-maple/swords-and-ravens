@@ -404,7 +404,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
                     key={"westeros-deck-" + i + "-header"}
                     className="text-center"
                   >
-                    <b>Deck {i + 1}</b>
+                    <b>第 {i + 1} 套</b>
                   </Col>
                 ))}
               </Row>
@@ -436,7 +436,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
           )}
           <Row className={this.gameSettings.cokWesterosPhase ? "mt-4" : "mt-0"}>
             <Col>
-              <h5 className="text-center">Remaining Westeros Cards</h5>
+              <h5 className="text-center">剩余韦斯特洛卡牌</h5>
             </Col>
           </Row>
           <Row>
@@ -445,7 +445,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
                 key={"westeros-deck-" + i + "-header"}
                 className="text-center"
               >
-                <b>Deck {i + 1}</b>
+                <b>第 {i + 1} 套</b>
               </Col>
             ))}
           </Row>
@@ -577,10 +577,10 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
     return (
       <Tooltip id="dragon-strength-tooltip">
         <div className="m-1 text-center">
-          <h5>Current Dragon Strength</h5>
+          <h5>当前龙力量</h5>
           {roundsWhenIncreased.length > 0 && (
             <p>
-              Will increase in round
+              将在第...轮提升
               <br />
               {joinNaturalLanguage(roundsWhenIncreased)}
             </p>

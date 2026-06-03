@@ -48,7 +48,7 @@ export default class GameEndedComponent extends Component<GameStateComponentProp
                 <Col xs="12">
                     <Row className="justify-content-center">
                             <Col xs="12" className="d-flex justify-content-center">
-                                <h3><b>Game has ended!</b></h3>
+                                <h3><b>游戏已结束！</b></h3>
                             </Col>
                             <Col xs="12" className="d-flex justify-content-center" style={{ marginTop: "-40px"}} >
                                 <div>
@@ -57,7 +57,7 @@ export default class GameEndedComponent extends Component<GameStateComponentProp
                                 </div>
                             </Col>
                             <Col xs="12" className="d-flex justify-content-center">
-                                <h5>House <b>{winner.name}</b> has won this Game of Thrones.</h5>
+                                <h5><b>{winner.name}</b>家族赢得了这场权力的游戏。</h5>
                             </Col>
                     </Row>
                 </Col>

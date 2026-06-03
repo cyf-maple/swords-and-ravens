@@ -88,7 +88,7 @@ export default class ObjectivesInfoComponent extends Component<ObjectivesInfoCom
                                 <FontAwesomeIcon
                                     style={{ fontSize: "1.25rem" }}
                                     icon={faBookReader} />
-                                <span className="px-2">Rules</span>
+                                <span className="px-2">规则</span>
                                 <FontAwesomeIcon
                                     style={{ fontSize: "1.25rem" }}
                                     icon={faQuestionCircle} />

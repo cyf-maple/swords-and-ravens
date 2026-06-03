@@ -435,19 +435,17 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
                   <div className="text-center">
                     {this.settings.dragonWar && (
                       <div className="p-2">
-                        <h6>Dragon War</h6>
+                        <h6>龙战</h6>
                         <small>
-                          Balon Greyjoy and Aeron Damphair (DwD) have been
-                          nerfed!
+                          贝隆·葛雷乔伊与艾隆·戴姆菲尔（DwD版）已被削弱！
                         </small>
                       </div>
                     )}
                     {this.settings.dragonRevenge && (
                       <div className="p-2">
-                        <h6>Dragon Revenge</h6>
+                        <h6>龙之复仇</h6>
                         <small>
-                          The last remaining non-dragon land unit of a defeated
-                          house will transform into a dragon!
+                          被击败家族的最后一支非龙陆军单位将变形为龙！
                         </small>
                       </div>
                     )}

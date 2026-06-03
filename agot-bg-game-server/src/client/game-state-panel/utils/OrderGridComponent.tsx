@@ -26,7 +26,7 @@ export default class OrderGridComponent extends Component<OrderGridProps> {
                                 placement="right"
                                 overlay={
                                     <Tooltip id={"order-tooltip-" + o.id}><b>{o.type.name}</b>{this.props.restrictedOrders.includes(o) &&
-                                    <><br/>You are not allowed to place this order but it can be placed as dummy order token and will be removed after the messenger raven has been used.</>}</Tooltip>
+                                    <><br/>您不允许放置此令牌，但可以作为虚假令牌放置，信使乌鸦使用后将被移除。</>}</Tooltip>
                                 }
                                 delay={{ show: 250, hide: 100 }}
                             >

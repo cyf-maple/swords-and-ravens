@@ -68,13 +68,12 @@ export default class ScoreOtherObjectivesComponent extends Component<GameStateCo
             && this.selectObjectivesState.selectableCardsPerHouse.get(player.house).length == 0;
         return <Row className="justify-content-center">
             <Col xs={12} className="text-center">
-                Each house may choose to score one Objective card of their choice from their objective hand if the criterion described is fulfilled.
-                {this.raiseBackdoorPoliticsWarning && <><br/><br/><b style={{color: "red"}}>WARNING:</b> You hold <b>Backdoor Politics</b> in your Objectives hand, and you may be able to score it
-                if the other players score before you. You should wait with your decision!</>}
+                若满足所述条件，每个家族可从目标手牌中选择一张目标卡进行评分。
+                {this.raiseBackdoorPoliticsWarning && <><br/><br/><b style={{color: "red"}}>警告：</b>您的目标手牌中持有<b>后门政治</b>，若其他玩家先于您评分，您可能可以将其评分。请等待后再做决定！</>}
             </Col>
             {noCardsToScore && <Col xs={10} className="text-center">
                 <>
-                    <b>Note:</b> You can&apos;t score any of your secret objectives right now. Nevertheless, you have to click <i>Confirm</i> manually as you don&apos;t want to reaveal that you can&apos;t score.
+                    <b>注意：</b>您现在无法评分任何秘密目标。但您仍须手动点击<i>确认</i>，因为您不想暴露自己无法评分这一事实。
                 </>
             </Col>}
             {renderChildGameState(this.props, [

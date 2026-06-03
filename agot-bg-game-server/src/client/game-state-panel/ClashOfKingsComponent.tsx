@@ -33,12 +33,12 @@ export default class ClashOfKingsComponent extends Component<
       <>
         <Row className="justify-content-center mt-2 mb-1">
           <img src={image} width="40px" className="mr-2" />
-          <h4 className="mt-2">Clash of Kings</h4>
+          <h4 className="mt-2">诸王之战</h4>
           <img src={image} width="40px" className="ml-2" />
         </Row>
         <Row className="justify-content-center">
           <Col xs={12} className="text-center">
-            Houses bid for the{" "}
+            各家族竞价争夺{" "}
             <strong>
               {this.props.gameState.game.getNameInfluenceTrack(currentTrackI)}
             </strong>{" "}

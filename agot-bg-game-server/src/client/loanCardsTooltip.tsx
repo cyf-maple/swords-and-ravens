@@ -16,7 +16,7 @@ export default function renderLoanCardsToolTip(ironBank: IronBank): OverlayChild
                 {loanSlots.length > 0 &&
                     <Col xs={12} className="mb-3">
                         <Row className="justify-content-center mb-2">
-                            <h4 className='text-center'>Loan slots</h4>
+                            <h4 className='text-center'>贷款槽位</h4>
                         </Row>
                         {loanSlots.map((lc, i) => <Row key={`loan-slot_${lc?.id}-${i}`}>
                             <b>{lc?.type.name}:&nbsp;</b><p className="white-space-pre-line">{lc?.type.description}</p>
@@ -25,7 +25,7 @@ export default function renderLoanCardsToolTip(ironBank: IronBank): OverlayChild
                 {loanDeck.length > 0 &&
                     <Col xs={12} className="mb-3">
                         <Row className="justify-content-center mb-2">
-                            <h4 className='text-center'>Available loans</h4>
+                            <h4 className='text-center'>可用贷款</h4>
                         </Row>
                         {loanDeck.map((lc, i) => <Row key={`available-loan_${lc.id}-${i}`}>
                             <b>{lc.type.name}:&nbsp;</b><p className="white-space-pre-line">{lc.type.description}</p>
@@ -34,7 +34,7 @@ export default function renderLoanCardsToolTip(ironBank: IronBank): OverlayChild
                 {purchasedLoans.size > 0 &&
                     <Col xs={12}>
                         <Row className="justify-content-center mb-2">
-                            <h4 className='text-center'>Purchased loans</h4>
+                            <h4 className='text-center'>已购贷款</h4>
                         </Row>
                         {purchasedLoans.map((house, loans) => <Col xs={12} key={`purchased-loans_${house.id}`}>
                             <Row className="justify-content-center mb-2">
@@ -48,7 +48,7 @@ export default function renderLoanCardsToolTip(ironBank: IronBank): OverlayChild
                 {discardedLoans.length > 0 &&
                     <Col xs={12} className="mb-3">
                         <Row className="justify-content-center mb-2">
-                            <h4 className='text-center'>Discarded loans</h4>
+                            <h4 className='text-center'>已弃置贷款</h4>
                         </Row>
                         {discardedLoans.map((lc, i) => <Row key={`discarded-loan-${lc.id}-${i}`}>
                             <b>{lc.type.name}:&nbsp;</b><p className="white-space-pre-line">{lc.type.description}</p>

@@ -50,15 +50,9 @@ export default class SupplyTrackComponent extends Component<SupplyTrackComponent
           <OverlayTrigger
             overlay={
               <Tooltip id="supply-track">
-                <b>Supply Track</b>
+                <b>补给轨道</b>
                 <br />
-                Each supply track column contains a list of numbers illustrating
-                the maximum size and count of each player&apos;s armies. (An
-                army is made up of two or more units within the same land or sea
-                area.) The supply track is updated from game effects, such as
-                the &quot;Supply&quot; Westeros card. The updated supply
-                position is determined by the number of Supply icons printed in
-                areas that the player controls.
+                每列补给轨道包含一组数字，说明每位玩家军队的最大规模和数量。（军队由同一陆地或海洋区域中的两支或更多单位组成。）补给轨道由游戏效果更新，例如"补给"韦斯特洛卡。更新后的补给位置由玩家控制区域内印刷的补给图标数量决定。
               </Tooltip>
             }
             placement="right"

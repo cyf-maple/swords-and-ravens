@@ -48,7 +48,7 @@ export default class ClockComponent extends Component<ClockComponentProps> {
                     placement="bottom"
                     overlay={
                         <Tooltip id="game-resumes-tooltip">
-                            <b>Countdown until game resumes</b> <small><i>(hh:mm:ss)</i></small>
+                            <b>游戏恢复倒计时</b> <small><i>(时:分:秒)</i></small>
                         </Tooltip>}
                     popperConfig={{ modifiers: [preventOverflow] }}
                 >
@@ -82,7 +82,7 @@ export default class ClockComponent extends Component<ClockComponentProps> {
                     placement="bottom"
                     overlay={
                         <Tooltip id="total-playing-time-tooltip">
-                            <b>Total playing time</b> <small><i>(hh:mm)</i></small>
+                            <b>总游戏时间</b> <small><i>(时:分)</i></small>
                         </Tooltip>}
                     popperConfig={{ modifiers: [preventOverflow] }}
                 >
@@ -98,7 +98,7 @@ export default class ClockComponent extends Component<ClockComponentProps> {
                     placement="bottom"
                     overlay={
                         <Tooltip id="ready-check-countdown-tooltip">
-                            <b>Countdown for Ready Check</b>
+                            <b>准备确认倒计时</b>
                         </Tooltip>}
                     popperConfig={{ modifiers: [preventOverflow] }}
                 >
@@ -111,7 +111,7 @@ export default class ClockComponent extends Component<ClockComponentProps> {
                     placement="bottom"
                     overlay={
                         <Tooltip id="westeros-time-tooltip">
-                            <b>Current UTC time</b> <small><i>(hh:mm)</i></small>
+                            <b>当前UTC时间</b> <small><i>(时:分)</i></small>
                         </Tooltip>}
                     popperConfig={{ modifiers: [preventOverflow] }}
                 >

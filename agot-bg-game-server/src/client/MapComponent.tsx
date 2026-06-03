@@ -194,10 +194,10 @@ export default class MapComponent extends Component<MapComponentProps> {
                   overlay={
                     <Tooltip id={"power-token-" + r.id}>
                       <div className="text-center">
-                        <b>Printed Power token</b>
+                        <b>印刷权力令牌</b>
                         <small>
                           {" "}
-                          of{" "}
+                          归属{" "}
                           <b>
                             {r.overwrittenSuperControlPowerToken.name}
                             <br />
@@ -227,10 +227,10 @@ export default class MapComponent extends Component<MapComponentProps> {
                   overlay={
                     <Tooltip id={"power-token-" + r.id}>
                       <div className="text-center">
-                        <b>Power token</b>
+                        <b>权力令牌</b>
                         <small>
                           {" "}
-                          of{" "}
+                          归属{" "}
                           <b>
                             {r.controlPowerToken.name}
                             <br />
@@ -694,7 +694,7 @@ export default class MapComponent extends Component<MapComponentProps> {
               overlay={
                 <Tooltip id={"loyalty-tooltip-" + r.id}>
                   <div className="text-center">
-                    <b>Loyalty token</b>
+                    <b>忠诚令牌</b>
                     <br />
                     <small>
                       <b>{r.name}</b>

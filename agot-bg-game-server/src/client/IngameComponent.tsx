@@ -550,13 +550,10 @@ export default class IngameComponent extends Component<IngameComponentProps> {
         <Modal.Body>
           {this.showMapScrollbarInfo ? (
             <div className="text-center">
-              The game is optimized for HD resolutions.
+              游戏针对高清分辨率优化。
               <br />
-              You are using a lower display resolution and should try different
-              combinations of your browser&apos;s zoom level and the{" "}
-              <b>Map scrollbar</b> setting to ensure a pleasent gaming
-              experience. The setting can be found in the tab with the gear
-              icon.
+              您正在使用较低的显示分辨率，建议尝试调整浏览器缩放比例与{" "}
+              <b>地图滚动条</b>设置的不同组合，以获得更好的游戏体验。该设置可在齿轮图标选项卡中找到。
               <br />
               <br />
               <small>
