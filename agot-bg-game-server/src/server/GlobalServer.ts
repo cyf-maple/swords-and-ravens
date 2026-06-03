@@ -55,9 +55,13 @@ export default class GlobalServer {
   }
 
   async start(): Promise<void> {
+    this.server.on("error", console.error);
     this.server.on(
       "connection",
       (client: WebSocket, incomingMsg: http.IncomingMessage) => {
+        // Handle raw TCP socket errors (e.g. ECONNRESET from abrupt client disconnects)
+        // that can bypass the WebSocket error handler and crash the process.
+        incomingMsg.socket.on("error", () => {});
         const ix = this.parseClientIx(incomingMsg);
         console.log("New user connected: " + ix);
         client.on("message", (data: WebSocket.Data) => {
