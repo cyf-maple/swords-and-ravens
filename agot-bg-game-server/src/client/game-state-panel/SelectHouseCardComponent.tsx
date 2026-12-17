@@ -85,7 +85,7 @@ export default class SelectHouseCardComponent extends Component<
                   onClick={() => this.confirm()}
                   disabled={this.selectedHouseCard == null}
                 >
-                  Confirm
+                  确认
                 </Button>
               </Col>
             </Row>
@@ -93,7 +93,7 @@ export default class SelectHouseCardComponent extends Component<
         ) : (
           <Col xs={12}>
             <Row className="justify-content-center">
-              Waiting for {this.props.gameState.house.name}...
+              等待 {this.props.gameState.house.name}...
             </Row>
           </Col>
         )}

@@ -26,8 +26,8 @@ export default class ResolveSpymasterComponent extends Component<GameStateCompon
                             <Col xs="12">
                                 <Row className="justify-content-center">
                                     <Col xs={12} className="text-center">
-                                        Select the card(s) to put on bottom of the deck:<br/>
-                                        <small>(Don&apos;t select any to put them on top)</small>
+                                        选择要放到牌堆底部的卡牌：<br/>
+                                        <small>（不选择则全部放在牌堆顶部）</small>
                                     </Col>
                                 </Row>
                                 <Row className="justify-content-center mt-1">
@@ -60,7 +60,7 @@ export default class ResolveSpymasterComponent extends Component<GameStateCompon
                                 <Row className="justify-content-center mt-4">
                                     <Col xs="auto">
                                         <Button type="button" variant="success" onClick={() => this.confirm()}>
-                                            Put selected cards to bottom of the deck
+                                            将所选卡牌放到牌堆底部
                                         </Button>
                                     </Col>
                                 </Row>
@@ -68,7 +68,7 @@ export default class ResolveSpymasterComponent extends Component<GameStateCompon
                         </Row>
                     ) : (
                         <div className="text-center">
-                            Waiting for {this.props.gameState.house.name}...
+                            等待 {this.props.gameState.house.name}...
                         </div>
                     )}
                 </Col>

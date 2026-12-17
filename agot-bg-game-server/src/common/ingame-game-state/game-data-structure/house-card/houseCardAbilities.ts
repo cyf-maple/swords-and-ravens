@@ -88,399 +88,343 @@ import AeronDamphairASoSHouseCardAbility from "./AeronDamphairASoSHouseCardAbili
 
 export const theonGreyjoy = new TheonGreyjoyHouseCardAbility(
   "theon-greyjoy",
-  "If you are defending an area that contains either a Stronghold or a Castle," +
-    " this card gains +1 combat strength and a sword icon.",
+  "防守有城堡或要塞的区域时，此卡战斗力 +1，并获得 1 个剑图标。",
 );
 export const serDavosSeaworth = new SerDavosSeaworthHouseCardAbility(
   "ser-davos-seaworth",
-  'If your "Stannis Baratheon", House card is in your discard pile, this card' +
-    " gains +1 combat strength and a sword icon.",
+  "若史坦尼斯·拜拉席恩在你的弃牌堆中，此卡战斗力 +1，并获得 1 个剑图标。",
 );
 export const renlyBaratheon = new RenlyBaratheonHouseCardAbility(
   "renly-baratheon",
-  "If you win this combat, you may upgrade one of your participating Footmen" +
-    +" (or one supporting Baratheon Footmen) to a Knight.",
+  "若获胜，可将 1 名参战步兵（包括支援你的拜拉席恩步兵）升级为骑士。",
 );
 export const tywinLannister = new TywinLannisterHouseCardAbility(
   "tywin-lannister",
-  "If you win this combat, gain two Power tokens.",
+  "若获胜，获得 2 枚权力令牌。",
 );
 export const salladhorSaan = new SalladhorSaanHouseCardAbility(
   "salladhor-saan",
-  "If you are being supported in this combat, the combat strength of all" +
-    "non-Baratheon ships is reduced to zero.",
+  "若你获得支援，所有非拜拉席恩舰船的战斗力降为 0。",
 );
 export const ashaGreyjoy = new AshaGreyjoyHouseCardAbilities(
   "asha-greyjoy",
-  "If you are not being supported in this combat, this card gains" +
-    " two sword icons and one fortification icon.",
+  "若你没有获得支援，此卡获得 2 个剑图标和 1 个防御图标。",
 );
 export const queenOfThorns = new QueenOfThornsHouseCardAbility(
   "queen-of-thorns",
-  "Immediately remove one of your opponent's Order tokens in any one area" +
-    " adjacent to the embattled area. You may not remove the March Order token" +
-    " used to start this combat.",
+  "立即移除战场相邻区域内对手的 1 枚命令令牌。不能移除发起本次战斗的进军命令。",
 );
 export const victarionGreyjoy = new VictarionGreyjoyHouseCardAbility(
   "victarion-greyjoy",
-  "If you are attacking, all of you participating Ships (including" +
-    " supporting Greyjoy Ships) add +2 to combat strength instead of +1.",
+  "进攻时，你每艘参战舰船（含支援的葛雷乔伊舰船）提供 2 点战斗力，取代原有的 1 点。",
 );
 export const balonGreyjoy = new BalonGreyjoyHouseCardAbility(
   "balon-greyjoy",
-  "The printed combat strength of your opponent's House card is reduced to 0.",
+  "对手家族卡的印刷战斗力降为 0。",
 );
 export const doranMartell = new DoranMartellHouseCardAbility(
   "doran-martell",
-  "Immediately move your opponent to the bottom of one Influence track of your choice.",
+  "立即选择一条影响力轨道，将对手移至末位。",
 );
 export const patchface = new PatchfaceHouseCardAbility(
   "patchface",
-  "After combat, you may look at your opponent's hand and discard one card of your choice.",
+  "战斗结束后，可查看对手的手牌并选择 1 张弃掉。",
 );
 export const serLorasTyrell = new SerLorasTyrellHouseCardAbility(
   "ser-loras-tyrell",
-  "If you are attacking and win this combat, move the March Order token into the conquered area" +
-    " (instead of discarding it). The March Order token may be resolved again later this round.",
+  "进攻获胜后，将进军命令移至攻占的区域。该命令本轮可以再次结算。",
 );
 export const stannisBaratheon = new StannisBaratheonHouseCardAbility(
   "stannis-baratheon",
-  "If your opponent has a higher position on the Iron Throne Influence track than you," +
-    " this card gains +1 combat strength.",
+  "若对手在铁王座轨道上的排名比你高，此卡战斗力 +1。",
 );
 export const nymeriaSand = new NymeriaSandHouseCardAbility(
   "nymeria-sand",
-  "If you are defending, this card gains a fortification icon." +
-    " If you are attacking, this card gains a sword icon.",
+  "防守时获得 1 个防御图标，进攻时获得 1 个剑图标。",
 );
 export const rooseBolton = new RooseBoltonHouseCardAbility(
   "roose-bolton",
-  "If you lose this combat, return your entire House card discard pile into your hand" +
-    " (including this card).",
+  "若战败，将弃牌堆中全部家族卡（包括此卡）收回手中。",
 );
 export const tyrionLannister = new TyrionLannisterHouseCardAbility(
   "tyrion-lannister",
-  "You may immediately cancel your opponent's chosen House card and return it to his hand. He" +
-    " must then choose a different House card to reveal, if he has no other House cards in hand, he" +
-    " cannot use a House card this combat.",
+  "可立即取消对手的家族卡并将其退回。对手必须改选另一张，若无其他手牌则本次不能使用家族卡。",
 );
 export const serKevanLannister = new SerKevanLannisterHouseCardAbility(
   "ser-kevan-lannister",
-  "If you are attacking, all of your participating Footmen (including supporting" +
-    " Lannister footmen) add +2 combat strength instead of +1.",
+  "进攻时，你每名参战步兵（含支援的兰尼斯特步兵）提供 2 点战斗力，取代原有的 1 点。",
 );
 export const catelynStark = new CatelynStarkHouseCardAbility(
   "catelyn-stark",
-  "If you have a Defense Order token in the embattled area, its value is doubled.",
+  "若战场中有你的防御命令，其数值翻倍。",
 );
 export const aeronDamphair = new AeronDamphairHouseCardAbility(
   "aeron-damphair",
-  "You may immediately discard two of your available Power tokens to discard Aeron" +
-    " Damphair and choose a different House card from your hand (if able)",
+  "可立即弃置 2 枚可用权力令牌，弃掉湿发伊伦，改用手中另一张家族卡（若有）。",
 );
 export const arianneMartell = new ArianneMartellHouseCardAbility(
   "arianne-martell",
-  "If you are defending and lose this combat, your opponent may not move his units into the embattled area." +
-    " They return to the area from which they marched. Your own units must still retreat.",
+  "防守战败时，对手的部队须返回出发地，不能进入交战区域。你的部队仍须撤退。",
 );
 export const maceTyrell = new MaceTyrellHouseCardAbility(
   "mace-tyrell",
-  "Immediately destroy one of your opponent's attacking or defending Footmen units.",
+  "立即消灭 1 名对手用于进攻或防守的步兵。",
 );
 export const cerseiLannister = new CerseiLannisterHouseCardAbility(
   "cersei-lannister",
-  "If you win this combat, you may remove of the losing opponent's" +
-    " Order tokens from anywhere on the board.",
+  "若获胜，可移除地图上任意位置的 1 枚败方命令令牌。",
 );
 export const theBlackfish = new TheBlackfishHouseCardAbility(
   "the-blackfish",
-  "You do not take casualties in this combat from" +
-    " House card abilities, Combat icons, or Tides of Battles cards.",
+  "本次战斗中，你不会因家族卡能力、战斗图标或战斗潮汐卡而遭受伤亡。",
 );
 export const robbStark = new RobbStarkHouseCardAbility(
   "robb-stark",
-  "If you win this combat, you may choose the area to which your opponent's retreats." +
-    " You must choose a legal area where your opponent loses the fewest units.",
+  "若获胜，可指定对手撤往哪个合法区域。须选择使其损失单位最少的区域。",
 );
 export const rayder = new RayderHouseCardAbility(
   "rayder",
-  "Your final combat strength is equal to the current position of the Wildling Threat token.",
+  "你的最终战斗力等于野人威胁轨道的当前数值。",
 );
 export const melisandreDwd = new MelisandreHouseCardAbility(
   "melisandre-dwd",
-  "After combat, you may return any House card in your discard pile (including this card)" +
-    " to your hand by discarding a number of your available Power tokens equal to the printed combat strength of that card.",
+  "战后可弃置等同于某张家族卡印刷战斗力的可用权力令牌，将该卡从弃牌堆收回手中（包括此卡）。",
 );
 export const jonSnow = new JonSnowBaratheonHouseCardAbility(
   "jon-snow",
-  "If you win this combat, you may decrease of increase the Wildling track by one space" +
-    " (to a minimum of 0 and a maximum of 10)",
+  "若获胜，可将野人威胁令牌前移或后移 1 格，最低为 0，最高为 10。",
 );
 export const stannisBaratheonDwD = new StannisBaratheonDwDHouseCardAbility(
   "stannis-baratheon-dwd",
-  "If you are not being supported in this combat, remove all Support orders (including your own)" +
-    " adjecent to the embattled area, canceling any supporting strength they may have been providing.",
+  "若你没有获得支援，移除与战场相邻的全部支援命令（含己方），并取消其提供的支援战力。",
 );
 export const aeronDamphairDwD = new AeronDamphairDwDHouseCardAbility(
   "aeron-damphair-dwd",
-  "You may discard any number of your available Power tokens to increase the combat strength" +
-    "  of this card by the number of Power tokens discarded.",
+  "可弃置任意数量的可用权力令牌。每弃 1 枚，此卡战斗力 +1。",
 );
 export const qarlTheMaid = new QarlTheMaidAbility(
   "qarl-the-maid",
-  "If you are attacking and lose this combat, gain three Power tokens.",
+  "若进攻战败，获得 3 枚权力令牌。",
 );
 export const rodrikTheReader = new RodrikTheReaderAbility(
   "rodrik-the-reader",
-  "If you win this combat, you may search any Westeros deck for a card of your choice." +
-    " Shuffle the remaining cards and place the chosen card facedown on top of the deck.",
+  "若获胜，可从任意维斯特洛牌堆中选 1 张牌。将余牌洗匀，再把所选牌面朝下放在牌堆顶。",
 );
 export const euronCrowsEyeDwd = new EuronCrowsEyeDwDAbility(
   "euron-crows-eye-dwd",
-  "If your opponent has a higher position on the Fiefdoms Influence track than you, this card gains +1 combat strength.",
+  "若对手在封邑轨道上的排名比你高，此卡战斗力 +1。",
 );
 export const qyburn = new QyburnHouseCardAbility(
   "qyburn",
-  "You may discard two of your available Power tokens to choose a House card in any players' discard pile." +
-    " Qyburn gains the printed combat, strength and combat icons of that card, ignoring its text ability.",
+  "可弃置 2 枚可用权力令牌，从任意玩家的弃牌堆中选 1 张家族卡。科本获得其印刷战力和战斗图标，忽略文字能力。",
 );
 export const serAddamMarbrand = new SerAddamMarbrandAbility(
   "ser-addam-marbrand",
-  "If you are attacking, all of your participating Knights (including supporting Lannister Knights) add +3" +
-    " combat strength instead of +2.",
+  "进攻时，你每名参战骑士（含支援的兰尼斯特骑士）提供 3 点战斗力，取代原有的 2 点。",
 );
 export const serIlynPayne = new SerIlynPayneAbility(
   "ser-ilyn-payne",
-  "If you win this combat, you may destroy one of your opponent's Footman in any area (in addition to normal casualties)." +
-    " If that unit is the last unit in its area, remove any Order token there as well.",
+  "若获胜，除正常伤亡外，可消灭任意区域的 1 名敌方步兵。若该区域因此空置，移除其中的命令令牌。",
 );
 export const quentynMartell = new QuentynMartellAbility(
   "quentyn-martell",
-  "For each House card in your discard pile, this card gains +1 combat strength.",
+  "你的弃牌堆中每有 1 张家族卡，此卡战斗力 +1。",
 );
 export const serGerrisDrinkwater = new SerGerrisDrinkwaterAbility(
   "ser-gerris-drinkwater",
-  "If you win this combat, you may move one position higher on one Influence track of your choice.",
+  "若获胜，可在自选的一条影响力轨道上前进 1 位。",
 );
 export const doranMartellDwD = new DoranMartellAbility(
   "doran-martell-dwd",
-  "For each House card in your hand, this card gains a firtificaton icon and a sword icon, and suffers -1 combat" +
-    " strength (to a minimum of 0).",
+  "你手中每有 1 张家族卡，此卡获得 1 个防御图标和 1 个剑图标，战斗力 −1（最低为 0）。",
 );
 export const walderFrey = new WalderFreyAbility(
   "walder-frey",
-  "Any player (other than your opponent) who grants support to your opponent must grant that support to you instead.",
+  "除对手本人外，所有支援对手的玩家都必须改为支援你。",
 );
 export const reek = new ReekAbility(
   "reek",
-  "If your 'Ramsay Bolton' House card is in your discard pile, immediately return it to your hand." +
-    " If you lose this combat, you may return Reek to your hand).",
+  "若拉姆斯·波顿在你的弃牌堆中，立即将其收回手中。若战败，可将臭佬收回手中。",
 );
 export const ramsayBolton = new RamsayBoltonAbility(
   "ramsay-bolton",
-  "If your 'Reek' House card is still in your hand, this card gains +1 combat strength and three sword icons.",
+  "若臭佬仍在你的手中，此卡战斗力 +1，并获得 3 个剑图标。",
 );
 export const queenOfThornsDwD = new QueenOfThornsDwDAbility(
   "queen-of-thorns-dwd",
-  "Ignore all text abilities printed on your opponent's House card",
+  "忽略对手家族卡上的所有文字能力。",
 );
 export const paxterRedwyne = new PaxterRedwyneAbility(
   "paxter-redwyne",
-  "If the embattled area is a sea area, all of your paricipating Ships (including supporting Tyrell Ships)" +
-    " add +2 combat strength instead of +1.",
+  "若在海域交战，你的每艘参战舰船（含支援的提利尔舰船）提供 2 点战斗力，取代原有的 1 点。",
 );
 export const margaeryTyrellDwD = new MargaeryTyrellDwDAbility(
   "margaery-tyrell-dwd",
-  "If you are defending your home area or an area that contains one of your Power tokens, " +
-    " your opponents' final combat strength is 2.",
+  "若你在本土或有己方权力令牌的区域防守，对手的最终战斗力为 2。",
 );
 export const bericDondarrion = new BericDondarrionHouseCardAbility(
   "beric-dondarrion",
-  "If you win this combat, after casualties are taken, you must destroy 1 of this vassal's unit in the embattled area.",
+  "若获胜，在结算伤亡后，必须消灭该附庸在交战区域的 1 个单位。",
 );
 export const varys = new VarysHouseCardAbility(
   "varys",
-  "After combat, move this Vassal to the top of the fiefdoms track, shifting all other houses down.",
+  "战后将该附庸移至封邑轨道首位，其他家族依次后移。",
 );
 export const jaqenHGhar = new JaqenHGharHouseCardAbility(
   "jaqen-h-ghar",
-  "Cancel your opponents chosen house card and return it to their hand." +
-    " Then, randomly choose a house card from their hand to reveal as their chosen house card.",
+  "取消对手选择的家族卡并退回其手中。随后从其手牌中随机抽取 1 张，作为本次出牌展示。",
 );
 export const syrioForel = new SyrioForelHouseCardAbility(
   "syrio-forel",
-  "If this vassal is defending, the combat strength of all non-vassal footman is reduced to 0.",
+  "若该附庸是防守方，所有非附庸步兵的战斗力降为 0。",
 );
 export const jonConnington = new JonConningtonHouseCardAbility(
   "jon-connington",
-  "If this vassal loses this combat, after combat, you may muster 1 of this vassal's knights" +
-    " in either the area it retreated to or it's home area (if able).",
+  "若该附庸战败，战后可在撤退目的地或其本土征召 1 名该附庸的骑士（若可行）。",
 );
 export const bronn = new BronnHouseCardAbility(
   "bronn",
-  "After you reveal house cards, your opponent may choose to discard 2 of" +
-    " their available power tokens to reduce this card's combat strength to 0.",
+  "揭示家族卡后，对手可弃置 2 枚可用权力令牌，使此卡战斗力降为 0。",
 );
 export const bronzeYohnRoyceFfc = new BronzeYohnRoyceFfcHouseCardAbility(
   "bronze-yohn-royce-ffc",
-  "If you have more available Power tokens than your opponent, this card gains +1 combat strength.",
+  "若你的可用权力令牌比对手多，此卡战斗力 +1。",
 );
 export const littlefinger = new LittlefingerHouseCardAbility(
   "littlefinger",
-  "If you control The Eyrie after this combat, gain a number of Power tokens equal to" +
-    " twice the printed combat strength of your opponent's played House card.",
+  "战后若你控制鹰巢城，获得对手所打家族卡印刷战斗力两倍的权力令牌。",
 );
 export const alayneStone = new AlayneStoneHouseCardAbility(
   "alayne-stone",
-  "If you win this combat and control The Eyrie, you may discard 2 of your available Power tokens to force" +
-    " your opponent to discard all of his available Power tokens.",
+  "若获胜且控制鹰巢城，可弃置 2 枚可用权力令牌，迫使对手弃置全部可用权力令牌。",
 );
 export const lysaArrynFfc = new LysaArrynFfcHouseCardAbility(
   "lysa-arryn-ffc",
-  "After this combat, if your opponent has more available Power tokens than you," +
-    " gain 3 Power tokens.",
+  "战后若对手的可用权力令牌比你多，获得 3 枚权力令牌。",
 );
 export const serVardisEgen = new SerVardisEgenHouseCardAbility(
   "ser-vardis-egen",
-  "If the printed combat strength of your opponent's house card is 2 or less," +
-    " this card gains +1 combat strength and 2 fortification icons.",
+  "若对手家族卡的印刷战斗力不超过 2，此卡战斗力 +1，并获得 2 个防御图标。",
 );
 export const godricBorrell = new GodricBorrellHouseCardAbility(
   "godric-borrell",
-  "If you are defending in a sea area, this card gains +1 combat strength for each land area" +
-    " you control adjacent to the embattled area.",
+  "在海域防守时，你每控制 1 个与战场相邻的陆地区域，此卡战斗力 +1。",
 );
 export const anyaWaynwood = new AnyaWaynwoodHouseCardAbility(
   "anya-waynwood",
-  "If you win this combat, you and all other players who supported you each gain 3 power tokens.",
+  "若获胜，你和所有支援你的其他玩家各获得 3 枚权力令牌。",
 );
 export const lysaArrynMod = new LysaArrynModHouseCardAbility(
   "lysa-arryn-mod",
-  "If you have a defense order token in the embattled area and you win this combat," +
-    " you may choose to return this card to your hand instead of discarding it.",
+  "若交战区域有你的防御命令且你获胜，可将此卡收回手中。",
 );
 export const robertArryn = new RobertArrynHouseCardAbility(
   "robert-arryn",
-  'If you are defending, after combat, you may remove "Robert Arryn" and the lowest strength' +
-    " house card in your opponent's discard pile from the game.",
+  "若你是防守方，战后可将劳勃·艾林和对手弃牌堆中战力最低的 1 张家族卡一起移出游戏。",
 );
 export const khalDrogo = new KhalDrogoHouseCardAbility(
   "khal-drogo",
-  "This card gains 1 sword icon and +1 strength for each of your Knights in the embattled area." +
-    ' After combat, remove "Khal Drogo" from the game.',
+  "战场中每有 1 名己方骑士，此卡战斗力 +1，并获得 1 个剑图标。战后将卓戈卡奥移出游戏。",
 );
 export const xaroXhoanDaxos = new XaroXhoanDaxosHouseCardAbility(
   "xaro-xhoan-daxos",
-  "If you have more Ships in the embattled area than your opponent, each of your Ships" +
-    " in the embattled area add +2 combat strength (instead of +1).",
+  "若交战区域内你的舰船比对手多，其中每艘己方舰船提供 2 点战斗力，取代原有的 1 点。",
 );
 export const daenerysTargaryenA = new DaenerysTargaryenAHouseCardAbility(
   "daenerys-targaryen-a",
-  "If the embattled area contains a Dragon, this card gains +2 combat strength.",
+  "若交战区域内有龙，此卡战斗力 +2。",
 );
 export const viserysTargaryen = new ViserysTargaryenHouseCardAbility(
   "viserys-targaryen",
-  "You may discard a house card from your hand to add its printed combat strength to your combat strength." +
-    ' If you lose this combat, remove "Viserys Targaryen" from the game.',
+  "可弃掉手中的 1 张家族卡，将其印刷战斗力加入己方战力。若战败，将韦赛里斯·坦格利安移出游戏。",
 );
 export const illyrioMopatis = new IllyrioMopatisHouseCardAbility(
   "illyrio-mopatis",
-  "After combat, gain a number of power tokens equal to the difference of the final combat strengths." +
-    ' Then, if you have 5 or more available power tokens, remove "Illyrio Mopatis" from the game.',
+  "战后获得等于双方最终战力差的权力令牌。随后若有至少 5 枚可用权力令牌，将伊利里欧·摩帕提斯移出游戏。",
 );
 export const daenerysTargaryenB = new DaenerysTargaryenBHouseCardAbility(
   "daenerys-targaryen-b",
-  "After combat, your opponent must disacard a number of their available power tokens equal" +
-    " to the difference of the final combat strengths.",
+  "战后对手必须弃置等于双方最终战力差的可用权力令牌。",
 );
 export const rakharo = new RakharoHouseCardAbility(
   "rakharo",
-  "If the embattled area is a land area that does not contain a stronghold or a castle," +
-    " each of your Knights in the embattled area adds +4 combat strength (instead of +2).",
+  "若在没有城堡或要塞的陆地交战，你的每名参战骑士提供 4 点战斗力，取代原有的 2 点。",
 );
 export const missandei = new MissandeiHouseCardAbility(
   "missandei",
-  "If you lose this combat by 2 combat strength or less, you may return any other house card" +
-    " in your discard pile to your hand.",
+  "若你以不超过 2 点的战力差战败，可从弃牌堆中收回任意 1 张其他家族卡。",
 );
 export const captainGroleo = new CaptainGroleoHouseCardAbility(
   "captain-groleo",
-  "If you are attacking a land area by using ship transport, this card gains +1 combat strength" +
-    " for each Targaryen Ship in areas adjacent to the embattled area.",
+  "通过海运进攻陆地时，战场相邻区域每有 1 艘坦格利安舰船，此卡战斗力 +1。",
 );
 export const aeronDamphairASoS = new AeronDamphairASoSHouseCardAbility(
   "aeron-damphair-asos",
-  "After revealing, you may spend two Power tokens and discard this card" +
-    " to choose a different House Card from your hand (if able)" +
-    " to use in this battle at -1 combat strength.",
+  "揭示后可花费 2 枚权力令牌并弃掉此卡，改用手中另一张家族卡（若有），其战斗力 −1。",
 );
 export const ashaGreyjoyASoS = new AshaGreyjoyASoSHouseCardAbility(
   "asha-greyjoy-asos",
-  "If you are being supported in this battle, gain two Sword Icons.",
+  "若你获得支援，获得 2 个剑图标。",
 );
 export const balonGreyjoyASoS = new BalonGreyjoyASoSHouseCardAbility(
   "balon-greyjoy-asos",
-  "If you win this battle, gain Power tokens equal to the difference in total strength in the battle.",
+  "若获胜，获得等于双方总战力差的权力令牌。",
 );
 export const maceTyrellASoS = new MaceTyrellASoSHouseCardAbility(
   "mace-tyrell-asos",
-  "If you win this battle, you may immediately place a Support or Defense order in this area " +
-    "(may not be a special order), removing any orders that were previously in this area.",
+  "若获胜，可立即移除此区域原有的命令，放置 1 枚普通支援或防御命令。",
 );
 export const branStark = new BranStarkHouseCardAbility(
   "bran-stark",
-  "You may retrieve one House Card from your discard pile at the end of the battle.",
+  "战后可从弃牌堆中收回 1 张家族卡。",
 );
 export const catelynStarkASoS = new CatelynStarkASoSHouseCardAbility(
   "catelyn-stark-asos",
-  "If you are being supported in this battle, gain +2 combat strength and one Fortification Icon.",
+  "若你获得支援，战斗力 +2，并获得 1 个防御图标。",
 );
 export const cerseiLannisterASoS = new CerseiLannisterASoSHouseCardAbility(
   "cersei-lannister-asos",
-  "Your opponent must lose two Power tokens at the end of the battle.",
+  "战后对手失去 2 枚权力令牌。",
 );
 export const doranMartelASoS = new DoranMartellASoSHouseCardAbility(
   "doran-martell-asos",
-  "Immediately move your opponent to the bottom of the Fiefdoms Track. Then move players up and reassign " +
-    "the Valyrian Steel Blade as necessary.",
+  "立即将对手移至封邑轨道末位，其余玩家依次前移，必要时重新分配瓦雷利亚钢剑。",
 );
 export const melisandreOfAsshai = new MelisandreOfAsshaiHouseCardAbility(
   "melisandre-of-asshai",
-  "Immediately gain Power tokens equal to the strength of your opponent's House Card.",
+  "立即获得等于对手家族卡战斗力的权力令牌。",
 );
 export const salladharSaanASoS = new SalladharSaanASoSHouseCardAbility(
   "salladhar-saan-asos",
-  "If you win this battle, you gain two Power tokens and your opponent loses two Power tokens.",
+  "若获胜，你获得 2 枚权力令牌，对手失去 2 枚。",
 );
 export const serDavosSeaworthASoS = new SerDavosSeaworthASoSHouseCardAbility(
   "ser-davos-seaworth-asos",
-  "If you lose this battle, your Units are not routed " +
-    "and you may spend two Power tokens to gain a Fortification Icon.",
+  "若战败，你的单位不会溃败，且可花费 2 枚权力令牌获得 1 个防御图标。",
 );
 export const serGregorCleganeASoS = new SerGregorCleganeASoSHouseCardAbility(
   "ser-gregor-clegane-asos",
-  "Gain a number of Sword Icons equal to three minus the strength of your opponent's House Card.",
+  "获得等同于 3 减去对手家族卡战斗力的剑图标。",
 );
 export const serIlynPayneASoS = new SerIlynPayneASoSHouseCardAbility(
   "ser-ilyn-payne-asos",
-  "If you win this battle, your opponent must lose one casualty, regardless of the number of Fortification Icons he has.",
+  "若获胜，无论对手有多少防御图标，都必须损失 1 个单位。",
 );
 export const tyrionLannisterAsos = new TyrionLannisterASoSHouseCardAbility(
   "tyrion-lannister-asos",
-  "You may return your opponent's House Card to his hand and force him to choose a different one. If he does not have any other House Cards, " +
-    "then he may not use a House Card this battle.",
+  "可将对手的家族卡退回其手中，迫使其改选另一张。若无其他家族卡，对手本次不能使用家族卡。",
 );
 export const stannisBaratheonASoS = new StannisBaratheonASoSHouseCardAbility(
   "stannis-baratheon-asos",
-  'If your opponent has the Iron Throne Influence token, you may steal it until the next "Clash of Kings" resolution and gain a Sword Icon.',
+  "若对手持有铁王座令牌，可将其夺取至下次结算“列王的纷争”时，并获得 1 个剑图标。",
 );
 export const victarionGreyjoyASoS = new VictarionGreyjoyASoSHouseCardAbility(
   "victarion-greyjoy-asos",
-  "If this battle is adjacent to a sea area, gain +1 combat strength and a Fortification Icon.",
+  "若战场与海域相邻，战斗力 +1，并获得 1 个防御图标。",
 );
 export const willasTyrellASoS = new WillasTyrellHouseCardAbility(
   "willas-tyrell-asos",
-  "If you are defending in this battle, this House Card has a strength of 3.",
+  "若你是防守方，此卡的战斗力为 3。",
 );
 
 const houseCardAbilities = new BetterMap<string, HouseCardAbility>([

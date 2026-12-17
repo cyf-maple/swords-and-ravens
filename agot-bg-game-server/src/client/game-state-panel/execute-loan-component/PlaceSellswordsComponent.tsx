@@ -114,7 +114,7 @@ export default class PlaceSellswordsComponent extends Component<GameStateCompone
 
     submit(): void {
         if (this.props.gameState.anyPlacementPossible(this.placedSellswordTypes)) {
-            if (!confirm('You have not placed all of your sellswords. Continue anyway?')){
+            if (!confirm("你还没有放置全部佣兵，仍要继续吗？")){
                 return;
             }
         }

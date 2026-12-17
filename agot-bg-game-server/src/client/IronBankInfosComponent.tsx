@@ -68,7 +68,7 @@ export default class IronBankInfosComponent extends Component<IronBankInfosCompo
                 {interestCosts.length > 0 &&
                     <Row className="justify-content-center">
                         <OverlayTrigger overlay={<Tooltip id="interests-costs-tooltip" className="tooltip-w-100">
-                            韦斯特洛阶段开始时，所有拥有贷款的玩家<br/>
+                            维斯特洛阶段开始时，所有拥有贷款的玩家<br/>
                             必须按回合顺序为每张贷款支付一枚权力令牌作为利息。<br/>
                             对于玩家无法支付的每枚令牌，瓦雷利亚钢剑持有者<br/>
                             将在地图任意位置摧毁该玩家的一支单位。<br/>
@@ -98,7 +98,7 @@ export default class IronBankInfosComponent extends Component<IronBankInfosCompo
                     坐落于一处看似无法突破的北部海湾，自由城市布雷佛斯拥有<br/>
                     已知世界中最强大的机构之一：布雷佛斯铁行。<br/><br/>
                     <h5>购买贷款</h5>
-                    铁行通过向韦斯特洛的领主们提供优惠银行贷款来提供服务。<br/>
+                    铁行通过向维斯特洛的领主们提供优惠银行贷款来提供服务。<br/>
                     每笔贷款允许领主购买对其事业有用的援助。<br/>
                     在<i>解决整固权力令牌</i>步骤中解决特殊铁行海洋令牌时，<br/>
                     玩家可以获取一笔贷款。<br/>
@@ -115,7 +115,7 @@ export default class IronBankInfosComponent extends Component<IronBankInfosCompo
                     <h5>支付利息</h5>
                     铁行这一伟大机构的精明放贷者不会轻易宽恕债务。<br/>
                     购买贷款后，家族必须在游戏剩余时间内向铁行支付利息。<br/>
-                    在韦斯特洛阶段开始时，按回合顺序，每个拥有贷款的玩家<br/>
+                    在维斯特洛阶段开始时，按回合顺序，每个拥有贷款的玩家<br/>
                     必须为其购买的每笔贷款放弃一枚可用权力令牌。<br/>
                     若该玩家无法放弃所需数量的权力令牌，对于每缺少的权力令牌，<br/>
                     持有瓦雷利亚钢剑的玩家在地图任意位置选择并摧毁该玩家的一支单位。<br/>

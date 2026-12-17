@@ -82,7 +82,7 @@ export default class GiftPowerTokensComponent extends Component<GiftPowerTokensC
                             disabled={!this.canGiftPowerTokens()}
                             variant="success"
                         >
-                            Confirm
+                            确认
                         </Button>
                     </Col>
                 </Row>

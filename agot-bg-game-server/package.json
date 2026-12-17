@@ -45,7 +45,6 @@
     "mobx": "^5.15.7",
     "mobx-react": "^6.3.1",
     "moment": "^2.29.4",
-    "node-sass": "^7.0.1",
     "npm": "^8.3.2",
     "pako": "^2.0.4",
     "process": "^0.11.10",
@@ -74,7 +73,8 @@
     "webpack": "^5.75.0",
     "webpack-cli": "^5.0.1",
     "webpack-dev-server": "^4.11.1",
-    "ws": "^8.8.0"
+    "ws": "^8.8.0",
+    "sass": "1.77.8"
   },
   "scripts": {
     "run-client": "webpack-dev-server --config webpack.client.dev.js --mode=development",
@@ -82,7 +82,8 @@
     "build-local-client": "webpack --config webpack.client.local.js --mode=production",
     "run-server": "ts-node -T src/server/server.ts",
     "generate-json-schemas": "typescript-json-schema --strict-null-checks src/messages/ClientMessage.ts ClientMessage -o src/server/ClientMessage.json --include src/messages/*.ts",
-    "lint": "eslint . --ext .ts,.tsx"
+    "lint": "eslint . --ext .ts,.tsx",
+    "build-private": "yarn generate-json-schemas && node private/render-assets.js && webpack --config webpack.private.js --mode=production"
   },
   "devDependencies": {
     "@tsconfig/node14": "^1.0.1",

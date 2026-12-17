@@ -17,13 +17,13 @@ export default class IngameCancelledComponent extends Component<GameStateCompone
                     {this.props.gameState.ingame?.childGameStateBeforeCancellation ? (
                         <Col className="text-center">
                             <FontAwesomeIcon icon={faTimes} size="3x" /><br />
-                            This game has been cancelled by a moderator.<br />
-                            Only the site administrator could restore it.
+                            管理员已取消本局游戏。<br />
+                            只有管理员可以恢复本局。
                         </Col>
                     ) : (
                         <Col className="text-center">
                             <FontAwesomeIcon icon={faTimes} size="3x" /><br />
-                            This game has been cancelled by vote
+                            本局游戏已投票取消。
                         </Col>
                     )}
                 </Row>

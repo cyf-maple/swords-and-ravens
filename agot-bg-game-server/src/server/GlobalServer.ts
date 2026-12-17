@@ -6,8 +6,6 @@ import * as http from "http";
 import EntireGame, { SerializedEntireGame } from "../common/EntireGame";
 import { ServerMessage } from "../messages/ServerMessage";
 import WebsiteClient, { StoredGameData } from "./website-client/WebsiteClient";
-import LocalWebsiteClient from "./website-client/LocalWebsiteClient";
-import LiveWebsiteClient from "./website-client/LiveWebsiteClient";
 import BetterMap from "../utils/BetterMap";
 import schema from "./ClientMessage.json";
 import Ajv, { ValidateFunction } from "ajv";
@@ -39,17 +37,12 @@ export default class GlobalServer {
     return lastMigration.version;
   }
 
-  constructor(server: Server) {
-    this.server = server;
+  private loading = new Map<string, Promise<EntireGame | null>>();
 
-    if (process.env.MASTER_API_ENABLED != null) {
-      console.log("Launching with live-website client");
-      this.websiteClient = new LiveWebsiteClient();
-    } else {
-      console.log("Launching with local-website client");
-      this.websiteClient = new LocalWebsiteClient();
-      this.debug = true;
-    }
+  constructor(server: Server, websiteClient: WebsiteClient, debug = false) {
+    this.server = server;
+    this.websiteClient = websiteClient;
+    this.debug = debug;
 
     this.clientMessageValidator = new Ajv({ allErrors: true }).compile(schema);
   }
@@ -65,7 +58,10 @@ export default class GlobalServer {
         const ix = this.parseClientIx(incomingMsg);
         console.log("New user connected: " + ix);
         client.on("message", (data: WebSocket.Data) => {
-          this.onMessage(client, data as Buffer, ix);
+          this.onMessage(client, data as Buffer, ix, incomingMsg).catch((error) => {
+            console.error("处理游戏消息失败", error);
+            client.close(1011);
+          });
         });
         client.on("close", () => {
           this.onClose(client);
@@ -93,6 +89,7 @@ export default class GlobalServer {
     client: WebSocket,
     data: Buffer,
     clientIp: string,
+    req: http.IncomingMessage,
   ): Promise<void> {
     let message: ClientMessage | null = null;
     try {
@@ -116,6 +113,13 @@ export default class GlobalServer {
       // Do nothing.
     } else if (message.type == "authenticate") {
       const { userId, requestUserId, gameId, authToken } = message.authData;
+
+      if (this.clientToUser.has(client)) return;
+      if (this.websiteClient.acceptsGuest &&
+          (userId !== requestUserId || !this.websiteClient.acceptsGuest(req, userId, gameId))) {
+        client.close(1008);
+        return;
+      }
 
       // Check that the user exists
       const userData = await this.websiteClient.getUser(userId);
@@ -148,6 +152,7 @@ export default class GlobalServer {
         return;
       }
 
+      if (client.readyState !== WebSocket.OPEN || this.clientToUser.has(client)) return;
       // Check if the game already contains this user
       const user = entireGame.users.has(userData.id)
         ? entireGame.users.get(userData.id)
@@ -281,6 +286,7 @@ export default class GlobalServer {
           entireGame.onClientMessage(user, message);
         }
       } catch (e) {
+        if (this.websiteClient.acceptsGuest) console.error("执行对局操作失败", e);
         Sentry.withScope((scope) => {
           scope.setUser({
             id: user.id,
@@ -325,7 +331,7 @@ export default class GlobalServer {
       state,
       version,
       updateLastActive,
-    );
+    ).catch((err) => console.error("保存对局失败", entireGame.id, err));
   }
 
   restartLiveClockTimers(entireGame: EntireGame): void {
@@ -452,7 +458,19 @@ export default class GlobalServer {
       return entireGame;
     }
 
-    // Otherwise, try to fetch it in the database
+    // Two visitors may arrive together via the same invitation.
+    const pending = this.loading.get(gameId);
+    if (pending) return pending;
+    const load = this.loadGame(gameId);
+    this.loading.set(gameId, load);
+    try {
+      return await load;
+    } finally {
+      this.loading.delete(gameId);
+    }
+  }
+
+  private async loadGame(gameId: string): Promise<EntireGame | null> {
     const gameData = await this.websiteClient.getGame(gameId);
     if (!gameData) {
       return null;
@@ -502,6 +520,11 @@ export default class GlobalServer {
       this.onCaptureSentryMessage(`${entireGame.id}: ${message}`, severity);
     entireGame.onSaveGame = (updateLastActive: boolean) =>
       this.saveGame(entireGame, updateLastActive);
+    if (this.websiteClient.acceptsGuest) {
+      // No remote API in private mode. Persist every action without the
+      // two-second throttle so a restart immediately after a move is safe.
+      entireGame.saveGame = entireGame.onSaveGame;
+    }
     entireGame.onGetUser = (userId) => this.websiteClient.getUser(userId);
 
     // Set the connection status of all users to false
@@ -581,6 +604,10 @@ export default class GlobalServer {
     );
 
     const entireGame = new EntireGame(id, ownedId, name);
+    if (this.websiteClient.acceptsGuest) {
+      entireGame.gameSettings.private = true;
+      entireGame.gameSettings.pbem = false;
+    }
     entireGame.publicChatRoomId = publicChatRoomId;
     entireGame.firstStart();
 
@@ -700,7 +727,7 @@ export default class GlobalServer {
     userId: string,
     clientIp: string,
   ): string[] {
-    if (entireGame.ingameGameState?.isEndedOrCancelled) {
+    if (this.websiteClient.acceptsGuest || entireGame.ingameGameState?.isEndedOrCancelled) {
       return [];
     }
 

@@ -69,7 +69,7 @@ export const mustering = new MusteringWesterosCardType(
 export const aThroneOfBlades = new AThroneOfBladesWesterosCardType(
   "a-throne-of-blades",
   "刀锋\xa0王座",
-  "铁王座令牌持有者选择：a) 所有人更新补给后协调军队，b) 所有人征召单位，或 c) 此卡无效果。",
+  "铁王座令牌持有者选择：①所有人更新补给后协调军队，②所有人征召单位，或 ③此卡无效果。",
   "铁王座\xa0决定",
   2,
 );
@@ -92,7 +92,7 @@ export const rallyTheMen = new RallyTheMenWesterosCardType(
 export const burdenOfPower = new TheBurdenOfPowerWesterosCardType(
   "the-burden-of-power",
   "权力\xa0的\xa0重负",
-  "铁王座令牌持有者选择：a) 野人轨道降至'0'位置，或 b) 所有人在要塞和城堡中征召单位",
+  "铁王座令牌持有者选择：①野人轨道降至'0'位置，或 ②所有人在要塞和城堡中征召单位",
   "铁王座\xa0决定",
 );
 export const famine = new FamineWesterosCardType(
@@ -126,21 +126,21 @@ export const newInformation = new NewInformationWesterosCardType(
 
 export const clashOfKings = new ClashOfKingsWesterosCardType(
   "clash-of-kings",
-  "诸王\xa0的\xa0冲突",
+  "列王的纷争",
   "在三条影响力轨道上进行竞价。",
   "竞价\xa0轨道",
 );
 export const darkWingsDarkWords = new DarkWingDarkWordsWesterosCardType(
   "dark-wings-dark-words",
   "黑翼，\xa0黑字",
-  "信使乌鸦令牌持有者选择：a) 所有人在三条影响力轨道上竞价，b) 所有人从其控制区域的权力图标获得权力\xa0令牌，或 c) 此卡无效果。",
+  "信使乌鸦令牌持有者选择：①所有人在三条影响力轨道上竞价，②所有人从其控制区域的权力图标获得权力\xa0令牌，或 ③此卡无效果。",
   "乌鸦\xa0决定",
   2,
 );
 
 export const feastForCrows = new FeastForCrowsWesterosCardType(
   "feast-for-crows",
-  "乌鸦\xa0的\xa0盛宴",
+  "群鸦的盛宴",
   "此规划阶段禁止使用巩固权力令牌。",
   "禁止\xa0巩固权力",
   2,
@@ -161,7 +161,7 @@ export const webOfLies = new WebOfLiesWesterosCardType(
 );
 export const stormOfSwords = new StormOfSwordsWesterosCardType(
   "storm-of-swords",
-  "剑刃\xa0风暴",
+  "冰雨的风暴",
   "此规划阶段禁止使用防御令牌。",
   "禁止\xa0防御",
   2,
@@ -176,13 +176,13 @@ export const rainsOfAutumn = new RainsOfAutumnWesterosCardType(
 export const putToTheSword = new PutToTheSwordWesterosCardType(
   "put-to-the-sword",
   "刀下\xa0留情",
-  "瓦雷利亚钢剑持有者为此规划阶段选择以下条件之一：a) 禁止防御令牌，b) 禁止进军+1令牌，或 c) 无限制。",
+  "瓦雷利亚钢剑持有者为此规划阶段选择以下条件之一：①禁止防御令牌，②禁止进军+1令牌，或 ③无限制。",
   "钢剑\xa0决定",
 );
 export const wildlingsAttack = new WildlingsAttackWesterosCardType(
   "wildlings-attack",
   "野人\xa0攻击",
-  "野人攻击韦斯特洛。",
+  "野人攻击维斯特洛。",
   "",
 );
 export const denseFog = new DenseFogWesterosCardType(
@@ -204,7 +204,7 @@ export const domesticDisputes = new DomesticDisputesWesterosCardType(
 export const emptyPromises = new EmptyPromisesWesterosCardType(
   "empty-promises",
   "空头\xa0承诺",
-  "坦格利安玩家可放弃1枚权力\xa0令牌，在月亮山脉或护城河要塞之一放置忠诚\xa0令牌。",
+  "坦格利安玩家可放弃1枚权力\xa0令牌，在明月山脉或卡林湾之一放置忠诚\xa0令牌。",
   "放置\xa0忠诚令牌",
   0,
   ["the-stony-shore"],
@@ -213,7 +213,7 @@ export const emptyPromises = new EmptyPromisesWesterosCardType(
 export const fireMadeFlesh = new FireMadeFleshWesterosCardType(
   "fire-made-flesh",
   "血肉\xa0之火",
-  "坦格利安玩家可选择：a) 消灭一条龙以将任一回合轨道上的龙力量令牌移至龙力量格，b) 将一条被消灭的龙放回本家区域（如可），或 c) 无行动。",
+  "坦格利安玩家可选择：①消灭一条龙以将任一回合轨道上的龙力量令牌移至龙力量格，②将一条被消灭的龙放回本家区域（如可），或 ③无行动。",
   "增加龙力\xa0或夺回龙",
   0,
   ["the-reach"],
@@ -237,7 +237,7 @@ export const scatteringDissent = new ScatteringDissentWesterosCardType(
 export const southronAmbitions = new SouthronAmbitionsWesterosCardType(
   "southron-ambitions",
   "南方\xa0野心",
-  "坦格利安玩家可放弃1枚权力\xa0令牌，在黑水湾或龙骨之路之一放置忠诚\xa0令牌。",
+  "坦格利安玩家可放弃1枚权力\xa0令牌，在黑水河或骨路之一放置忠诚\xa0令牌。",
   "放置\xa0忠诚令牌",
   0,
   ["searoad-marches", "dornish-marches"],
@@ -247,7 +247,7 @@ export const strongholdsOfResistance =
   new StrongholdsOfResistanceWesterosCardType(
     "strongholds-of-resistance",
     "抵抗\xa0要塞",
-    "坦格利安玩家可放弃1枚权力\xa0令牌，在哈伦堡或白港之一放置忠诚\xa0令牌。",
+    "坦格利安玩家可放弃1枚权力\xa0令牌，在赫伦堡或白港之一放置忠诚\xa0令牌。",
     "放置\xa0忠诚令牌",
     0,
     ["seagard"],

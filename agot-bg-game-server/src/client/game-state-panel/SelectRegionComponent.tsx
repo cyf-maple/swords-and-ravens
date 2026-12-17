@@ -24,18 +24,18 @@ export default class SelectRegionComponent extends Component<GameStateComponentP
                         <>
                             {this.selectedRegion && (
                                 <p className="text-center">
-                                    Selected area: <b>{this.selectedRegion.name}</b>
+                                    已选区域： <b>{this.selectedRegion.name}</b>
                                 </p>
                             )}
                             <Row className="justify-content-center">
                                 <Col xs="auto">
                                     <Button type="button" variant="success" onClick={() => this.confirm()} disabled={this.selectedRegion == null}>
-                                        Confirm
+                                        确认
                                     </Button>
                                 </Col>
                                 <Col xs="auto">
                                     <Button type="button" variant="danger" onClick={() => this.reset()} disabled={this.selectedRegion == null}>
-                                        Reset
+                                        重置
                                     </Button>
                                 </Col>
                             </Row>

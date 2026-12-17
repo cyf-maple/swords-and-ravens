@@ -44,7 +44,7 @@ export default class FireMadeFleshGameState extends GameState<WesterosDeck4GameS
     firstStart(house: House): void {
         this.step = FIRE_MADE_FLESH_STEP.CHOOSE_EFFECT;
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house,
-            `${house.name}家族可以：a)\xa0摧毁一条龙，将任意龙力量令牌从回合轨道移至龙力量框，或 b)\xa0在其首都（如可能）放置一条已被摧毁的龙，或 c)\xa0什么都不做。`, this.getChoices(house).keys);
+            `${house.name}家族可以：①摧毁一条龙，将任意龙力量令牌从回合轨道移至龙力量框，或 ②在其首都（如可能）放置一条已被摧毁的龙，或 ③什么都不做。`, this.getChoices(house).keys);
     }
 
     getDragonsOnBoard(house: House): Unit[] {

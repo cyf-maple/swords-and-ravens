@@ -128,7 +128,7 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
 
     const vassalTitle = this.suzerainHouse ? (
       <>
-        Commanded by{" "}
+        指挥家族：{" "}
         <span style={{ color: this.suzerainHouse.color }}>
           {this.suzerainHouse.name}
         </span>
@@ -441,7 +441,7 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
                     placement="right"
                     overlay={
                       <Tooltip id={"knows-things-house-" + this.house.id}>
-                        <b>{this.house.name}</b> knows things.
+                        <b>{this.house.name}</b> 已知晓野人卡内容。
                       </Tooltip>
                     }
                   >
@@ -513,7 +513,7 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
           <Card.Body className="d-flex align-items-center">
             <img src={stopwatchImage} width={64} className="dye-critical" />
             <h4 className="d-inline ml-3" style={{ color: "white" }}>
-              {getUserLinkOrLabel(player.user)} is running out of time!
+              {getUserLinkOrLabel(player.user)} 的剩余时间不多了！
             </h4>
           </Card.Body>
         </Card>
@@ -727,7 +727,7 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
       : [];
     return (
       <Tooltip id={house.id + "-victory-tooltip"} className="tooltip-w-100">
-        <h5 className="text-center mx-2">Total Land Areas</h5>
+        <h5 className="text-center mx-2">陆地区域总数</h5>
         <h4 className="text-center">
           <b>{this.game.getTotalControlledLandRegions(house)}</b>
         </h4>
@@ -735,15 +735,15 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
           <>
             <br />
             <h5 className="text-center">
-              Additional Information
+              其他信息
               <br />
               <small>
-                &nbsp;&nbsp;(Does not count in case of a tie)&nbsp;&nbsp;
+                （平局时不计入比较）
               </small>
             </h5>
             <br />
             <h5 className="text-center">
-              Castles:{" "}
+              城堡：{" "}
               <b>
                 {
                   regions.filter(
@@ -753,7 +753,7 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
               </b>
             </h5>
             <h5 className="text-center">
-              Strongholds:{" "}
+              要塞：{" "}
               <b>
                 {
                   regions.filter(
@@ -763,7 +763,7 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
               </b>
             </h5>
             <h5 className="text-center">
-              Sea Areas:{" "}
+              海域：{" "}
               <b>
                 {
                   regions.filter(
@@ -773,7 +773,7 @@ export default class HouseRowComponent extends Component<HouseRowComponentProps>
               </b>
             </h5>
             <h5 className="text-center">
-              Ports:{" "}
+              港口：{" "}
               <b>
                 {
                   regions.filter(

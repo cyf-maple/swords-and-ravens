@@ -14,7 +14,7 @@ export default class AKingBeyondTheWallNightsWatchVictoryComponent extends Compo
     render(): ReactNode {
         return (
             <>
-                <Col xs={12} className="text-center">The highest bidder moves their token to the top of one Influence track of their choice.</Col>
+                <Col xs={12} className="text-center">最高出价者选择一条影响力轨道，将自己的令牌移至首位。</Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent]
                 ])}

@@ -21,14 +21,14 @@ export default class ExpertArtificerComponent extends Component<GameStateCompone
             this.props.gameClient.doesControlHouse(this.house) ? (
                 <>
                     <Col xs={12} className="text-center">
-                        Select an area to place a Crown.
+                        选择一个放置王冠的区域。
                     </Col>
                     {renderChildGameState(this.props, [
                         [SelectRegionGameState, SelectRegionComponent]
                     ])}
             </>
             ) : (
-                <Col xs={12} className="text-center">Waiting for {this.house.name}...</Col>
+                <Col xs={12} className="text-center">等待 {this.house.name}...</Col>
             )
         );
     }

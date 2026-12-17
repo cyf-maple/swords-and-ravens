@@ -89,7 +89,7 @@ export default abstract class VoteType {
 
 export class PauseGame extends VoteType {
   verb(): string {
-    return "pause the game";
+    return "暂停游戏";
   }
 
   executeAccepted(vote: Vote): void {
@@ -165,7 +165,7 @@ export interface SerializedPauseGame {
 
 export class ResumeGame extends VoteType {
   verb(): string {
-    return "resume the game";
+    return "恢复游戏";
   }
 
   getPositiveCountToPass(vote: Vote): number {
@@ -204,7 +204,7 @@ export interface SerializedResumeGame {
 
 export class ExtendPlayerClocks extends VoteType {
   verb(): string {
-    return "extend all player clocks by 15 minutes";
+    return "将所有玩家的时钟延长 15 分钟";
   }
 
   getPositiveCountToPass(vote: Vote): number {
@@ -277,7 +277,7 @@ export interface SerializedExtendPlayerClocks {
 
 export class CancelGame extends VoteType {
   verb(): string {
-    return "cancel the game";
+    return "取消本局游戏";
   }
 
   getPositiveCountToPass(vote: Vote): number {
@@ -335,7 +335,7 @@ export interface SerializedCancelGame {
 
 export class EndGame extends VoteType {
   verb(): string {
-    return "end the game after the current round";
+    return "在本轮结束后结束游戏";
   }
 
   getPositiveCountToPass(vote: Vote): number {
@@ -377,7 +377,7 @@ export class DeclareWinner extends VoteType {
   }
 
   verb(): string {
-    return `declare House ${this.winner.name} the winner`;
+    return `宣布${this.winner.name}家族获胜`;
   }
 
   getPositiveCountToPass(vote: Vote): number {
@@ -435,7 +435,7 @@ export class ReplacePlayer extends VoteType {
   }
 
   verb(): string {
-    return `replace ${this.replaced.name} (${this.forHouse.name})`;
+    return `替换玩家 ${this.replaced.name} (${this.forHouse.name})`;
   }
 
   executeAccepted(vote: Vote): void {
@@ -538,7 +538,7 @@ export class ReplacePlayerByVassal extends VoteType {
   }
 
   verb(): string {
-    return `replace ${this.replaced.name} (${this.forHouse.name}) with a vassal`;
+    return `将玩家 ${this.replaced.name}（${this.forHouse.name}）改由附庸接管`;
   }
 
   executeAccepted(vote: Vote): void {
@@ -609,7 +609,7 @@ export class ReplaceVassalByPlayer extends VoteType {
   }
 
   verb(): string {
-    return `replace Vassal house ${this.forHouse.name}`;
+    return `替换附庸家族${this.forHouse.name}`;
   }
 
   executeAccepted(vote: Vote): void {
@@ -754,7 +754,7 @@ export class SwapHouses extends VoteType {
   }
 
   verb(): string {
-    return `swap houses with ${this.swappingUser.name} (${this.initiatorHouse.name} <=> ${this.swappingHouse.name})`;
+    return `交换家族，对方为${this.swappingUser.name} (${this.initiatorHouse.name} <=> ${this.swappingHouse.name})`;
   }
 
   executeAccepted(vote: Vote): void {

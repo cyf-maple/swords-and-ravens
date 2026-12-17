@@ -143,7 +143,7 @@ export default class CombatComponent extends Component<
         <Col xs={12}>
           <div style={{ display: "flex", justifyContent: "center" }}>
             <h5>
-              Battle {this.combatStats.length > 0 && "results "} for{" "}
+              战斗 {this.combatStats.length > 0 && "结果"} 地点：{" "}
               <b>{this.combat.defendingRegion.name}</b>
             </h5>
           </div>
@@ -153,7 +153,7 @@ export default class CombatComponent extends Component<
         </Col>
         {winner && (
           <Col xs={12} className="text-center">
-            Winner: <b style={{ color: winner.color }}>{winner.name}</b>
+            胜方： <b style={{ color: winner.color }}>{winner.name}</b>
           </Col>
         )}
         {renderChildGameState(this.props, [

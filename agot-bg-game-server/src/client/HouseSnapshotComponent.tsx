@@ -108,7 +108,7 @@ export default class HouseSnapshotComponent extends Component<HouseSnapshotCompo
               {isVassal &&
                 (this.suzerainHouse ? (
                   <>
-                    Commanded by{" "}
+                    指挥家族：{" "}
                     <span style={{ color: this.suzerainHouse.color }}>
                       {this.suzerainHouse.name}
                     </span>

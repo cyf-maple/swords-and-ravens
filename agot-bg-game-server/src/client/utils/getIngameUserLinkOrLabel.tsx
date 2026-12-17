@@ -36,7 +36,7 @@ export default function getUserLinkOrLabel(
           <OverlayTrigger
             overlay={
               <Tooltip id="user-is-spectator-tooltip">
-                This user does not participate in the game
+                这位玩家正在观战
               </Tooltip>
             }
             placement="auto"
@@ -50,7 +50,7 @@ export default function getUserLinkOrLabel(
           /* Spectators are shown in burlywood brown: #deb887 */
           !entireGame.gameSettings.faceless ? (
             <a
-              href={`/user/${user.id}`}
+              href={process.env.PRIVATE_SERVER ? undefined : `/user/${user.id}`}
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: player?.house.color ?? "#deb887" }}
@@ -68,7 +68,7 @@ export default function getUserLinkOrLabel(
         <OverlayTrigger
           overlay={
             <Tooltip id={`ban-user-${user.id}-tooltip`}>
-              Ban this user from your game.
+              将此玩家逐出并禁止其再次加入本局。
             </Tooltip>
           }
           placement="auto"

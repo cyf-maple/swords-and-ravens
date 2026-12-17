@@ -13,7 +13,7 @@ export default class NewInformationComponent extends Component<GameStateComponen
     render(): ReactNode {
         return <>
                 <Col xs={12} className="text-center">
-                    Each house draws one Objective card and then chooses one Objective card in their hand and shuffles it back into the objective deck.
+                    每个家族抽取一张目标卡，再从手中选择一张目标卡洗回牌堆。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SelectObjectiveCardsGameState, SelectObjectiveCardsComponent]

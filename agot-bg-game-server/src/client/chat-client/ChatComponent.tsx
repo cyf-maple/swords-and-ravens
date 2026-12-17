@@ -1,3 +1,4 @@
+import "moment/locale/zh-cn";
 import { observer } from "mobx-react";
 import { Component, ReactNode } from "react";
 import GameClient from "../GameClient";
@@ -91,82 +92,82 @@ export default class ChatComponent extends Component<ChatComponentProps> {
   static customEmojis = [
     {
       id: ":baratheon:",
-      names: ["Baratheon"],
+      names: ["拜拉席恩"],
       imgUrl: houseIconImages.get("baratheon"),
     },
     {
       id: ":lannister:",
-      names: ["Lannister"],
+      names: ["兰尼斯特"],
       imgUrl: houseIconImages.get("lannister"),
     },
     {
       id: ":stark:",
-      names: ["Stark"],
+      names: ["史塔克"],
       imgUrl: houseIconImages.get("stark"),
     },
     {
       id: ":bolton:",
-      names: ["Bolton"],
+      names: ["波顿"],
       imgUrl: houseIconImages.get("bolton"),
     },
     {
       id: ":martell:",
-      names: ["Martell"],
+      names: ["马泰尔"],
       imgUrl: houseIconImages.get("martell"),
     },
     {
       id: ":greyjoy:",
-      names: ["Greyjoy"],
+      names: ["葛雷乔伊"],
       imgUrl: houseIconImages.get("greyjoy"),
     },
     {
       id: ":tyrell:",
-      names: ["Tyrell"],
+      names: ["提利尔"],
       imgUrl: houseIconImages.get("tyrell"),
     },
     {
       id: ":arryn:",
-      names: ["Arryn"],
+      names: ["艾林"],
       imgUrl: houseIconImages.get("arryn"),
     },
     {
       id: ":targaryen:",
-      names: ["Targaryen"],
+      names: ["坦格利安"],
       imgUrl: houseIconImages.get("targaryen"),
     },
     {
       id: ":throne:",
-      names: ["Throne"],
+      names: ["铁王座"],
       imgUrl: stoneThroneImage,
     },
     {
       id: ":vsb:",
-      names: ["Valyrian Steel Blade", "VSB"],
+      names: ["瓦雷利亚钢剑", "钢剑"],
       imgUrl: diamondHiltImage,
     },
     {
       id: ":raven:",
-      names: ["Raven"],
+      names: ["信使乌鸦"],
       imgUrl: ravenImage,
     },
     {
       id: ":wildlings:",
-      names: ["Wildlings"],
+      names: ["野人"],
       imgUrl: mammothImage,
     },
     {
       id: ":dragon:",
-      names: ["Dragon"],
+      names: ["龙"],
       imgUrl: spikedDragonHeadImage,
     },
     {
       id: ":supply:",
-      names: ["Barrel", "Supply"],
+      names: ["补给桶", "补给"],
       imgUrl: barrelImage,
     },
     {
       id: ":crown:",
-      names: ["Crown"],
+      names: ["王冠"],
       imgUrl: crownImage,
     },
   ];
@@ -319,8 +320,7 @@ export default class ChatComponent extends Component<ChatComponentProps> {
         {!this.channel.connected ? (
           <div className="flex-nowrap justify-content-center">
             <Alert variant="warning" className="text-center">
-              This chat is not connected. Please wait until the connection is
-              established or reload the page.
+              聊天尚未连接。请稍候，或重新加载页面。
             </Alert>
           </div>
         ) : (
@@ -349,9 +349,10 @@ export default class ChatComponent extends Component<ChatComponentProps> {
                     >
                       <EmojiPicker
                         theme={Theme.DARK}
+                        searchPlaceholder="搜索表情"
                         autoFocusSearch={!isMobile}
                         emojiStyle={
-                          isMobile ? EmojiStyle.NATIVE : EmojiStyle.APPLE
+                          EmojiStyle.NATIVE
                         }
                         suggestedEmojisMode={SuggestionMode.RECENT}
                         lazyLoadEmojis={true}
@@ -370,11 +371,11 @@ export default class ChatComponent extends Component<ChatComponentProps> {
                         categories={[
                           {
                             category: Categories.SUGGESTED,
-                            name: "Recently Used",
+                            name: "最近使用",
                           },
                           {
                             category: Categories.CUSTOM,
-                            name: "Swords and Ravens",
+                            name: "剑与渡鸦",
                             icon: (
                               <img
                                 src={ravenImage}
@@ -445,7 +446,7 @@ export default class ChatComponent extends Component<ChatComponentProps> {
                     e.preventDefault();
                   }}
                 >
-                  Send
+                  发送
                 </Button>
               </Col>
             </Row>
@@ -498,7 +499,7 @@ export default class ChatComponent extends Component<ChatComponentProps> {
         <OverlayTrigger
           overlay={
             <Tooltip id={"current-message-date-" + currentMessage.id}>
-              {currentMessage.createdAt.toLocaleString()}
+              {currentMessage.createdAt.toLocaleString("zh-CN")}
             </Tooltip>
           }
           placement="auto"
@@ -596,7 +597,7 @@ export default class ChatComponent extends Component<ChatComponentProps> {
         ? moment(message.createdAt).fromNow()
         : diffDays <= 5
           ? moment(message.createdAt).calendar()
-          : message.createdAt.toLocaleString();
+          : message.createdAt.toLocaleString("zh-CN");
 
     return (
       <ConditionalWrap
@@ -605,7 +606,7 @@ export default class ChatComponent extends Component<ChatComponentProps> {
           <OverlayTrigger
             overlay={
               <Tooltip id={"message-date-" + message.id}>
-                {message.createdAt.toLocaleString()}
+                {message.createdAt.toLocaleString("zh-CN")}
               </Tooltip>
             }
             placement="auto"

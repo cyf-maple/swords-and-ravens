@@ -16,7 +16,7 @@ export default class TheLongPlanComponent extends Component<GameStateComponentPr
         return (
             <>
                 {this.props.gameState.childGameState instanceof SelectRegionGameState && <Col className="text-center">
-                    House <b>{this.props.gameState.childGameState.house.name}</b> must choose an area to place a loyalty&nbsp;token.
+                     <b>{this.props.gameState.childGameState.house.name}</b> 须选择一个放置忠诚令牌的区域。
                 </Col>}
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

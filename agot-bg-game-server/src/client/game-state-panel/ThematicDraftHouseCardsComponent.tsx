@@ -23,14 +23,14 @@ export default class ThematicDraftHouseCardsComponent extends Component<GameStat
             <>
                 <Row className="justify-content-center">
                     <Col xs={12} className="text-center">
-                        All houses choose their House cards.
+                        所有家族同时选择家族卡。
                     </Col>
                 </Row>
                 {this.player && this.props.gameState.getNotReadyPlayers().includes(this.player) &&
                     <>
                         <Row className="mt-3 justify-content-center">
                             <Col xs="12" className="text-center">
-                                Please select a House card:
+                                请选择一张家族卡：
                             </Col>
                         </Row>
                         <Row className="justify-content-center">
@@ -50,7 +50,7 @@ export default class ThematicDraftHouseCardsComponent extends Component<GameStat
                             </Col>
                             <Col xs="auto">
                                 <Button type="button" variant="success" onClick={() => this.confirm()} disabled={this.selectedHouseCard == null}>
-                                    Confirm
+                                    确认
                                 </Button>
                             </Col>
                         </Row>
@@ -58,7 +58,7 @@ export default class ThematicDraftHouseCardsComponent extends Component<GameStat
                     </>}
                 <Row className="mt-3 justify-content-center">
                     <Col xs={12} className="text-center">
-                        Waiting for {this.props.gameState.getNotReadyPlayers().map(p => p.house.name).join(", ")}...
+                        等待 {this.props.gameState.getNotReadyPlayers().map(p => p.house.name).join(", ")}...
                     </Col>
                 </Row>
             </>

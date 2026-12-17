@@ -35,19 +35,19 @@ export default class SelectOrdersComponent extends Component<GameStateComponentP
                             <Row className="justify-content-center">
                                 <Col xs="auto">
                                     <Button type="button" variant="success" onClick={() => this.confirm()} disabled={this.selectedRegions.length != this.props.gameState.count}>
-                                        Confirm
+                                        确认
                                     </Button>
                                 </Col>
                                 <Col xs="auto">
                                     <Button type="button" onClick={() => this.reset()} variant="danger" disabled={this.selectedRegions.length == 0}>
-                                        Reset
+                                        重置
                                     </Button>
                                 </Col>
                             </Row>
                         </>
                     ) : (
                         <div className="text-center">
-                            Waiting for {this.props.gameState.house.name}...
+                            等待 {this.props.gameState.house.name}...
                         </div>
                     )}
                 </Col>

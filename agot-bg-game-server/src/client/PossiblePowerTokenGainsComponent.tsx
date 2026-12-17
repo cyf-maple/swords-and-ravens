@@ -22,7 +22,7 @@ export default class PossiblePowerTokenGainsComponent extends Component<Possible
 
         return <>
             <Col xs="12" className="text-center">
-                Possible gains for choosing Game of Thrones
+                选择“权力的游戏”后可获得的权力令牌
             </Col>
             <Col xs="auto">
                 <HouseNumberResultsComponent results={gains.entries} />

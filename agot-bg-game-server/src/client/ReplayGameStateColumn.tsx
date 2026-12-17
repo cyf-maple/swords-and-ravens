@@ -100,7 +100,7 @@ export default class ReplayGameStateColumn extends Component<ReplayGameStateColu
                 overlay={
                   <Tooltip id="round-tooltip">
                     <h5>
-                      Round {gameSnapshot?.round} / {ingame.game.maxTurns}
+                      轮次 {gameSnapshot?.round} / {ingame.game.maxTurns}
                     </h5>
                   </Tooltip>
                 }
@@ -207,7 +207,7 @@ export default class ReplayGameStateColumn extends Component<ReplayGameStateColu
               <Nav.Item>
                 <Nav.Link eventKey="game-logs">
                   <OverlayTrigger
-                    overlay={<Tooltip id="logs-tooltip">Game Logs</Tooltip>}
+                    overlay={<Tooltip id="logs-tooltip">对局日志</Tooltip>}
                     placement="top"
                   >
                     <span>
@@ -226,7 +226,7 @@ export default class ReplayGameStateColumn extends Component<ReplayGameStateColu
                       <OverlayTrigger
                         overlay={
                           <Tooltip id="iron-bank-tooltip">
-                            The Iron Bank
+                            铁金库
                           </Tooltip>
                         }
                         placement="top"
@@ -244,7 +244,7 @@ export default class ReplayGameStateColumn extends Component<ReplayGameStateColu
               <Nav.Item>
                 <Nav.Link eventKey="settings">
                   <OverlayTrigger
-                    overlay={<Tooltip id="settings-tooltip">Settings</Tooltip>}
+                    overlay={<Tooltip id="settings-tooltip">设置</Tooltip>}
                     placement="top"
                   >
                     <span>
@@ -330,7 +330,7 @@ export default class ReplayGameStateColumn extends Component<ReplayGameStateColu
               </Nav.Item>
               <Dropdown className="ml-auto mt-1">
                 <Dropdown.Toggle variant="secondary" size="sm">
-                  Jump to
+                  跳转至
                 </Dropdown.Toggle>
                 <Dropdown.Menu>{this.roundDropDownItems}</Dropdown.Menu>
               </Dropdown>
@@ -407,7 +407,7 @@ export default class ReplayGameStateColumn extends Component<ReplayGameStateColu
             });
           }}
         >
-          Round {round}
+          轮次 {round}
         </Dropdown.Item>
       );
     });

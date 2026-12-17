@@ -125,7 +125,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
               <Nav.Item>
                 <Nav.Link eventKey="game-logs">
                   <OverlayTrigger
-                    overlay={<Tooltip id="logs-tooltip">Game Logs</Tooltip>}
+                    overlay={<Tooltip id="logs-tooltip">对局日志</Tooltip>}
                     placement="top"
                   >
                     <span>
@@ -146,7 +146,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
                 >
                   <Nav.Link eventKey="chat">
                     <OverlayTrigger
-                      overlay={<Tooltip id="chat-tooltip">Game Chat</Tooltip>}
+                      overlay={<Tooltip id="chat-tooltip">公共聊天</Tooltip>}
                       placement="top"
                     >
                       <span>
@@ -169,7 +169,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
                   >
                     <Nav.Link eventKey="votes">
                       <OverlayTrigger
-                        overlay={<Tooltip id="votes-tooltip">Votes</Tooltip>}
+                        overlay={<Tooltip id="votes-tooltip">投票</Tooltip>}
                         placement="top"
                       >
                         <span>
@@ -188,7 +188,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
                   <Nav.Link eventKey="objectives">
                     <OverlayTrigger
                       overlay={
-                        <Tooltip id="objectives-tooltip">Objectives</Tooltip>
+                        <Tooltip id="objectives-tooltip">目标</Tooltip>
                       }
                       placement="top"
                     >
@@ -206,7 +206,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
                       <OverlayTrigger
                         overlay={
                           <Tooltip id="iron-bank-tooltip">
-                            The Iron Bank
+                            铁金库
                           </Tooltip>
                         }
                         placement="top"
@@ -228,7 +228,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
                   <Nav.Link eventKey="note">
                     <OverlayTrigger
                       overlay={
-                        <Tooltip id="note-tooltip">Personal note</Tooltip>
+                        <Tooltip id="note-tooltip">私人笔记</Tooltip>
                       }
                       placement="top"
                     >
@@ -245,7 +245,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
               <Nav.Item>
                 <Nav.Link eventKey="settings">
                   <OverlayTrigger
-                    overlay={<Tooltip id="settings-tooltip">Settings</Tooltip>}
+                    overlay={<Tooltip id="settings-tooltip">设置</Tooltip>}
                     placement="top"
                   >
                     <span>
@@ -267,7 +267,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
                       <OverlayTrigger
                         overlay={
                           <Tooltip id="private-chat-tooltip">
-                            Private Chat
+                            私聊
                           </Tooltip>
                         }
                         placement="top"
@@ -310,7 +310,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
               {this.currentOpenedTab == "game-logs" && (
                 <Dropdown className="ml-auto mt-1">
                   <Dropdown.Toggle variant="secondary" size="sm">
-                    Jump to
+                    跳转至
                   </Dropdown.Toggle>
                   <Dropdown.Menu>{this.gameRoundElems}</Dropdown.Menu>
                 </Dropdown>
@@ -471,7 +471,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
           <OverlayTrigger
             overlay={
               <Tooltip id="user-is-spectator-tooltip">
-                This user does not participate in the game
+                这位玩家正在观战
               </Tooltip>
             }
             placement="auto"
@@ -551,7 +551,7 @@ export default class GameTabsComponent extends Component<GameTabsComponentProps>
             });
           }}
         >
-          Round {round}
+          轮次 {round}
         </Dropdown.Item>,
       );
     });

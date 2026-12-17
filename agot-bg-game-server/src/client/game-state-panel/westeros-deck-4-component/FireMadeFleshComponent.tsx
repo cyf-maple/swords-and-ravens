@@ -16,7 +16,7 @@ export default class FireMadeFleshComponent extends Component<GameStateComponent
         return (
             <>
                 {this.props.gameState.childGameState instanceof SelectUnitsGameState && <Col className="text-center">
-                    House <b>{this.props.gameState.childGameState.house.name}</b> must select a dragon to destroy.
+                     <b>{this.props.gameState.childGameState.house.name}</b> 须选择一条要消灭的龙。
                 </Col>}
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

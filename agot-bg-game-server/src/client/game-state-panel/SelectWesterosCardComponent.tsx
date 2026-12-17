@@ -38,13 +38,13 @@ export default class SelectWesterosCardComponent extends Component<GameStateComp
                             </Col>
                             <Col xs="auto">
                                 <Button type="button" variant="success" onClick={() => this.confirm()} disabled={this.selectedWesterosCard == null}>
-                                    Confirm
+                                    确认
                                 </Button>
                             </Col>
                         </Row>
                     ) : (
                         <div className="text-center">
-                            Waiting for {this.props.gameState.house.name}...
+                            等待 {this.props.gameState.house.name}...
                         </div>
                     )}
                 </Col>

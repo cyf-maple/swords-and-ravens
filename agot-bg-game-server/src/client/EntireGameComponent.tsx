@@ -222,11 +222,11 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
             overlay={
               <Tooltip id="tob-active-tooltip">
                 <div className="text-center">
-                  Tides of Battle
+                  战斗潮汐
                   {this.settings.removeTob3 && (
                     <>
                       <br />
-                      <small>No 3s</small>
+                      <small>移除战力为 3 的牌</small>
                     </>
                   )}
                   {this.settings.removeTobSkulls && (
@@ -288,9 +288,8 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
             placement="auto"
             overlay={
               <Tooltip id="evolution-active-tooltip">
-                From round <b>{this.settings.houseCardsEvolutionRound}</b>{" "}
-                onwards, each house receives its alternative deck when the last
-                house card has been played.
+                从第 <b>{this.settings.houseCardsEvolutionRound}</b>{" "}
+                轮开始，各家族打出最后一张家族卡后，将获得备用牌组。
               </Tooltip>
             }
             popperConfig={{ modifiers: [preventOverflow] }}
@@ -308,7 +307,7 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
     ) : (
       <Col xs="auto">
         <h4>
-          <Badge variant="primary">PRIVATE</Badge>
+          <Badge variant="primary">私人对局</Badge>
         </h4>
       </Col>
     );
@@ -321,7 +320,7 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
           <OverlayTrigger
             overlay={
               <Tooltip id="locked-badge-tooltip">
-                This game is password-protected
+                此房间已设置密码
               </Tooltip>
             }
             placement="bottom"
@@ -345,15 +344,15 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
             <OverlayTrigger
               overlay={
                 <Tooltip id="pbem-badge-tooltip">
-                  <b>P</b>lay <b>B</b>y <b>E</b>-<b>M</b>ail
+                  异步对局，可离线后继续
                 </Tooltip>
               }
               placement="bottom"
             >
-              <Badge variant="primary">PBEM</Badge>
+              <Badge variant="primary">异步</Badge>
             </OverlayTrigger>
           ) : (
-            <Badge variant="success">Live</Badge>
+            <Badge variant="success">实时</Badge>
           )}
         </h4>
       </Col>
@@ -366,7 +365,7 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
         {this.entireGame.ingameGameState?.paused && (
           <Col xs="auto">
             <h4>
-              <Badge variant="danger">PAUSED</Badge>
+              <Badge variant="danger">已暂停</Badge>
             </h4>
           </Col>
         )}
@@ -386,21 +385,21 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
                       this.settings.loyaltyTokenCountNeededToWin != 7) && (
                       <div>
                         <h6>
-                          The victory conditions
+                          本局的胜利条件
                           <br />
-                          have been modified!
+                          已修改
                         </h6>
                       </div>
                     )}
                     <div className="text-small">
-                      Required victory points:{" "}
+                      所需胜利点数：{" "}
                       <b className="text-large">
                         {this.settings.victoryPointsCountNeededToWin}
                       </b>
                     </div>
                     {this.settings.playerCount >= 8 && (
                       <div className="text-small">
-                        Required loyalty tokens:{" "}
+                        所需忠诚令牌：{" "}
                         <b className="text-large">
                           {this.settings.loyaltyTokenCountNeededToWin}
                         </b>
@@ -408,11 +407,10 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
                     )}
                     {this.settings.holdVictoryPointsUntilEndOfRound && (
                       <div className="text-small mt-3">
-                        Players must hold{" "}
-                        {this.settings.victoryPointsCountNeededToWin} victory
-                        points
+                        玩家必须保有{" "}
+                        {this.settings.victoryPointsCountNeededToWin} 点胜利点数
                         <br />
-                        until the end of the round to win the game!
+                        直至本轮结束才能获胜。
                       </div>
                     )}
                   </div>
@@ -437,7 +435,7 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
                       <div className="p-2">
                         <h6>龙战</h6>
                         <small>
-                          贝隆·葛雷乔伊与艾隆·戴姆菲尔（DwD版）已被削弱！
+                          巴隆·葛雷乔伊与湿发伊伦（魔龙的狂舞版）已被削弱！
                         </small>
                       </div>
                     )}
@@ -461,7 +459,7 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
         {this.settings.fogOfWar && (
           <Col xs="auto">
             <h4>
-              <Badge variant="warning">BETA</Badge>
+              <Badge variant="warning">测试版</Badge>
             </h4>
           </Col>
         )}
@@ -477,7 +475,7 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
             placement="auto"
             overlay={
               <Tooltip id="tournament-game-tooltip">
-                This is a tournament game
+                这是锦标赛对局
               </Tooltip>
             }
             popperConfig={{ modifiers: [preventOverflow] }}
@@ -493,7 +491,7 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
     // Hack for ADWD Bolton as the Ingame c'tor is not called here yet:
     const house = this.props.gameClient.authenticatedPlayer?.house;
     if (house && this.settings.adwdHouseCards && house.id == "stark") {
-      house.name = "Bolton";
+      house.name = "波顿";
     }
     return (
       house && (
@@ -533,7 +531,7 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
           type="switch"
           label={
             <label htmlFor="replay-mode-switch">
-              <Badge variant="warning">REPLAY MODE</Badge>
+              <Badge variant="warning">回放模式</Badge>
             </label>
           }
           style={{ marginTop: "-6px" }}
@@ -575,7 +573,7 @@ export default class EntireGameComponent extends Component<EntireGameComponentPr
                   size={100}
                 ></HouseIconComponent>
                 <h2 className="d-inline ml-3" style={{ color: "white" }}>
-                  It&apos;s your turn!
+                  轮到你了！
                 </h2>
               </Card.Body>
             </Card>

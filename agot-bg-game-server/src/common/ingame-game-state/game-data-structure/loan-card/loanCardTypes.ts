@@ -70,7 +70,7 @@ export const siegeEngineers = new SiegeEngineersLoanCardType(
 export const spymaster = new SpymasterLoanCardType(
   "spymaster",
   "谍报长官",
-  "从任意一个韦斯特洛牌组顶部抽取两张牌。秘密查看后，\n以任意顺序将其中任意数量放回牌组底部，\n其余以任意顺序放回牌组顶部。",
+  "从任意一个维斯特洛牌组顶部抽取两张牌。秘密查看后，\n以任意顺序将其中任意数量放回牌组底部，\n其余以任意顺序放回牌组顶部。",
 );
 
 export const theFacelessMen = new TheFacelessMenLoanCardType(

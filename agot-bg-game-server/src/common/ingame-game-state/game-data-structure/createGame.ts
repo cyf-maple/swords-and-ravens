@@ -836,7 +836,7 @@ export default function createGame(
   if (gameSettings.adwdHouseCards) {
     const boltons = game.houses.tryGet("stark", null);
     if (boltons) {
-      boltons.name = "Bolton";
+      boltons.name = "波顿";
       boltons.color = "#c59699";
     }
   }

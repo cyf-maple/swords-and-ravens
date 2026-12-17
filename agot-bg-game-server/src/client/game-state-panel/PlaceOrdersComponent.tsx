@@ -59,7 +59,7 @@ export default class PlaceOrdersComponent extends Component<GameStateComponentPr
             <>
                 <Row className="justify-content-center">
                     <Col xs={12} className="text-center">
-                        所有玩家现在必须在每个有至少一支单位的区域下达令牌。
+                        请在每个驻有己方单位的区域放置一枚命令令牌。
                     </Col>
                     {this.placeOrders.parentGameState.planningRestrictions.map(pr => this.restrictionToWesterosCardTypeMap.tryGet(pr, null))
                         .map(prWc => prWc != null ?

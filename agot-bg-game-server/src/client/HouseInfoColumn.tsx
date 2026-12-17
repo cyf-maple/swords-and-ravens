@@ -101,14 +101,11 @@ export default class HouseInfoColumn extends Component<HouseInfoColumnProps> {
                       id="cancel-game-vote-tooltip"
                       className="tooltip-w-100"
                     >
-                      The houses info list is always reordered by score and thus
-                      acts as the victory track.
+                      家族列表始终按得分排序，也用作胜利轨道。
                       <br />
-                      If you hover the mouse pointer over the victory point
-                      counter, a tooltip appears
+                      将鼠标悬停在胜利点数上，
                       <br />
-                      that shows you the total number of land areas, which is
-                      important for breaking ties.
+                      即可查看打破平局时需要比较的陆地区域总数。
                     </Tooltip>
                   }
                   placement="top"
@@ -129,7 +126,7 @@ export default class HouseInfoColumn extends Component<HouseInfoColumnProps> {
                 {connectedSpectators.length > 0 ? (
                   <>
                     <Row className="justify-content-center">
-                      <Col xs="auto">Spectators:</Col>
+                      <Col xs="auto">观战者：</Col>
                     </Row>
                     <Row
                       className="justify-content-center"
@@ -150,14 +147,14 @@ export default class HouseInfoColumn extends Component<HouseInfoColumnProps> {
                   </>
                 ) : (
                   <Row className="justify-content-center">
-                    <Col xs="auto">No spectators</Col>
+                    <Col xs="auto">暂无观战者</Col>
                   </Row>
                 )}
               </ListGroupItem>
               {bannedUsers.length > 0 && (
                 <ListGroupItem className="font-italic">
                   <Row className="justify-content-center">
-                    <Col xs="auto">Banned users:</Col>
+                    <Col xs="auto">已封禁玩家：</Col>
                   </Row>
                   <Row
                     className="justify-content-center"

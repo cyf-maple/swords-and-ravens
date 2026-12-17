@@ -88,7 +88,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
   render(): ReactNode {
     const phases = [
       {
-        name: "韦斯特洛",
+        name: "维斯特洛",
         gameState: WesterosGameState,
         component: WesterosGameStateComponent,
       },
@@ -194,7 +194,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
                               condition={isPhaseActive(phases[0])}
                               wrap={(child) => <b>{child}</b>}
                             >
-                              <>{phases[0].name} phase</>
+                              <>{phases[0].name} 阶段</>
                             </ConditionalWrap>
                           </div>
                         </OverlayTrigger>
@@ -216,7 +216,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
                               condition={isPhaseActive(phase)}
                               wrap={(child) => <b>{child}</b>}
                             >
-                              <>{phase.name} phase</>
+                              <>{phase.name} 阶段</>
                             </ConditionalWrap>
                           </div>
                         </Col>
@@ -269,7 +269,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
                     overlay={
                       <Tooltip id="round-tooltip">
                         <h5>
-                          Round {this.game.turn} / {this.game.maxTurns}
+                          轮次 {this.game.turn} / {this.game.maxTurns}
                         </h5>
                       </Tooltip>
                     }
@@ -395,7 +395,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
             <>
               <Row className="mt-0">
                 <Col>
-                  <h5 className="text-center">Next Westeros Cards</h5>
+                  <h5 className="text-center">即将翻开的维斯特洛卡</h5>
                 </Col>
               </Row>
               <Row>
@@ -436,7 +436,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
           )}
           <Row className={this.gameSettings.cokWesterosPhase ? "mt-4" : "mt-0"}>
             <Col>
-              <h5 className="text-center">剩余韦斯特洛卡牌</h5>
+              <h5 className="text-center">剩余维斯特洛卡牌</h5>
             </Col>
           </Row>
           <Row>
@@ -498,7 +498,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
           {knowsWildlingCard && nextWildlingCard && (
             <>
               <Col xs={12} className="mt-0">
-                <h5 className="text-center">Top Wilding Card</h5>
+                <h5 className="text-center">野人牌堆顶牌</h5>
               </Col>
               <Col xs={12} className="mb-2">
                 <Row className="justify-content-center">
@@ -512,7 +512,7 @@ export default class GameStateColumn extends Component<GameStateColumnProps> {
             </>
           )}
           <Col xs={12} className="mt-0">
-            <h5 className="text-center">The Wildling Deck</h5>
+            <h5 className="text-center">野人牌堆</h5>
           </Col>
           <Col xs={12}>
             <Row className="justify-content-center mr-0 ml-0">

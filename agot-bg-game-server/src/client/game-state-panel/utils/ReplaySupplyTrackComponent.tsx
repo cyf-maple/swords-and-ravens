@@ -20,7 +20,7 @@ export default class ReplaySupplyTrackComponent extends Component<ReplaySupplyTr
     return (
       <Row>
         <Col xs="auto">
-          <img width="32px" src={barrelImage} alt="Supply" />
+          <img width="32px" src={barrelImage} alt="补给" />
         </Col>
         <Col>
           <Row className="justify-content-center">

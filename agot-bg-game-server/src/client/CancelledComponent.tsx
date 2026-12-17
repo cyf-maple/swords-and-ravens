@@ -26,7 +26,7 @@ export default class CancelledComponent extends Component<CancelledComponentProp
                         <Card border="danger" bg="danger">
                             <Card.Body className="text-center">
                                 <FontAwesomeIcon icon={faTimes} size="3x"/><br/>
-                                This game has been cancelled
+                                本局游戏已取消
                             </Card.Body>
                         </Card>
                     </Col>
@@ -40,7 +40,7 @@ export default class CancelledComponent extends Component<CancelledComponentProp
                                     roomId={this.props.gameState.entireGame.publicChatRoomId}
                                     currentlyViewed={true}
                                     getUserDisplayName={u =>
-                                        <a href={`/user/${u.id}`} target="_blank" rel="noopener noreferrer" style={{ color: "white" }}><b>{u.name}</b></a>
+                                        <a href={process.env.PRIVATE_SERVER ? undefined : `/user/${u.id}`} target="_blank" rel="noopener noreferrer" style={{ color: "white" }}><b>{u.name}</b></a>
                                     }
                                 />
                             </Card.Body>

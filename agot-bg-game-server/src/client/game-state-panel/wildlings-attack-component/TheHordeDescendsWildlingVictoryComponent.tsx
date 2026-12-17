@@ -15,7 +15,7 @@ import TakeControlOfEnemyPortComponent from "../TakeControlOfEnemyPortComponent"
 export default class TheHordeDescendsWildlingVictoryComponent extends Component<GameStateComponentProps<TheHordeDescendsWildlingVictoryGameState>> {
     render(): ReactNode {
         return <>
-            {this.props.gameState.childGameState instanceof SelectUnitsGameState && <Col xs={12} className="text-center">Houses must destroy units.</Col>}
+            {this.props.gameState.childGameState instanceof SelectUnitsGameState && <Col xs={12} className="text-center">各家族必须消灭己方单位。</Col>}
             {renderChildGameState(this.props, [
                 [SelectUnitsGameState, SelectUnitsComponent],
                 [TakeControlOfEnemyPortGameState, TakeControlOfEnemyPortComponent]

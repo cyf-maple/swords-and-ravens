@@ -25,6 +25,7 @@ export interface StoredUserData {
 }
 
 export default interface WebsiteClient {
+    acceptsGuest?(req: import("http").IncomingMessage, userId: string, roomId: string): boolean;
     getUser(userId: string): Promise<StoredUserData | null>;
     getGame(gameId: string): Promise<StoredGameData | null>;
     saveGame(gameId: string, serializedGame: object, viewOfGame: object, players: {userId: string; data: object}[], state: string, version: string, updateLastActive: boolean): Promise<void>;

@@ -42,19 +42,19 @@ export default class SelectUnitsComponent extends Component<GameStateComponentPr
                             <Row className="justify-content-center">
                                 <Col xs="auto">
                                     <Button type="button" variant="success" onClick={() => this.confirm()} disabled={!this.props.gameState.selectedCountMatchesExpectedCount(this.selectedUnits.entries)}>
-                                        Confirm
+                                        确认
                                     </Button>
                                 </Col>
                                 <Col xs="auto">
                                     <Button type="button" onClick={() => this.reset()} variant="danger" disabled={this.selectedUnits.size == 0}>
-                                        Reset
+                                        重置
                                     </Button>
                                 </Col>
                             </Row>
                         </>
                     ) : (
                         <div className="text-center">
-                            Waiting for {this.props.gameState.ingame.getControllerOfHouse(this.props.gameState.house).house.name}...
+                            等待 {this.props.gameState.ingame.getControllerOfHouse(this.props.gameState.house).house.name}...
                         </div>
                     )}
                 </Col>

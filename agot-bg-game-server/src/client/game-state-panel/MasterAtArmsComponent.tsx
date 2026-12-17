@@ -21,14 +21,14 @@ export default class MasterAtArmsComponent extends Component<GameStateComponentP
             this.props.gameClient.doesControlHouse(this.house) ? (
                 <>
                     <Col xs={12} className="text-center">
-                        Select a castle to be upgraded into a stronghold.
+                        选择一座城堡，将其升级为要塞。
                     </Col>
                     {renderChildGameState(this.props, [
                         [SelectRegionGameState, SelectRegionComponent]
                     ])}
             </>
             ) : (
-                <Col xs={12} className="text-center">Waiting for {this.house.name}...</Col>
+                <Col xs={12} className="text-center">等待 {this.house.name}...</Col>
             )
         );
     }

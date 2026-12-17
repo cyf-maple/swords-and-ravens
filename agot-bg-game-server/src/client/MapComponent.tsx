@@ -585,7 +585,7 @@ export default class MapComponent extends Component<MapComponentProps> {
                       </b>
                       <small>
                         {" "}
-                        of <b>{controller?.name ?? "未知"}</b>
+                        所属家族： <b>{controller?.name ?? "未知"}</b>
                         <br />
                         <b>{r.name}</b>
                       </small>
@@ -660,7 +660,7 @@ export default class MapComponent extends Component<MapComponentProps> {
                         <b>驻军</b>
                         <small>
                           {" "}
-                          of{" "}
+                          所属家族：{" "}
                           <b>
                             {garrisonControllers.get(r.id)?.name ?? "未知"}
                           </b>
@@ -1004,7 +1004,7 @@ export default class MapComponent extends Component<MapComponentProps> {
           <b>{order ? order.type.name : "令牌"}</b>
           <small>
             {" "}
-            of{" "}
+            所属家族：{" "}
             <b>
               {region.getController()?.name ?? "未知"}
               <br />

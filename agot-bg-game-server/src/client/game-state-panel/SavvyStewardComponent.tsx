@@ -21,14 +21,14 @@ export default class SavvyStewardComponent extends Component<GameStateComponentP
             this.props.gameClient.doesControlHouse(this.house) ? (
                 <>
                     <Col xs={12} className="text-center">
-                        Select an area to blace a Barrel there.
+                        选择一个放置补给桶的区域。
                     </Col>
                     {renderChildGameState(this.props, [
                         [SelectRegionGameState, SelectRegionComponent]
                     ])}
             </>
             ) : (
-                <Col xs={12} className="text-center">Waiting for {this.house.name}...</Col>
+                <Col xs={12} className="text-center">等待 {this.house.name}...</Col>
             )
         );
     }

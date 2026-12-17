@@ -53,7 +53,7 @@ export default class VoteComponent extends Component<VoteComponentProps> {
             placement="auto"
             overlay={
               <Tooltip id={"vote-date-" + this.vote.id}>
-                {this.vote.createdAt.toLocaleString()}
+                {this.vote.createdAt.toLocaleString("zh-CN")}
               </Tooltip>
             }
             popperConfig={{ modifiers: [preventOverflow] }}
@@ -89,10 +89,9 @@ export default class VoteComponent extends Component<VoteComponentProps> {
         </Col>
         <Col>
           <b>{getUserLinkOrLabel(this.vote.initiator, false, showBanButton)}</b>{" "}
-          initiated a vote to <b>{this.vote.type.verb()}</b>.{" "}
-          {this.vote.positiveCountToPass}&nbsp;player
-          {this.vote.positiveCountToPass != 1 ? "s" : ""} must accept to pass
-          the vote.
+          发起投票，提议 <b>{this.vote.type.verb()}</b>.{" "}
+          {this.vote.positiveCountToPass}名玩家
+           同意后通过。
           <Row className="mt-1">
             <Col
               xs="auto"
@@ -182,7 +181,7 @@ export default class VoteComponent extends Component<VoteComponentProps> {
                   : reason == "ongoing-bidding"
                     ? "竞价阶段无法投票"
                     : reason == "secret-orders-placed"
-                      ? "因待交换的家族已下达令牌，无法投票"
+                      ? "因待交换的家族已下达命令，无法投票"
                       : "当前无法进行投票"}
               </Tooltip>
             }

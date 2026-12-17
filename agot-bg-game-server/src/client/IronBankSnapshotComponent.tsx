@@ -77,8 +77,8 @@ export default class IronBankSnapshotComponent extends Component<IronBankSnapsho
                 placement="auto"
                 overlay={
                   <Tooltip id="braavos-controller-tooltip">
-                    The controller of Braavos receives a <b>-1</b> to the{" "}
-                    <b>initial cost</b> of the loan.
+                    控制布拉佛斯的家族享受 <b>-1</b> 的贷款{" "}
+                    <b>初始费用</b> 优惠。
                   </Tooltip>
                 }
                 popperConfig={{ modifiers: [preventOverflow] }}
@@ -107,22 +107,17 @@ export default class IronBankSnapshotComponent extends Component<IronBankSnapsho
                     className="tooltip-w-100"
                   >
                     <Col>
-                      At the beginning of the Westeros Phase, any player having
-                      received loans
+                      每轮维斯特洛阶段开始时，已贷款的玩家按回合顺序
                       <br />
-                      must pay one Power token per loan as interest, resolving
-                      in turn order.
+                      为每笔贷款支付 1 枚权力令牌作为利息。
                       <br />
-                      For every token the player cannot pay, the Valyrian Steel
-                      Blade holder
+                      每少付 1 枚令牌，瓦雷利亚钢剑的持有者便可
                       <br />
-                      destroys one of that player&apos;s units anywhere on the
-                      map.
+                      在地图上任意位置消灭欠款者的 1 个单位。
                       <br />
-                      If the player holds the Valyrian Steel Blade, the next
-                      highest player
+                      如果欠款者本人持有瓦雷利亚钢剑，
                       <br />
-                      on the Fiefdoms track will make this choice instead.
+                      则由封邑轨道上排名次高的玩家选择。
                     </Col>
                   </Tooltip>
                 }

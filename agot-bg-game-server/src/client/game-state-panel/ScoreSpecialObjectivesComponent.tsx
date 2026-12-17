@@ -23,20 +23,20 @@ export default class ScoreSpecialObjectivesComponent extends Component<GameState
     render(): ReactNode {
         return <>
             <Col xs={12} className="text-center">
-                Each house may choose to score their Special Objective card if the criterion described is fulfilled.
+                满足特殊目标卡条件的家族可以选择结算该目标。
             </Col>
             {this.authenticatedPlayer && this.mustChoose && <Col xs={12}>
                 <Row className="justify-content-center">
                     <Col xs="auto">
-                        <Button type="button" onClick={() => this.choose(true)}>Score</Button>
+                        <Button type="button" onClick={() => this.choose(true)}>结算得分</Button>
                     </Col>
                     <Col xs="auto">
-                        <Button type="button" onClick={() => this.choose(false)}>Don&apos;t score</Button>
+                        <Button type="button" onClick={() => this.choose(false)}>暂不计分</Button>
                     </Col>
                 </Row>
             </Col>}
             <Col xs={12} className="text-center">
-                Waiting for {this.gameState.notReadyHouses.map(h => h.name).join(", ")}
+                等待 {this.gameState.notReadyHouses.map(h => h.name).join(", ")}
             </Col>
         </>;
     }

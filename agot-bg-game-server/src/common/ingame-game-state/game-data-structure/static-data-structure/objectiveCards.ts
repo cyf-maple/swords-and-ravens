@@ -7,8 +7,8 @@ import { ObjectiveCard, SpecialObjectiveCard } from "./ObjectiveCard";
 
 export const stopTheStorm = new ObjectiveCard(
     "stop-the-storm",
-    "Stop the Storm",
-    "Control Storm's End.",
+    "平息风暴",
+    "控制风息堡。",
     [["arryn", 1], ["baratheon", 0], ["lannister", 1], ["stark", 3]],
     (house, ingame) => {
         return ingame.world.regions.tryGet("storms-end", null)?.getController() == house;
@@ -17,8 +17,8 @@ export const stopTheStorm = new ObjectiveCard(
 
 export const cavalryCharge = new ObjectiveCard(
     "cavalry-charge",
-    "Cavalry Charge",
-    "Have all 5 of your Knight units on the board.",
+    "骑兵冲锋",
+    "你的 5 名骑士全部在场。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         return ingame.world.getUnitsOfHouse(house).filter(u => u.type == knight).length == ingame.game.getUnitLimitOfType(house, knight);
@@ -27,8 +27,8 @@ export const cavalryCharge = new ObjectiveCard(
 
 export const backdoorPolitics = new ObjectiveCard(
     "backdoor-politics",
-    "Backdoor Politics",
-    "Each other House has a higher position on the Victory track than you.",
+    "幕后政治",
+    "所有其他家族在胜利轨道上的排名均高于你。",
     [["arryn", 2], ["baratheon", 2], ["lannister", 2], ["stark", 2]],
     (house, ingame) => {
         const victoryPointsPerHouse = new BetterMap(
@@ -46,8 +46,8 @@ export const backdoorPolitics = new ObjectiveCard(
 
 export const homeInvasion = new ObjectiveCard(
     "home-invasion",
-    "Home Invasion",
-    "Control the home area of another House.",
+    "入侵本土",
+    "控制另一个家族的本土。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         return ingame.world.regions.values.filter(r => r.superControlPowerToken != null && r.superControlPowerToken != house && r.getController() == house).length > 0;
@@ -56,8 +56,8 @@ export const homeInvasion = new ObjectiveCard(
 
 export const landGrab = new ObjectiveCard(
     "land-grab",
-    "Land Grab",
-    "Control more land areas than any other House.",
+    "开疆拓土",
+    "你控制的陆地区域比其他任一家族都多。",
     [["arryn", 1], ["baratheon", 2], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         const landAreasPerHouse = new BetterMap(
@@ -75,8 +75,8 @@ export const landGrab = new ObjectiveCard(
 
 export const arborGold = new ObjectiveCard(
     "arbor-gold",
-    "Arbor Gold",
-    "Control The Arbor.",
+    "青亭岛的黄金",
+    "控制青亭岛。",
     [["arryn", 4], ["baratheon", 2], ["lannister", 1], ["stark", 2]],
     (house, ingame) => {
         return ingame.world.regions.tryGet("the-arbor", null)?.getController() == house;
@@ -85,8 +85,8 @@ export const arborGold = new ObjectiveCard(
 
 export const extendYourReach = new ObjectiveCard(
     "extend-your-reach",
-    "Extend Your Reach",
-    "Control more sea areas than each other House.",
+    "扩张势力",
+    "你控制的海域比其他任一家族都多。",
     [["arryn", 2], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         const seaAreasPerHouse = new BetterMap(
@@ -104,8 +104,8 @@ export const extendYourReach = new ObjectiveCard(
 
 export const takeTheBlack = new ObjectiveCard(
     "take-the-black",
-    "Take the Black",
-    "Control Castle Black.",
+    "披上黑衣",
+    "控制黑城堡。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 2], ["stark", 1]],
     (house, ingame) => {
         return ingame.world.regions.tryGet("castle-black", null)?.getController() == house;
@@ -114,8 +114,8 @@ export const takeTheBlack = new ObjectiveCard(
 
 export const theRaven = new ObjectiveCard(
     "the-raven",
-    "The Raven",
-    "Hold the Messenger Raven token.",
+    "信使乌鸦",
+    "持有信使乌鸦令牌。",
     [["arryn", 0], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         return ingame.game.ravenHolder == house;
@@ -124,8 +124,8 @@ export const theRaven = new ObjectiveCard(
 
 export const supportTheCrown = new ObjectiveCard(
     "support-the-crown",
-    "Support the Crown",
-    "Have 3 units in Crackclaw Point and no units in King's Landing.",
+    "拥护王室",
+    "蟹爪半岛有 3 个己方单位，君临没有己方单位。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 2]],
     (house, ingame) => {
         const ccp = ingame.world.regions.tryGet("crackclaw-point", null);
@@ -137,8 +137,8 @@ export const supportTheCrown = new ObjectiveCard(
 
 export const theThrone = new ObjectiveCard(
     "the-throne",
-    "The Throne",
-    "Hold the Iron Throne token.",
+    "铁王座",
+    "持有铁王座令牌。",
     [["arryn", 1], ["baratheon", 0], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         return ingame.game.ironThroneHolder == house;
@@ -147,8 +147,8 @@ export const theThrone = new ObjectiveCard(
 
 export const theBlade = new ObjectiveCard(
     "the-blade",
-    "The Blade",
-    "Hold the Valyrian Steel Blade token.",
+    "瓦雷利亚钢剑",
+    "持有瓦雷利亚钢剑令牌。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 0]],
     (house, ingame) => {
         return ingame.game.valyrianSteelBladeHolder == house;
@@ -157,8 +157,8 @@ export const theBlade = new ObjectiveCard(
 
 export const holdCourt = new ObjectiveCard(
     "hold-court",
-    "Hold Court",
-    "Control King's Landing.",
+    "主持朝政",
+    "控制君临。",
     [["arryn", 2], ["baratheon", 1], ["lannister", 1], ["stark", 4]],
     (house, ingame) => {
         return ingame.world.regions.tryGet("kings-landing", null)?.getController() == house;
@@ -167,8 +167,8 @@ export const holdCourt = new ObjectiveCard(
 
 export const crossingGuard = new ObjectiveCard(
     "crossing-guard",
-    "Crossing Guard",
-    "Control two areas that are joined by the same bridge.",
+    "扼守渡口",
+    "控制同一座桥连接的两个区域。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         const mootm = ingame.world.regions.tryGet("the-mountains-of-the-moon", null);
@@ -184,8 +184,8 @@ export const crossingGuard = new ObjectiveCard(
 
 export const navalSuperiority = new ObjectiveCard(
     "naval-superiority",
-    "Naval Superiority",
-    "Have more Ship units on the board than each other House.",
+    "海上霸权",
+    "你在场的舰船比其他任一家族都多。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         const shipCountPerHouse = new BetterMap(
@@ -203,8 +203,8 @@ export const navalSuperiority = new ObjectiveCard(
 
 export const pullTheWeeds = new ObjectiveCard(
     "pull-the-weeds",
-    "Pull the Weeds",
-    "Control Searoad Marches, Blackwater, and The Reach.",
+    "斩草除根",
+    "控制海路边疆、黑水河和河湾地。",
     [["arryn", 2], ["baratheon", 1], ["lannister", 1], ["stark", 2]],
     (house, ingame) => {
         const searoad = ingame.world.regions.tryGet("searoad-marches", null);
@@ -218,8 +218,8 @@ export const pullTheWeeds = new ObjectiveCard(
 
 export const ampleHarvest = new ObjectiveCard(
     "ample-harvest",
-    "Ample Harvest",
-    "Obtain position 5 or 6 on the Supply track.",
+    "丰收",
+    "位于补给轨道的第 5 或第 6 格。",
     [["arryn", 2], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, _ingame) => {
         return house.supplyLevel >= 5;
@@ -228,8 +228,8 @@ export const ampleHarvest = new ObjectiveCard(
 
 export const mercantileVentures = new ObjectiveCard(
     "mercantile-ventures",
-    "Mercantile Ventures",
-    "Control more Ports than each other House.",
+    "海上贸易",
+    "你控制的港口比其他任一家族都多。",
     [["arryn", 2], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         const controlledPortsPerHouse = new BetterMap(
@@ -247,8 +247,8 @@ export const mercantileVentures = new ObjectiveCard(
 
 export const aFirmGrip = new ObjectiveCard(
     "a-firm-grip",
-    "A Firm Grip",
-    "Control Crackclaw Point and Kingswood.",
+    "牢牢掌控",
+    "控制蟹爪半岛和御林。",
     [["arryn", 2], ["baratheon", 1], ["lannister", 1], ["stark", 3]],
     (house, ingame) => {
         const ccp = ingame.world.regions.tryGet("crackclaw-point", null);
@@ -261,8 +261,8 @@ export const aFirmGrip = new ObjectiveCard(
 
 export const aStalwartPosition = new ObjectiveCard(
     "a-stalwart-position",
-    "A Stalwart Position",
-    "Control more Strongholds than each other House.",
+    "坚不可摧",
+    "你控制的要塞比其他任一家族都多。",
     [["arryn", 3], ["baratheon", 2], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         const controlledStrongholds = new BetterMap(
@@ -280,8 +280,8 @@ export const aStalwartPosition = new ObjectiveCard(
 
 export const spreadingTheWealth = new ObjectiveCard(
     "spreading-the-wealth",
-    "Spreading the Wealth",
-    "Have more Power tokens on the board than each other House.",
+    "广布财富",
+    "地图上你的权力令牌比其他任一家族都多。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         const powerTokensOnBoard = new BetterMap(
@@ -299,8 +299,8 @@ export const spreadingTheWealth = new ObjectiveCard(
 
 export const protectTheNeck = new ObjectiveCard(
     "protect-the-neck",
-    "Protect the Neck",
-    "Control Seagard, Greywater Watch, and Flint's Finger.",
+    "守卫颈泽",
+    "控制海疆城、灰水望和菲林特之指。",
     [["arryn", 1], ["baratheon", 4], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         const seagard = ingame.world.regions.tryGet("seagard", null);
@@ -314,8 +314,8 @@ export const protectTheNeck = new ObjectiveCard(
 
 export const nothingButGhosts = new ObjectiveCard(
     "nothing-but-ghosts",
-    "Nothing but Ghosts",
-    "Have 1 unit in Harrenhal and no units in any areas adjacent to Harrenhal.",
+    "唯余幽魂",
+    "赫伦堡恰有 1 个己方单位，且其相邻区域均没有己方单位。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         const harrenhal = ingame.world.regions.tryGet("harrenhal", null);
@@ -332,8 +332,8 @@ export const nothingButGhosts = new ObjectiveCard(
 
 export const theFinalHour = new ObjectiveCard(
     "the-final-hour",
-    "The Final Hour",
-    "Have only 1 House card in your hand.",
+    "最后时刻",
+    "手中只剩 1 张家族卡。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, _ingame) => {
         return house.houseCards.values.filter(hc => hc.state == HouseCardState.AVAILABLE).length == 1;
@@ -342,8 +342,8 @@ export const theFinalHour = new ObjectiveCard(
 
 export const thePeoplesChosen = new ObjectiveCard(
     "the-peoples-chosen",
-    "The People's Chosen",
-    "Control 4 or more areas with Power icons.",
+    "万民拥戴",
+    "控制至少 4 个带有权力图标的区域。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         return ingame.world.regions.values.filter(r => r.crownIcons > 0 && r.getController() == house).length >= 4;
@@ -352,8 +352,8 @@ export const thePeoplesChosen = new ObjectiveCard(
 
 export const aMountainousTask = new ObjectiveCard(
     "a-mountainous-task",
-    "A Mountainous Task",
-    "Control The Eyrie.",
+    "险峰重任",
+    "控制鹰巢城。",
     [["arryn", 0], ["baratheon", 3], ["lannister", 4], ["stark", 3]],
     (house, ingame) => {
         return ingame.world.regions.tryGet("the-eyrie", null)?.getController() == house;
@@ -362,8 +362,8 @@ export const aMountainousTask = new ObjectiveCard(
 
 export const aRiperFruit = new ObjectiveCard(
     "a-riper-fruit",
-    "A Riper Fruit",
-    "Control Winterfell.",
+    "成熟的果实",
+    "控制临冬城。",
     [["arryn", 1], ["baratheon", 2], ["lannister", 2], ["stark", 0]],
     (house, ingame) => {
         return ingame.world.regions.tryGet("winterfell", null)?.getController() == house;
@@ -372,8 +372,8 @@ export const aRiperFruit = new ObjectiveCard(
 
 export const friendlyConfines = new ObjectiveCard(
     "friendly-confines",
-    "Friendly Confines",
-    "Control more Castles than each other House.",
+    "安稳疆界",
+    "你控制的城堡比其他任一家族都多。",
     [["arryn", 1], ["baratheon", 1], ["lannister", 1], ["stark", 1]],
     (house, ingame) => {
         const controlledCastles = new BetterMap(

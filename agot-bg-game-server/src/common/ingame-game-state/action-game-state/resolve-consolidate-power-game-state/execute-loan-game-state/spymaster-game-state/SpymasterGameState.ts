@@ -47,7 +47,7 @@ export default class SpymasterGameState extends GameState<
   firstStart(house: House): void {
     this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(
       house,
-      "选择一个韦斯特洛牌组",
+      "选择一个维斯特洛牌组",
       this.choices.keys
     );
   }

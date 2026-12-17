@@ -1,5 +1,7 @@
 # Swords and Ravens
 
+**中文好友私服**　请在仓库根目录运行 `bash start.sh`。详见[Linux 部署与存档说明](PRIVATE_SERVER.md)。下文介绍原站的开发与部署方式。
+
 "Swords and Ravens" is a reimplementation of the board game published by Fantasy Flight Games "A Game of Thrones: Board Game - Second Edition".
 
 This repository also serves as a bug tracker. Head to [the issues section](../../issues) if you want to report a bug, see the progression on the different features, or to see what's planned for the game! Before creating an issue to report a bug or propose a feature, please make sure that an issue does not already exist by using the search functions.

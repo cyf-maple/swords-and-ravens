@@ -55,7 +55,7 @@ import allKnownHouseCards from "./utils/houseCardHelper";
 import classNames from "classnames";
 import GameReplayManager from "./game-replay/GameReplayManager";
 
-const fogOfWarPlaceholder = "a region";
+const fogOfWarPlaceholder = "某个区域";
 
 interface GameLogListComponentProps {
   ingameGameState: IngameGameState;
@@ -140,13 +140,13 @@ export default class GameLogListComponent extends Component<GameLogListComponent
               placement="auto"
               overlay={
                 <Tooltip id={"log-date-" + l.time.getUTCMilliseconds()}>
-                  {l.time.toLocaleString()}
+                  {l.time.toLocaleString("zh-CN")}
                 </Tooltip>
               }
               popperConfig={{ modifiers: [preventOverflow] }}
             >
               <small>
-                {l.time.toLocaleTimeString([], {
+                {l.time.toLocaleTimeString("zh-CN", {
                   hour: "2-digit",
                   minute: "2-digit",
                   hour12: false,
@@ -228,7 +228,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         switch (data.action) {
           case PlayerActionType.ORDERS_PLACED:
-            text = "已下达了令牌";
+            text = "已下达命令";
             break;
           case PlayerActionType.BID_MADE:
             text = "已完成出价";
@@ -493,7 +493,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <>
-            <p>韦斯特洛卡已抽取：</p>
+            <p>维斯特洛卡已抽取：</p>
             <Row className="justify-content-around">
               {drawnWesterosCardTypes.map((wct, i) => (
                 <Col xs="auto" key={`${wct.id}_${i}`}>
@@ -884,7 +884,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>凛冬将至</b>：韦斯特洛牌组 {data.deckIndex + 1} 已洗牌，新抽到的韦斯特洛卡为{" "}
+            <b>凛冬将至</b>：维斯特洛牌组 {data.deckIndex + 1} 已洗牌，新抽到的维斯特洛卡为{" "}
             <b>{drawnCardType.name}</b>。
           </p>
         );
@@ -894,7 +894,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <Row className="justify-content-center">
             <Col xs="auto">
               <h4>
-                <b>韦斯特洛阶段</b>
+                <b>维斯特洛阶段</b>
               </h4>
             </Col>
           </Row>
@@ -1160,7 +1160,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const houseCard = this.allHouseCards.get(data.houseCard);
         return (
           <p>
-            <b>Patchface</b>：<b>{house.name}</b>家族决定从<b>{affectedHouse.name}</b>家族弃置<b>{houseCard.name}</b>。
+            <b>补丁脸</b>：<b>{house.name}</b>家族决定从<b>{affectedHouse.name}</b>家族弃置<b>{houseCard.name}</b>。
           </p>
         );
       }
@@ -1169,7 +1169,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const houseCard = this.allHouseCards.get(data.houseCard);
         return (
           <p>
-            <b>Melisandre</b>：<b>{house.name}</b>家族弃置了{" "}
+            <b>梅丽珊卓</b>：<b>{house.name}</b>家族弃置了{" "}
             <b>{houseCard.combatStrength}</b>枚权力令牌，将<b>{houseCard.name}</b>返回手中。
           </p>
         );
@@ -1182,7 +1182,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         }
         return (
           <p>
-            <b>Jon Snow</b>：<b>{house.name}</b>家族决定将野人轨道<b>{wilddlingStatus === "increase" ? "增加" : "减少"}</b>一格。
+            <b>琼恩·雪诺</b>：<b>{house.name}</b>家族决定将野人轨道<b>{wilddlingStatus === "increase" ? "增加" : "减少"}</b>一格。
           </p>
         );
       }
@@ -1204,7 +1204,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Doran Martell</b>：<b>{house.name}</b>家族决定将<b>{affectedHouse.name}</b>家族移至<b>{influenceTrack}</b>轨道底部{skippedAddition}。
+            <b>道朗·马泰尔</b>：<b>{house.name}</b>家族决定将<b>{affectedHouse.name}</b>家族移至<b>{influenceTrack}</b>轨道底部{skippedAddition}。
           </p>
         );
       }
@@ -1216,7 +1216,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Ser Gerris Drinkwater</b>：<b>{house.name}</b>家族决定提升其在<b>{influenceTrack}</b>轨道上的位置。
+            <b>杰洛·戴恩瓦特爵士</b>：<b>{house.name}</b>家族决定提升其在<b>{influenceTrack}</b>轨道上的位置。
           </p>
         );
       }
@@ -1225,7 +1225,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Reek</b>：<b>{house.name}</b>家族决定将<b>Reek</b>返回手中。
+            <b>臭佬</b>：<b>{house.name}</b>家族决定将<b>臭佬</b>返回手中。
           </p>
         );
       }
@@ -1235,7 +1235,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Reek</b>：<b>{house.name}</b>家族的<b>{houseCard.name}</b>已返回手中。
+            <b>臭佬</b>：<b>{house.name}</b>家族的<b>{houseCard.name}</b>已返回手中。
           </p>
         );
       }
@@ -1244,7 +1244,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Lysa Arryn</b>：<b>{house.name}</b>家族决定将<b>Lysa Arryn</b>返回手中。
+            <b>莱莎·艾林</b>：<b>{house.name}</b>家族决定将<b>莱莎·艾林</b>返回手中。
           </p>
         );
       }
@@ -1254,7 +1254,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Qyburn</b>：<b>{house.name}</b>家族决定使用<b>{houseCard.name}</b>的战斗力<b>{houseCard.combatStrength}</b>。
+            <b>科本</b>：<b>{house.name}</b>家族决定使用<b>{houseCard.name}</b>的战斗力<b>{houseCard.combatStrength}</b>。
             <div style={{ display: "flex", justifyContent: "center" }}>
               <HouseCardComponent houseCard={houseCard} size="small" />
             </div>
@@ -1267,7 +1267,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Aeron Damphair</b>：<b>{house.name}</b>家族决定将此卡的战斗力增加<b>{tokens}</b>点。
+            <b>湿发伊伦</b>：<b>{house.name}</b>家族决定将此卡的战斗力增加<b>{tokens}</b>点。
           </p>
         );
       }
@@ -1276,7 +1276,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Rodrik the Reader</b>：<b>{house.name}</b>家族决定从韦斯特洛牌组<b>{data.westerosDeckI + 1}</b>中选择一张卡。
+            <b>读书人罗德利克</b>：<b>{house.name}</b>家族决定从维斯特洛牌组<b>{data.westerosDeckI + 1}</b>中选择一张卡。
           </p>
         );
       }
@@ -1287,7 +1287,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Tyrion Lannister</b>：<b>{house.name}</b>家族
+            <b>提利昂·兰尼斯特</b>：<b>{house.name}</b>家族
             {chooseToReplace ? "迫使" : "没有迫使"}<b>{affectedHouse.name}</b>家族选择一张新的家族卡。
           </p>
         );
@@ -1313,7 +1313,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Arianne Martell</b>：<b>{enemyHouse.name}</b>家族无法将军队移入交战区域。
+            <b>亚莲恩·马泰尔</b>：<b>{enemyHouse.name}</b>家族无法将军队移入交战区域。
           </p>
         );
       }
@@ -1323,7 +1323,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Arianne Martell</b>：<b>{house.name}</b>家族迫使<b>{enemyHouse.name}</b>家族撤退。
+            <b>亚莲恩·马泰尔</b>：<b>{house.name}</b>家族迫使<b>{enemyHouse.name}</b>家族撤退。
           </p>
         );
       }
@@ -1335,7 +1335,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return returnedHouseCards.length > 0 ? (
           <p>
-            <b>Roose Bolton</b>：<b>{house.name}</b>家族取回了所有弃置的家族卡（
+            <b>卢斯·波顿</b>：<b>{house.name}</b>家族取回了所有弃置的家族卡（
             {joinReactNodes(
               returnedHouseCards.map((hc) => (
                 <b key={`roose_${hc.id}`}>{hc.name}</b>
@@ -1346,7 +1346,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           </p>
         ) : (
           <p>
-            <b>Roose Bolton</b>：<b>{house.name}</b>家族没有弃置的家族卡。
+            <b>卢斯·波顿</b>：<b>{house.name}</b>家族没有弃置的家族卡。
           </p>
         );
       }
@@ -1356,7 +1356,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Loras Tyrell</b>：<b>{order.type.name}</b>令牌已移至{" "}
+            <b>洛拉斯·提利尔</b>：<b>{order.type.name}</b>令牌已移至{" "}
             <b>{this.fogOfWar ? fogOfWarPlaceholder : embattledRegion.name}</b>。
           </p>
         );
@@ -1367,7 +1367,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Queen of Thorns</b>：<b>{house.name}</b>家族没有可以移除<b>{affectedHouse.name}</b>家族令牌的机会。
+            <b>荆棘女王</b>：<b>{house.name}</b>家族没有可以移除<b>{affectedHouse.name}</b>家族令牌的机会。
           </p>
         );
       }
@@ -1379,7 +1379,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Queen of Thorns</b>：<b>{house.name}</b>家族移除了<b>{affectedHouse.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的<b>{removedOrder.type.name}</b>令牌。
+            <b>荆棘女王</b>：<b>{house.name}</b>家族移除了<b>{affectedHouse.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的<b>{removedOrder.type.name}</b>令牌。
           </p>
         );
       }
@@ -1389,7 +1389,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Tywin Lannister</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
+            <b>泰温·兰尼斯特</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -1399,7 +1399,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Qarl the Maid</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
+            <b>少女科尔</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -1408,7 +1408,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Renly Baratheon</b>：<b>{house.name}</b>家族没有可用的骑士可以升级。
+            <b>蓝礼·拜拉席恩</b>：<b>{house.name}</b>家族没有可用的骑士可以升级。
           </p>
         );
       }
@@ -1417,7 +1417,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Renly Baratheon</b>：<b>{house.name}</b>家族没有可用的步兵可以升级。
+            <b>蓝礼·拜拉席恩</b>：<b>{house.name}</b>家族没有可用的步兵可以升级。
           </p>
         );
       }
@@ -1427,21 +1427,21 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Renly Baratheon</b>：<b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>将步兵升级为骑士。
+            <b>蓝礼·拜拉席恩</b>：<b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>将步兵升级为骑士。
           </p>
         );
       }
       case "mace-tyrell-casualties-prevented": {
         return (
           <p>
-            <b>Mace Tyrell</b>：伤亡由<b>The Blackfish</b>阻止了。
+            <b>梅斯·提利尔</b>：伤亡由<b>黑鱼</b>阻止了。
           </p>
         );
       }
       case "mace-tyrell-no-footman-available":
         return (
           <p>
-            <b>Mace Tyrell</b>：没有可销毁的敌方步兵。
+            <b>梅斯·提利尔</b>：没有可销毁的敌方步兵。
           </p>
         );
 
@@ -1451,7 +1451,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Mace Tyrell</b>：<b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>消灭了一个敌方步兵。
+            <b>梅斯·提利尔</b>：<b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>消灭了一个敌方步兵。
           </p>
         );
       }
@@ -1461,14 +1461,14 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Ser Ilyn Payne</b>：<b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>消灭了一个敌方步兵。
+            <b>伊林·派恩爵士</b>：<b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>消灭了一个敌方步兵。
           </p>
         );
       }
       case "cersei-lannister-no-order-available":
         return (
           <p>
-            <b>Cersei Lannister</b>：没有可以移除的令牌。
+            <b>瑟曦·兰尼斯特</b>：没有可以移除的令牌。
           </p>
         );
 
@@ -1480,7 +1480,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Cersei Lannister</b>：<b>{house.name}</b>家族移除了<b>{affectedHouse.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的<b>{removedOrder.type.name}</b>令牌。
+            <b>瑟曦·兰尼斯特</b>：<b>{house.name}</b>家族移除了<b>{affectedHouse.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>的<b>{removedOrder.type.name}</b>令牌。
           </p>
         );
       }
@@ -1948,7 +1948,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Rattleshirt的强盗</b>：<b>{house.name}</b>家族获得了一级补给，现在为<b>{data.newSupply}</b>级。
+            <b>铁衫的劫掠者</b>：<b>{house.name}</b>家族获得了一级补给，现在为<b>{data.newSupply}</b>级。
           </p>
         );
 
@@ -1961,7 +1961,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <>
-            <b>Rattleshirt的强盗</b>：<b>{lowestBidder.name}</b>家族失去了2级补给，所有其他家族失去了1级补给。
+            <b>铁衫的劫掠者</b>：<b>{lowestBidder.name}</b>家族失去了2级补给，所有其他家族失去了1级补给。
             <ul>
               {newSupply.map(([house, supply]) => (
                 <li key={`rattleshirts-raiders_${house.id}_${supply}`}>
@@ -2143,7 +2143,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const casualty = unitTypes.get(data.casualty).name;
         return (
           <p>
-            <b>Beric Dondarrion</b>：<b>{house.name}</b>家族选择销毁一个<b>{casualty}</b>。
+            <b>贝里·唐德利恩</b>：<b>{house.name}</b>家族选择销毁一个<b>{casualty}</b>。
           </p>
         );
       }
@@ -2151,7 +2151,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Varys</b>：<b>{house.name}</b>家族现在位于封邑轨道顶部。
+            <b>瓦里斯</b>：<b>{house.name}</b>家族现在位于封邑轨道顶部。
           </p>
         );
       }
@@ -2172,7 +2172,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const region = this.game.world.regions.get(data.region);
         return (
           <p>
-            <b>Jon Connington</b>：<b>{house.name}</b>家族选择在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>招募一个骑士。
+            <b>琼恩·克林顿</b>：<b>{house.name}</b>家族选择在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>招募一个骑士。
           </p>
         );
       }
@@ -2180,7 +2180,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Bronn</b>：<b>{house.name}</b>家族选择弃置2枚权力&nbsp;令牌，将Bronn的战斗力降至0。
+            <b>波隆</b>：<b>{house.name}</b>家族选择弃置 2 枚权力令牌，将波隆的战斗力降至 0。
           </p>
         );
       }
@@ -2188,7 +2188,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Littlefinger</b>：<b>{house.name}</b>家族获得了<b>{data.powerTokens}</b>枚权力&nbsp;令牌。
+            <b>小指头</b>：<b>{house.name}</b>家族获得了<b>{data.powerTokens}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2197,7 +2197,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const affectedHouse = this.game.houses.get(data.affectedHouse);
         return (
           <p>
-            <b>Alayne Stone</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族弃置所有<b>{data.lostPowerTokens}</b>枚可用权力&nbsp;令牌。
+            <b>阿莲·石东</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族弃置所有<b>{data.lostPowerTokens}</b>枚可用权力&nbsp;令牌。
           </p>
         );
       }
@@ -2205,7 +2205,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Lysa Arryn</b>：<b>{house.name}</b>家族获得了<b>{data.powerTokens}</b>枚权力&nbsp;令牌。
+            <b>莱莎·艾林</b>：<b>{house.name}</b>家族获得了<b>{data.powerTokens}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2217,7 +2217,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <p>
-              <b>Anya Waynwood</b>：
+              <b>安雅·韦伍德</b>：
             </p>
             <ul>
               {gains.map(([house, gain]) => (
@@ -2238,7 +2238,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Robert Arryn</b>：<b>{house.name}</b>家族决定将<b>Robert Arryn</b>{" "}
+            <b>劳勃·艾林</b>：<b>{house.name}</b>家族决定将<b>劳勃·艾林</b>{" "}
             {removedHouseCard && (
               <>
                 以及<b>{affectedHouse.name}</b>家族的<b>{removedHouseCard.name}</b>{" "}
@@ -2264,7 +2264,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Viserys Targaryen</b>：<b>{house.name}</b>家族决定添加<b>{houseCard.name}</b>的战斗力<b>{houseCard.combatStrength}</b>。
+            <b>韦赛里斯·坦格利安</b>：<b>{house.name}</b>家族决定添加<b>{houseCard.name}</b>的战斗力<b>{houseCard.combatStrength}</b>。
           </p>
         );
       }
@@ -2274,7 +2274,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Illyrio Mopatis</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
+            <b>伊利里欧·摩帕提斯</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2284,7 +2284,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Daenerys Targaryen</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族弃置<b>{data.powerTokensDiscarded}</b>枚权力&nbsp;令牌。
+            <b>丹妮莉丝·坦格利安</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族弃置<b>{data.powerTokensDiscarded}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2293,7 +2293,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const houseCard = this.allHouseCards.get(data.houseCard);
         return (
           <p>
-            <b>Missandei</b>：<b>{house.name}</b>家族决定将<b>{houseCard.name}</b>返回手中。
+            <b>弥桑黛</b>：<b>{house.name}</b>家族决定将<b>{houseCard.name}</b>返回手中。
           </p>
         );
       }
@@ -2455,7 +2455,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         return (
           <>
             <p>
-              <b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>执行了<b>铁&nbsp;银行</b>令牌，支付了<b>{data.paid}</b>枚权力&nbsp;令牌，获得了
+              <b>{house.name}</b>家族在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>执行了<b>铁金库</b>令牌，支付了<b>{data.paid}</b>枚权力&nbsp;令牌，获得了
             </p>
             <div style={{ display: "flex", justifyContent: "center" }}>
               <LoanCardComponent loanCard={loan} />
@@ -2483,7 +2483,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const debt = data.cost + data.paid;
         return (
           <p>
-            <b>{house.name}</b>家族向铁&nbsp;银行支付了<b>{Math.abs(data.paid)}</b>枚权力令牌的利息。
+            <b>{house.name}</b>家族向铁金库支付了<b>{Math.abs(data.paid)}</b>枚权力令牌的利息。
             {debt > 0 ? (
               <>
                 &nbsp;<b>{debt}</b>枚利息债务无法支付。
@@ -2504,7 +2504,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>铁&nbsp;银行债务</b>：{" "}
+            <b>铁金库债务</b>：{" "}
             {units.length > 0 ? (
               <>
                 <b>{resolver.name}</b>家族选择销毁<b>{house.name}</b>家族的{" "}
@@ -2684,7 +2684,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>间谍大师</b>：<b>{house.name}</b>家族选择了韦斯特洛牌组<b>{data.westerosDeckI + 1}</b>，将<b>{data.westerosCardsCountForTopOfDeck}</b>张牌放在牌堆顶部，将<b>{data.westerosCardsCountForBottomOfDeck}</b>张牌放在牌堆底部。
+            <b>间谍大师</b>：<b>{house.name}</b>家族选择了维斯特洛牌组<b>{data.westerosDeckI + 1}</b>，将<b>{data.westerosCardsCountForTopOfDeck}</b>张牌放在牌堆顶部，将<b>{data.westerosCardsCountForBottomOfDeck}</b>张牌放在牌堆底部。
           </p>
         );
       }
@@ -2882,7 +2882,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Balon Greyjoy</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
+            <b>巴隆·葛雷乔伊</b>：<b>{house.name}</b>家族获得了<b>{powerTokensGained}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2893,7 +2893,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Mace Tyrell</b>：<b>{house.name}</b>家族决定在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>放置一个<b>{order.type.name}</b>令牌。
+            <b>梅斯·提利尔</b>：<b>{house.name}</b>家族决定在<b>{this.fogOfWar ? fogOfWarPlaceholder : region.name}</b>放置一个<b>{order.type.name}</b>令牌。
           </p>
         );
       }
@@ -2902,7 +2902,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const houseCard = this.allHouseCards.get(data.houseCard);
         return (
           <p>
-            <b>Bran Stark</b>：<b>{house.name}</b>家族决定将<b>{houseCard.name}</b>返回手中。
+            <b>布兰·史塔克</b>：<b>{house.name}</b>家族决定将<b>{houseCard.name}</b>返回手中。
           </p>
         );
       }
@@ -2912,7 +2912,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Cersei Lannister</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族弃置<b>{data.powerTokensDiscarded}</b>枚权力&nbsp;令牌。
+            <b>瑟曦·兰尼斯特</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族弃置<b>{data.powerTokensDiscarded}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2922,7 +2922,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Doran Martell</b>：<b>{house.name}</b>家族将<b>{affectedHouse.name}</b>家族移至<b>封邑</b>轨道底部。
+            <b>道朗·马泰尔</b>：<b>{house.name}</b>家族将<b>{affectedHouse.name}</b>家族移至<b>封邑</b>轨道底部。
           </p>
         );
       }
@@ -2939,7 +2939,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const affectedHouse = this.game.houses.get(data.affectedHouse);
         return (
           <p>
-            <b>Salladhar Saan</b>：<b>{house.name}</b>家族获得了<b>{data.powerTokensGained}</b>枚权力&nbsp;令牌。<b>{affectedHouse.name}</b>家族失去了<b>{data.powerTokensLost}</b>枚权力&nbsp;令牌。
+            <b>萨拉多·桑恩</b>：<b>{house.name}</b>家族获得了<b>{data.powerTokensGained}</b>枚权力&nbsp;令牌。<b>{affectedHouse.name}</b>家族失去了<b>{data.powerTokensLost}</b>枚权力&nbsp;令牌。
           </p>
         );
       }
@@ -2947,7 +2947,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
         const house = this.game.houses.get(data.house);
         return (
           <p>
-            <b>Ser Davos Seaworth</b>：<b>{house.name}</b>家族花费了<b>2</b>枚权力&nbsp;令牌并获得了1个防御图标。
+            <b>戴佛斯·席渥斯爵士</b>：<b>{house.name}</b>家族花费了<b>2</b>枚权力&nbsp;令牌并获得了1个防御图标。
           </p>
         );
       }
@@ -2968,7 +2968,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Ser Ilyn Payne</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族承受一个伤亡。<b>{affectedHouse.name}</b>家族选择了一个<b>{unitType.name}</b>。
+            <b>伊林·派恩爵士</b>：<b>{house.name}</b>家族迫使<b>{affectedHouse.name}</b>家族承受一个伤亡。<b>{affectedHouse.name}</b>家族选择了一个<b>{unitType.name}</b>。
           </p>
         );
       }
@@ -2978,7 +2978,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Stannis Baratheon</b>：<b>{house.name}</b>家族从<b>{oldThroneOwner.name}</b>家族夺取了铁王座支配令牌。
+            <b>史坦尼斯·拜拉席恩</b>：<b>{house.name}</b>家族从<b>{oldThroneOwner.name}</b>家族夺取了铁王座支配令牌。
           </p>
         );
       }
@@ -2988,7 +2988,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
 
         return (
           <p>
-            <b>Aeron Damphair</b>：<b>{house.name}</b>家族选择弃置<b>2</b>枚权力令牌，使用<b>{newHouseCard.name}</b>作为新家族卡
+            <b>湿发伊伦</b>：<b>{house.name}</b>家族选择弃置<b>2</b>枚权力令牌，使用<b>{newHouseCard.name}</b>作为新家族卡
             {data.reducedCombatStrength ? (
               <>
                 ，代价是<b>-1</b>战斗力
@@ -3065,10 +3065,10 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <>
             {westerosCardType ? (
               <>
-                韦斯特洛卡<b>{westerosCardType.name}</b>的执行：{" "}
+                维斯特洛卡<b>{westerosCardType.name}</b>的执行：{" "}
               </>
             ) : (
-              <>韦斯特洛牌组4</>
+              <>维斯特洛牌组4</>
             )}
             已跳过，因为<b>坦格利安</b>家族是<b>{data.reason}</b>。
           </>
@@ -3099,7 +3099,7 @@ export default class GameLogListComponent extends Component<GameLogListComponent
           <p>
             <h5 className="text-center">游戏类型已更改</h5>
             <div className="text-center">
-              当前模式为 <b>{data.isNowPbem ? "PBEM" : "实时"}</b>。
+              当前模式为 <b>{data.isNowPbem ? "异步" : "实时"}</b>。
             </div>
           </p>
         );

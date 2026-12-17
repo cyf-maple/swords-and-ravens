@@ -57,12 +57,12 @@ export default class PlayingWithFireGameState extends GameState<WesterosDeck4Gam
     getChoices(house: House): BetterMap<string, string> {
         const result = new BetterMap<string, string>();
         if (this.step == PLAYING_WITH_FIRE_STEP.CHOOSE_ACTIVATE) {
-            result.set("忽略", "Ignore");
+            result.set("忽略", "忽略");
             if (house.powerTokens < 1 || !this.game.isLoyaltyTokenAvailable || this.getEnemiesWithAtLeastOneAvailableUnit(house).length == 0 || this.getUncontrolledLandAreas().length == 0) {
                 return result;
             }
 
-            result.set("激活", "Activate");
+            result.set("激活", "发动");
         } else if (this.step == PLAYING_WITH_FIRE_STEP.CHOOSE_HOUSE) {
             this.getEnemiesWithAtLeastOneAvailableUnit(house).forEach(h => {
                 result.set(h.name, h.id);

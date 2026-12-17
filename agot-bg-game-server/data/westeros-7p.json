@@ -16003,7 +16003,7 @@
                 {
                  "height":17.9466877804171,
                  "id":4,
-                 "name":"Blackwater",
+                 "name":"黑水河",
                  "properties":[
                         {
                          "name":"id",
@@ -16030,7 +16030,7 @@
                 {
                  "height":17.3792144595064,
                  "id":8,
-                 "name":"King's Landing",
+                 "name":"君临",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16067,7 +16067,7 @@
                 {
                  "height":17.6465869896527,
                  "id":10,
-                 "name":"The Reach",
+                 "name":"河湾地",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16094,7 +16094,7 @@
                 {
                  "height":15.8521919755111,
                  "id":20,
-                 "name":"Kingswood",
+                 "name":"御林",
                  "properties":[
                         {
                          "name":"crownIcons",
@@ -16126,7 +16126,7 @@
                 {
                  "height":44.6280075396386,
                  "id":23,
-                 "name":"Blackwater Bay",
+                 "name":"黑水湾",
                  "properties":[
                         {
                          "name":"id",
@@ -16148,7 +16148,7 @@
                 {
                  "height":29.6648965390954,
                  "id":50,
-                 "name":"Crackclaw Point",
+                 "name":"蟹爪半岛",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16175,7 +16175,7 @@
                 {
                  "height":15.561376663122,
                  "id":59,
-                 "name":"Harrenhal",
+                 "name":"赫伦堡",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16207,7 +16207,7 @@
                 {
                  "height":17.1175143294344,
                  "id":60,
-                 "name":"Stoney Sept",
+                 "name":"石堂镇",
                  "properties":[
                         {
                          "name":"crownIcons",
@@ -16234,7 +16234,7 @@
                 {
                  "height":15.5239327296248,
                  "id":62,
-                 "name":"Riverrun",
+                 "name":"奔流城",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16271,7 +16271,7 @@
                 {
                  "height":14.7156206313002,
                  "id":63,
-                 "name":"Lannisport",
+                 "name":"兰尼斯港",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16313,7 +16313,7 @@
                 {
                  "height":14.2258752864933,
                  "id":64,
-                 "name":"Pyke",
+                 "name":"派克岛",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16360,7 +16360,7 @@
                 {
                  "height":16.2016912985063,
                  "id":65,
-                 "name":"Ironman's Bay",
+                 "name":"铁民湾",
                  "properties":[
                         {
                          "name":"id",
@@ -16382,7 +16382,7 @@
                 {
                  "height":18.4794086589229,
                  "id":66,
-                 "name":"The Golden Sound",
+                 "name":"金牙海峡",
                  "properties":[
                         {
                          "name":"id",
@@ -16404,7 +16404,7 @@
                 {
                  "height":21.2279555845852,
                  "id":67,
-                 "name":"Port of Pyke",
+                 "name":"派克岛港",
                  "properties":[
                         {
                          "name":"id",
@@ -16426,7 +16426,7 @@
                 {
                  "height":22.4402860185609,
                  "id":68,
-                 "name":"Port of Lannisport",
+                 "name":"兰尼斯港港口",
                  "properties":[
                         {
                          "name":"id",
@@ -16448,7 +16448,7 @@
                 {
                  "height":17.0549620285751,
                  "id":69,
-                 "name":"Seagard",
+                 "name":"海疆城",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16485,7 +16485,7 @@
                 {
                  "height":17.7782566533779,
                  "id":70,
-                 "name":"Sunset Sea",
+                 "name":"落日之海",
                  "properties":[
                         {
                          "name":"id",
@@ -16507,7 +16507,7 @@
                 {
                  "height":15.7563025210084,
                  "id":71,
-                 "name":"Flint's Finger",
+                 "name":"菲林特之指",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16534,7 +16534,7 @@
                 {
                  "height":20.3081232492997,
                  "id":72,
-                 "name":"Greywater Watch",
+                 "name":"灰水望",
                  "properties":[
                         {
                          "name":"id",
@@ -16561,7 +16561,7 @@
                 {
                  "height":13.4893496878626,
                  "id":73,
-                 "name":"Searoad Marches",
+                 "name":"海路边疆",
                  "properties":[
                         {
                          "name":"id",
@@ -16588,7 +16588,7 @@
                 {
                  "height":17.1360452987632,
                  "id":74,
-                 "name":"Bay of Ice",
+                 "name":"寒冰湾",
                  "properties":[
                         {
                          "name":"id",
@@ -16610,7 +16610,7 @@
                 {
                  "height":14.353821705029,
                  "id":75,
-                 "name":"Castle Black",
+                 "name":"黑城堡",
                  "properties":[
                         {
                          "name":"crownIcons",
@@ -16637,7 +16637,7 @@
                 {
                  "height":14.353821705029,
                  "id":76,
-                 "name":"Karhold",
+                 "name":"卡霍城",
                  "properties":[
                         {
                          "name":"crownIcons",
@@ -16664,7 +16664,7 @@
                 {
                  "height":17.4296406418209,
                  "id":77,
-                 "name":"Winterfell",
+                 "name":"临冬城",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16711,7 +16711,7 @@
                 {
                  "height":22.0433690470088,
                  "id":78,
-                 "name":"Port of Winterfell",
+                 "name":"临冬城港",
                  "properties":[
                         {
                          "name":"id",
@@ -16733,7 +16733,7 @@
                 {
                  "height":21.0180960680781,
                  "id":79,
-                 "name":"The Stony Shore",
+                 "name":"磐石海岸",
                  "properties":[
                         {
                          "name":"id",
@@ -16760,7 +16760,7 @@
                 {
                  "height":16.3040709227085,
                  "id":80,
-                 "name":"White Harbor",
+                 "name":"白港",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16787,7 +16787,7 @@
                 {
                  "height":15.7945687063739,
                  "id":81,
-                 "name":"Widow's Watch",
+                 "name":"寡妇望",
                  "properties":[
                         {
                          "name":"id",
@@ -16814,7 +16814,7 @@
                 {
                  "height":15.2850664900392,
                  "id":82,
-                 "name":"The Shivering Sea",
+                 "name":"颤抖之海",
                  "properties":[
                         {
                          "name":"id",
@@ -16836,7 +16836,7 @@
                 {
                  "height":16.2309431337314,
                  "id":83,
-                 "name":"Moat Cailin",
+                 "name":"卡林湾",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16863,7 +16863,7 @@
                 {
                  "height":27.8244739435395,
                  "id":84,
-                 "name":"Port of White Harbor",
+                 "name":"白港港口",
                  "properties":[
                         {
                          "name":"id",
@@ -16885,7 +16885,7 @@
                 {
                  "height":15.651266593241,
                  "id":85,
-                 "name":"The Narrow Sea",
+                 "name":"狭海",
                  "properties":[
                         {
                          "name":"id",
@@ -16907,7 +16907,7 @@
                 {
                  "height":16.8927311571522,
                  "id":86,
-                 "name":"The Fingers",
+                 "name":"五指半岛",
                  "properties":[
                         {
                          "name":"id",
@@ -16934,7 +16934,7 @@
                 {
                  "height":15.8990410890843,
                  "id":87,
-                 "name":"The Twins",
+                 "name":"孪河城",
                  "properties":[
                         {
                          "name":"crownIcons",
@@ -16961,7 +16961,7 @@
                 {
                  "height":19.3769563273215,
                  "id":88,
-                 "name":"The Vale of Arryn",
+                 "name":"艾林谷",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -16993,7 +16993,7 @@
                 {
                  "height":16.8927311571521,
                  "id":89,
-                 "name":"The Eyrie",
+                 "name":"鹰巢城",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -17040,7 +17040,7 @@
                 {
                  "height":17.4147519802258,
                  "id":90,
-                 "name":"Shipbreaker Bay",
+                 "name":"破船湾",
                  "properties":[
                         {
                          "name":"id",
@@ -17062,7 +17062,7 @@
                 {
                  "height":15.7294534014943,
                  "id":91,
-                 "name":"Dragonstone",
+                 "name":"龙石岛",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -17109,7 +17109,7 @@
                 {
                  "height":20.3366058906031,
                  "id":92,
-                 "name":"Port of Dragonstone",
+                 "name":"龙石岛港",
                  "properties":[
                         {
                          "name":"id",
@@ -17131,7 +17131,7 @@
                 {
                  "height":23.0557772457214,
                  "id":93,
-                 "name":"Port of Sunspear",
+                 "name":"阳戟城港",
                  "properties":[
                         {
                          "name":"id",
@@ -17153,7 +17153,7 @@
                 {
                  "height":15.0749312760486,
                  "id":94,
-                 "name":"Sunspear",
+                 "name":"阳戟城",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -17200,7 +17200,7 @@
                 {
                  "height":17.2918329342911,
                  "id":95,
-                 "name":"Sea of Dorne",
+                 "name":"多恩海",
                  "properties":[
                         {
                          "name":"id",
@@ -17222,7 +17222,7 @@
                 {
                  "height":15.0749312760486,
                  "id":96,
-                 "name":"East Summer Sea",
+                 "name":"东夏日之海",
                  "properties":[
                         {
                          "name":"id",
@@ -17244,7 +17244,7 @@
                 {
                  "height":16.4050722709942,
                  "id":97,
-                 "name":"Salt Shore",
+                 "name":"盐海岸",
                  "properties":[
                         {
                          "name":"id",
@@ -17271,7 +17271,7 @@
                 {
                  "height":14.6372701491171,
                  "id":98,
-                 "name":"Storm's End",
+                 "name":"风息堡",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -17298,7 +17298,7 @@
                 {
                  "height":26.530052145275,
                  "id":99,
-                 "name":"Port of Storm's End",
+                 "name":"风息堡港",
                  "properties":[
                         {
                          "name":"id",
@@ -17320,7 +17320,7 @@
                 {
                  "height":16.0095142255968,
                  "id":100,
-                 "name":"The Boneway",
+                 "name":"骨路",
                  "properties":[
                         {
                          "name":"crownIcons",
@@ -17347,7 +17347,7 @@
                 {
                  "height":16.9639644270808,
                  "id":101,
-                 "name":"Prince's Pass",
+                 "name":"亲王隘口",
                  "properties":[
                         {
                          "name":"crownIcons",
@@ -17379,7 +17379,7 @@
                 {
                  "height":15.935845370894,
                  "id":102,
-                 "name":"Yronwood",
+                 "name":"伊伦伍德",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -17406,7 +17406,7 @@
                 {
                  "height":15.935845370894,
                  "id":103,
-                 "name":"Three Towers",
+                 "name":"三塔堡",
                  "properties":[
                         {
                          "name":"id",
@@ -17433,7 +17433,7 @@
                 {
                  "height":16.4499048989871,
                  "id":104,
-                 "name":"Starfall",
+                 "name":"星坠城",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -17465,7 +17465,7 @@
                 {
                  "height":16.9639644270808,
                  "id":105,
-                 "name":"The Arbor",
+                 "name":"青亭岛",
                  "properties":[
                         {
                          "name":"crownIcons",
@@ -17492,7 +17492,7 @@
                 {
                  "height":17.7275497202372,
                  "id":106,
-                 "name":"West Summer Sea",
+                 "name":"西夏日之海",
                  "properties":[
                         {
                          "name":"id",
@@ -17514,7 +17514,7 @@
                 {
                  "height":17.7275497202372,
                  "id":107,
-                 "name":"Redwyne Straights",
+                 "name":"雷德温海峡",
                  "properties":[
                         {
                          "name":"id",
@@ -17536,7 +17536,7 @@
                 {
                  "height":23.2674090078112,
                  "id":108,
-                 "name":"Port of Oldtown",
+                 "name":"旧镇港",
                  "properties":[
                         {
                          "name":"id",
@@ -17558,7 +17558,7 @@
                 {
                  "height":15.5116060052076,
                  "id":109,
-                 "name":"Oldtown",
+                 "name":"旧镇",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -17585,7 +17585,7 @@
                 {
                  "height":16.0655919339649,
                  "id":110,
-                 "name":"Highgarden",
+                 "name":"高庭",
                  "properties":[
                         {
                          "name":"castleLevel",
@@ -17627,7 +17627,7 @@
                 {
                  "height":17.1735637914796,
                  "id":111,
-                 "name":"Dornish Marches",
+                 "name":"多恩边疆",
                  "properties":[
                         {
                          "name":"crownIcons",
@@ -17654,7 +17654,7 @@
                 {
                  "height":19.377,
                  "id":433,
-                 "name":"The Mountains of the Moon",
+                 "name":"明月山脉",
                  "properties":[
                         {
                          "name":"id",
@@ -17681,7 +17681,7 @@
                 {
                  "height":15.6513,
                  "id":434,
-                 "name":"The Bite",
+                 "name":"咬人湾",
                  "properties":[
                         {
                          "name":"id",
@@ -17703,7 +17703,7 @@
                 {
                  "height":27.8245,
                  "id":435,
-                 "name":"Port of The Eyrie",
+                 "name":"鹰巢城港",
                  "properties":[
                         {
                          "name":"id",

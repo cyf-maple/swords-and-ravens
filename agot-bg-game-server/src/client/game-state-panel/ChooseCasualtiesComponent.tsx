@@ -15,7 +15,7 @@ export default class ChooseCasualtiesComponent extends Component<GameStateCompon
         return (
             <>
                 <Col xs={12} className="text-center">
-                    House <b>{this.props.gameState.childGameState.house.name}</b> must choose <b>{this.props.gameState.childGameState.count}</b> of their units as casualties of the fight.
+                     <b>{this.props.gameState.childGameState.house.name}</b> 必须选择 <b>{this.props.gameState.childGameState.count}</b> 个己方单位作为本次战斗的伤亡。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SelectUnitsGameState, SelectUnitsComponent]

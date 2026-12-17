@@ -237,7 +237,7 @@ export default class CombatInfoComponent extends Component<CombatInfoComponentPr
             )}
           </div>
           <div style={{ gridRow: "3", gridColumn: "3" }}>
-            <b>Army</b>
+            <b>参战部队</b>
           </div>
           <div style={{ gridRow: "3", gridColumn: "4" }}>
             {this.defender.army}

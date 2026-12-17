@@ -18,7 +18,7 @@ export default class DeclareSupportComponent extends Component<GameStateComponen
         return (
             <>
                 <Col xs={12} className="text-center">
-                    {this.props.gameState.house.name} may support one belligerent of the fight
+                    {this.props.gameState.house.name} 可选择支援交战双方中的一方。
                 </Col>
                 <Col xs={12}>
                     {this.props.gameClient.doesControlHouse(this.props.gameState.house) ? (
@@ -31,7 +31,7 @@ export default class DeclareSupportComponent extends Component<GameStateComponen
                                             <OverlayTrigger
                                                 overlay={
                                                     <Tooltip id="support-choice-restricted">
-                                                        You can&apos;t support the enemy in a combat you are involved.
+                                                        参战家族不能支援自己的对手。
                                                     </Tooltip>
                                                 }
                                             >
@@ -50,13 +50,13 @@ export default class DeclareSupportComponent extends Component<GameStateComponen
                             ))}
                             <Col xs="auto">
                                 <Button type="button" variant="danger" onClick={() => this.choose(null)}>
-                                    None
+                                    不支援
                                 </Button>
                             </Col>
                         </Row>
                     ) : (
                         <div className="text-center">
-                            Waiting for {this.props.gameState.ingameGameState.getControllerOfHouse(this.props.gameState.house).house.name} to declare its support...
+                            等待 {this.props.gameState.ingameGameState.getControllerOfHouse(this.props.gameState.house).house.name} 宣布支援对象……
                         </div>
                     )}
                 </Col>

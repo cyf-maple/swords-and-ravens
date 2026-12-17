@@ -147,7 +147,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
                     currentlyViewed={true}
                     getUserDisplayName={(u) => (
                       <a
-                        href={`/user/${u.id}`}
+                        href={process.env.PRIVATE_SERVER ? undefined : `/user/${u.id}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{ color: "white" }}
@@ -400,7 +400,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
         return (
           <Col xs="auto">
             <Button type="button" size="sm" className="invisible">
-              INVISIBLE DUMMY
+              占位
             </Button>
           </Col>
         );
@@ -419,7 +419,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
             variant="outline-success"
             onClick={() => this.ready()}
           >
-            Ready
+            准备好了
           </Button>
           <Spinner
             className="ml-3"
@@ -453,7 +453,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
     return !this.lobby.players.has(h) ? (
       <Col xs="auto" className={invisible ? "invisible" : ""}>
         <Button type="button" size="sm" onClick={() => this.choose(h)}>
-          Choose
+          选择
         </Button>
       </Col>
     ) : this.lobby.players.get(h) == this.authenticatedUser ? (
@@ -464,7 +464,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
           variant="danger"
           onClick={() => this.leave()}
         >
-          Leave
+          离座
         </Button>
       </Col>
     ) : (
@@ -476,7 +476,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
             variant="danger"
             onClick={() => this.kick(h)}
           >
-            Kick
+            移出
           </Button>
         </Col>
       )
@@ -496,7 +496,7 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
   }
 
   cancel(): void {
-    if (confirm("Are you sure you want to cancel the game?")) {
+    if (confirm("确定要取消本局游戏吗？")) {
       this.lobby.cancel();
     }
   }
@@ -512,10 +512,10 @@ export default class LobbyComponent extends Component<LobbyComponentProps> {
   UNSAFE_componentWillUpdate(): void {
     if (this.entireGame.gameSettings.adwdHouseCards) {
       setBoltonIconImage();
-      this.lobby.lobbyHouses.get("stark").name = "Bolton";
+      this.lobby.lobbyHouses.get("stark").name = "波顿";
     } else {
       setStarkIconImage();
-      this.lobby.lobbyHouses.get("stark").name = "Stark";
+      this.lobby.lobbyHouses.get("stark").name = "史塔克";
     }
   }
 

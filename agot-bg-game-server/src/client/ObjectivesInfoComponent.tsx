@@ -38,7 +38,7 @@ export default class ObjectivesInfoComponent extends Component<ObjectivesInfoCom
         const allAvailableObjectives = _.sortBy(_.without(objectiveCards.values, ...allCompletedObjectives, ...playersSecretObjectives), oc => oc.name);
         return <Col xs={12} className="h-100">
             {playersSecretObjectives.length > 0 && <Row className="justify-content-center">
-                <Col xs={12}><h5 className="mb-0 text-center">Your Secret Objectives</h5></Col>
+                <Col xs={12}><h5 className="mb-0 text-center">你的秘密目标</h5></Col>
                 {playersSecretObjectives.map(oc =>
                     <Col xs="auto" key={`secret-objective_${oc.id}`}>
                         <ObjectiveCardComponent
@@ -48,7 +48,7 @@ export default class ObjectivesInfoComponent extends Component<ObjectivesInfoCom
                     </Col>)}
             </Row>}
             <Row className="justify-content-center mt-4">
-                <Col xs={12}><h5 className="mb-0 text-center">All Special Objectives</h5></Col>
+                <Col xs={12}><h5 className="mb-0 text-center">全部特殊目标</h5></Col>
                 {specialObjectiveCards.values.map(oc =>
                     <Col xs="auto" key={`special-objective_${oc.id}`}>
                         <ObjectiveCardComponent
@@ -59,7 +59,7 @@ export default class ObjectivesInfoComponent extends Component<ObjectivesInfoCom
             </Row>
             {this.game.houses.values.filter(h => h.completedObjectives.length > 0).map(h =>
             <Row className="justify-content-center mt-4" key={`completed-objectives_${h.id}`}>
-                <Col xs={12}><h5 className="mb-0 text-center">{h.name}&apos;s Completed Objectives</h5></Col>
+                <Col xs={12}><h5 className="mb-0 text-center">{h.name}已完成的目标</h5></Col>
                 {h.completedObjectives.map(oc =>
                     <Col xs="auto" key={`completed-objective_${h.id}_${oc.id}`}>
                         <ObjectiveCardComponent
@@ -69,7 +69,7 @@ export default class ObjectivesInfoComponent extends Component<ObjectivesInfoCom
                     </Col>)}
             </Row>)}
             <Row className="justify-content-center mt-4">
-                <Col xs={12}><h5 className="mb-0 text-center">{this.authenticatedPlayer || allCompletedObjectives.length > 0 ? "Remaining Objectives" : "All Objectives"}</h5></Col>
+                <Col xs={12}><h5 className="mb-0 text-center">{this.authenticatedPlayer || allCompletedObjectives.length > 0 ? "剩余目标" : "全部目标"}</h5></Col>
                 {allAvailableObjectives.map(oc =>
                     <Col xs="auto" key={`all-objectives_${oc.id}`}>
                         <ObjectiveCardComponent
@@ -110,7 +110,7 @@ export default class ObjectivesInfoComponent extends Component<ObjectivesInfoCom
             <h5 className="text-center">得分与补给</h5>
             每个行动阶段结束后，玩家执行以下附加步骤：<br/>
             <ol className="mb-0 mt-1">
-                <li><b>更新补给：</b>按回合顺序，所有玩家更新补给等级（如同在核心游戏中解决"补给"韦斯特洛卡），然后调整军队。</li>
+                <li><b>更新补给：</b>按回合顺序，所有玩家更新补给等级（如同在核心游戏中解决"补给"维斯特洛卡），然后调整军队。</li>
                 <li><b>评分特殊目标：</b>每轮此步骤中，每位玩家可选择评分其特殊目标卡（若满足所述条件），胜利点令牌前进一格。</li>
                 <li><b>评分其他目标：</b>按回合顺序，每位玩家可从目标手牌中选择一张目标卡进行评分（若满足所述条件），将已评分卡面朝上放置在其游玩区域，胜利点令牌前进与该卡上家族标志旁数字相等的格数。已评分目标卡在游戏剩余时间内保持面朝上。<br/>注意，与特殊目标卡不同，这些卡每张只能评分一次。</li>
                 <li><b>抽取目标卡：</b>目标手牌不足3张的玩家抽取1张新目标卡加入手牌。</li>

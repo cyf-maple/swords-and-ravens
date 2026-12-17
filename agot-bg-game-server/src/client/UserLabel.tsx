@@ -76,7 +76,7 @@ export default class UserLabel extends Component<UserLabelProps> {
                 <OverlayTrigger
                   overlay={
                     <Tooltip id={`${this.user.id}-owner-tooltip`}>
-                      Game host{!isRealOwner ? " deputy" : ""}
+                      房主{!isRealOwner ? " deputy" : ""}
                     </Tooltip>
                   }
                 >
@@ -108,18 +108,18 @@ export default class UserLabel extends Component<UserLabelProps> {
                 </span>
               }
             >
-              {this.props.gameState.entireGame.gameSettings.faceless ? (
+              {process.env.PRIVATE_SERVER || this.props.gameState.entireGame.gameSettings.faceless ? (
                 <NavDropdown.Item className="text-center px-1 enabled" disabled>
                   {this.renderNameAndTimeElapsedDropDownItem()}
                 </NavDropdown.Item>
               ) : (
                 <NavDropdown.Item
                   className="text-center px-1"
-                  href={`/user/${this.user.id}`}
+                  href={process.env.PRIVATE_SERVER ? undefined : `/user/${this.user.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Show profile of
+                  查看玩家资料
                   {this.renderNameAndTimeElapsedDropDownItem()}
                 </NavDropdown.Item>
               )}
@@ -144,7 +144,7 @@ export default class UserLabel extends Component<UserLabelProps> {
               overlay={
                 <Tooltip id={`waiting-for-user-${this.user.id}-action-tooltip`}>
                   <small>
-                    Time elapsed since waiting for player action <i>(hh:mm)</i>
+                    等待玩家行动的时长 <i>（时：分）</i>
                   </small>
                 </Tooltip>
               }

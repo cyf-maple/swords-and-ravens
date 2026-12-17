@@ -49,15 +49,13 @@ export default class DraftMapComponent extends Component<
       <>
         <Row className="justify-content-center">
           <Col xs={12} className="text-center">
-            All players can add and remove pieces according to their unit and
-            supply limits.
+            所有玩家均可在单位和补给限制内增减棋子。
           </Col>
         </Row>
         {this.isParticipatingInDraft && this.player != null && (
           <Row className="justify-content-center">
             <Col xs="12" className="text-center text-normal">
-              Click on a piece to remove it, or click on a highlighted region to
-              add pieces.
+              单击棋子将其移除，或单击高亮区域添加棋子。
             </Col>
             <Col xs="auto">
               <Button
@@ -68,7 +66,7 @@ export default class DraftMapComponent extends Component<
                 onClick={() => this.props.gameState.setReady()}
                 variant="success"
               >
-                Ready
+                准备好了
               </Button>
             </Col>
             <Col xs="auto">
@@ -80,14 +78,14 @@ export default class DraftMapComponent extends Component<
                 onClick={() => this.props.gameState.setUnready()}
                 variant="danger"
               >
-                Unready
+                取消准备
               </Button>
             </Col>
           </Row>
         )}
         <Row className="mt-3 justify-content-center">
           <Col xs={12} className="text-center">
-            Waiting for{" "}
+            等待{" "}
             {this.props.gameState
               .getNotReadyPlayers()
               .map((p) => p.house.name)
@@ -230,7 +228,7 @@ export default class DraftMapComponent extends Component<
                   type="button"
                   onClick={() => this.props.gameState.removePowerToken(region)}
                 >
-                  Remove Power token
+                  移除权力令牌
                 </Button>
               </Col>
             </Row>
@@ -276,7 +274,7 @@ export default class DraftMapComponent extends Component<
                   type="button"
                   onClick={() => this.props.gameState.removeGarrison(region)}
                 >
-                  Remove Garrison
+                  移除驻军
                 </Button>
               </Col>
             </Row>

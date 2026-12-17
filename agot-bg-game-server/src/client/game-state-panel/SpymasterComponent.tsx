@@ -28,7 +28,7 @@ export default class SpymasterComponent extends Component<GameStateComponentProp
                     ])}
             </>
             ) : (
-                <Col xs={12} className="text-center">Waiting for {this.house.name}...</Col>
+                <Col xs={12} className="text-center">等待 {this.house.name}...</Col>
             )
         );
     }

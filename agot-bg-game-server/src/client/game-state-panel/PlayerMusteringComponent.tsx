@@ -153,7 +153,7 @@ export default class PlayerMusteringComponent extends Component<
                     disabled={!this.canSubmit()}
                     onClick={() => this.submit()}
                   >
-                    Submit
+                    提交
                   </Button>
                 </Col>
                 <Col xs="auto">
@@ -163,7 +163,7 @@ export default class PlayerMusteringComponent extends Component<
                     disabled={this.musterings.size == 0}
                     onClick={() => this.reset()}
                   >
-                    Reset
+                    重置
                   </Button>
                 </Col>
               </Row>
@@ -172,8 +172,7 @@ export default class PlayerMusteringComponent extends Component<
               this.musterings.size == 0 && (
                 <Col xs={12} className="text-center">
                   <small>
-                    Note: If you dont recruit any units, your order will be
-                    resolved to gain Power&nbsp;tokens.
+                    提示：如果没有征召任何单位，将改为结算获取权力令牌的效果。
                   </small>
                 </Col>
               )}
@@ -182,7 +181,7 @@ export default class PlayerMusteringComponent extends Component<
         {(!this.doesControlCurrentHouse ||
           this.props.gameState.ingame.isVassalHouse(this.house)) && (
           <Col xs={12} className="text-center">
-            Waiting for{" "}
+            等待{" "}
             {
               this.props.gameState.ingame.getControllerOfHouse(this.house).house
                 .name
@@ -274,7 +273,7 @@ export default class PlayerMusteringComponent extends Component<
     if (this.props.gameState.anyUsablePointsLeft(this.musterings)) {
       if (
         !confirm(
-          "You have not used all of your mustering points. Continue anyway?",
+          "你还没有用完征召点数，仍要继续吗？",
         )
       ) {
         return;
@@ -424,7 +423,7 @@ export default class PlayerMusteringComponent extends Component<
         <UnitIconComponent house={this.house} unitType={rule.to} />
         {initiatingRegion != rule.region && (
           <>
-            &nbsp;to&nbsp;<b>{rule.region.name}</b>
+            升级为<b>{rule.region.name}</b>
           </>
         )}
         <>

@@ -62,22 +62,21 @@ export default class DraftHouseCardsComponent extends Component<
           <Row className="mt-1 mb-3 justify-content-center">
             {this.draftStep == DraftStep.DECIDE ? (
               <div className="text-center">
-                House{" "}
+                {" "}
                 <b style={{ color: this.house.color }}>{this.house.name}</b>{" "}
-                must decide whether to select a House card or an Influence track
-                position.
+                须选择获取家族卡或影响力轨道上的位置。
               </div>
             ) : this.draftStep == DraftStep.HOUSE_CARD ? (
               <div className="text-center">
-                House{" "}
+                {" "}
                 <b style={{ color: this.house.color }}>{this.house.name}</b>{" "}
-                must select a House card.
+                须选择一张家族卡。
               </div>
             ) : this.draftStep == DraftStep.INFLUENCE_TRACK ? (
               <div className="text-center">
-                House{" "}
+                {" "}
                 <b style={{ color: this.house.color }}>{this.house.name}</b>{" "}
-                must choose an Influence track.
+                须选择一条影响力轨道。
               </div>
             ) : (
               <></>
@@ -85,19 +84,16 @@ export default class DraftHouseCardsComponent extends Component<
           </Row>
           <Row>
             <small>
-              <b>Note</b>: All House cards work in a generic way!
+              <b>注意</b>：所有家族卡均按通用规则生效。
               <br />
-              That means House card abilities (e.g. Salladhor) referring to
-              specific houses are always available for any house you use.
+              提到特定家族的能力（如萨拉多·桑恩）适用于你使用的任意家族。
               <br />
-              Character references are equivalent to the same-strength character
-              in your hand (e.g. Reek and any 3-strength card).
+              提到特定人物时，按你手中战斗力相同的角色处理（例如臭佬所指的人物可换为任意战力为 3 的角色）。
               <br />
-              References to capitals always refer to your house&apos;s home
-              territory (e.g. Littlefinger).
+              提到首都时，均指你所属家族的本土（例如小指头）。
             </small>
             <p className="mt-2">
-              These are the next houses:{" "}
+              接下来依次行动的家族：{" "}
               {joinReactNodes(
                 this.props.gameState.getNextHouses().map((h, i) => (
                   <b key={`next-house_${h.id}_${i}`} style={{ color: h.color }}>
@@ -119,8 +115,7 @@ export default class DraftHouseCardsComponent extends Component<
           {showCardsPreview && (
             <Row>
               <Col xs="12" className="text-center">
-                These are the House cards from which you may choose one on your
-                next turn:
+                下回合可从以下家族卡中选择一张：
               </Col>
               <Col xs="12">
                 <Row className="justify-content-center mb-2">
@@ -159,7 +154,7 @@ export default class DraftHouseCardsComponent extends Component<
           {!this.player && (
             <Row>
               <Col xs="12" className="text-center">
-                These are all remaining House cards:
+                剩余的全部家族卡：
               </Col>
               <Col xs="12">
                 <Row className="justify-content-center mb-2">

@@ -89,7 +89,7 @@ export default class ChooseHouseCardComponent extends Component<
     ) : (
       <>
         <Col xs={12} className="text-center">
-          The attacker and the defender must choose a House&nbsp;card
+          攻守双方须各选一张家族卡。
         </Col>
         {this.shouldChooseHouseCard() && (
           <>
@@ -133,19 +133,15 @@ export default class ChooseHouseCardComponent extends Component<
                           <OverlayTrigger
                             overlay={
                               <Tooltip id="donst-skip-vsb-tooltip">
-                                In case the +1 bonus won&apos;t affect the
-                                outcome of the battle, the game usually will
-                                skip the question of whether to use the blade or
-                                not.
+                                若额外的 1 点战斗力不会改变胜负，系统通常会跳过是否使用钢剑的询问。
                                 <br />
-                                In case you might want to be asked anyway, you
-                                can pre-mark it here.
+                                如需始终保留选择机会，请勾选下方选项。
                                 <br />
                               </Tooltip>
                             }
                           >
                             <label htmlFor="dont-skip-vsb-question">
-                              Don&apos;t skip VSB bonus question
+                              始终询问是否使用钢剑加成
                             </label>
                           </OverlayTrigger>
                         }
@@ -166,7 +162,7 @@ export default class ChooseHouseCardComponent extends Component<
                     onClick={() => this.chooseHouseCard()}
                     disabled={!this.dirty || this.selectedHouseCard == null}
                   >
-                    Confirm
+                    确认
                   </Button>
                 </Col>
               </Row>
@@ -227,15 +223,15 @@ export default class ChooseHouseCardComponent extends Component<
         )}
         <Col xs={12} className="text-center">
           <div>
-            Waiting for{" "}
+            等待{" "}
             {waitingFor
               .map(
                 (h) =>
                   this.combat.ingameGameState.getControllerOfHouse(h).house
                     .name,
               )
-              .join(" and ")}{" "}
-            to choose their House&nbsp;card{waitingFor.length != 1 ? "s" : ""}
+              .join("、")}{" "}
+            选择家族卡
             ...
           </div>
         </Col>

@@ -15,7 +15,7 @@ export default class MassingOnTheMilkwaterWildlingVictoryComponent extends Compo
     render(): ReactNode {
         return (
             <>
-                <Col xs={12} className="text-center">Houses choose their House cards to discard.</Col>
+                <Col xs={12} className="text-center">各家族选择要弃掉的家族卡。</Col>
                 {renderChildGameState(this.props, [
                     [SelectHouseCardGameState, SelectHouseCardComponent]
                 ])}

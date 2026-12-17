@@ -52,12 +52,12 @@ export default class SupplyTrackComponent extends Component<SupplyTrackComponent
               <Tooltip id="supply-track">
                 <b>补给轨道</b>
                 <br />
-                每列补给轨道包含一组数字，说明每位玩家军队的最大规模和数量。（军队由同一陆地或海洋区域中的两支或更多单位组成。）补给轨道由游戏效果更新，例如"补给"韦斯特洛卡。更新后的补给位置由玩家控制区域内印刷的补给图标数量决定。
+                每列补给轨道包含一组数字，说明每位玩家军队的最大规模和数量。（军队由同一陆地或海洋区域中的两支或更多单位组成。）补给轨道由游戏效果更新，例如"补给"维斯特洛卡。更新后的补给位置由玩家控制区域内印刷的补给图标数量决定。
               </Tooltip>
             }
             placement="right"
           >
-            <img width="32px" src={barrelImage} alt="Supply" />
+            <img width="32px" src={barrelImage} alt="补给" />
           </OverlayTrigger>
         </Col>
         <Col>
@@ -74,46 +74,31 @@ export default class SupplyTrackComponent extends Component<SupplyTrackComponent
                       <Tooltip id={`supply-track-col-${i}`}>
                         {i == 0 ? (
                           <>
-                            Players may have two armies with a maximum size of 2
-                            units each.
+                            可拥有 2 支军队，每支至多 2 个单位。
                           </>
                         ) : i == 1 ? (
                           <>
-                            Players may have two armies. One with a maximum size
-                            of 3 units and another with a maximum size of 2
-                            units.
+                            可拥有 2 支军队，单位上限分别为 3、2。
                           </>
                         ) : i == 2 ? (
                           <>
-                            Players may have three armies. One with a maximum
-                            size of 3 units and two others with a maximum size
-                            of 2 units each.
+                            可拥有 3 支军队，单位上限分别为 3、2、2。
                           </>
                         ) : i == 3 ? (
                           <>
-                            Players may have four armies. One with a maximum
-                            size of 3 units and three others with a maximum size
-                            of 2 units each.
+                            可拥有 4 支军队，单位上限分别为 3、2、2、2。
                           </>
                         ) : i == 4 ? (
                           <>
-                            Players may have four armies. Two with a maximum
-                            size of 3 units each and two others with a maximum
-                            size of 2 units each.
+                            可拥有 4 支军队，单位上限分别为 3、3、2、2。
                           </>
                         ) : i == 5 ? (
                           <>
-                            Players may have four armies. One with a maximum
-                            size of 4 units, another with a maximum size of 3
-                            units, and two others with a maximum size of 2 units
-                            each.
+                            可拥有 4 支军队，单位上限分别为 4、3、2、2。
                           </>
                         ) : (
                           <>
-                            Players may have five armies. One with a maximum
-                            size of 4 units, another with a maximum size of 3
-                            units, and three others with a maximum size of 2
-                            units each.
+                            可拥有 5 支军队，单位上限分别为 4、3、2、2、2。
                           </>
                         )}
                       </Tooltip>

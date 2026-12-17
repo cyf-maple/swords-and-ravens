@@ -75,7 +75,7 @@ export default class ResolveSinglePlaceOrdersForVassalsComponent extends Compone
                     <Col xs={12} className="text-center">
                         <>
                             <b>{this.house.name}</b>家族现在必须为
-                            {houses.length == 1 ? <> {houses[0]}</> : <> {joinNaturalLanguage(houses)}</>}下达令牌。
+                            {houses.length == 1 ? <> {houses[0]}</> : <> {joinNaturalLanguage(houses)}</>}下达命令。
                         </>
                     </Col>
                     {this.singlePlaceOrders.planningGameState.planningRestrictions.map(pr => this.restrictionToWesterosCardTypeMap.tryGet(pr, null))

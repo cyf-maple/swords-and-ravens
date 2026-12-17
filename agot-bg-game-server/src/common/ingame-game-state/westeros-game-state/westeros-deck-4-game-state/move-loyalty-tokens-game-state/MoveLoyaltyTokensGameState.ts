@@ -158,7 +158,7 @@ export default class MoveLoyaltyTokensGameState extends GameState<WesterosDeck4G
         }
 
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(this.game.targaryen,
-            `House Targaryen may discard ${this.costsToCancelPreviousMovement} Power token${this.costsToCancelPreviousMovement != 1 ? "s" : ""} to move the loyalty\xa0token from ${this.previousMovement.to.name} back to ${this.previousMovement.from.name}.`,
+            `坦格利安家族可弃置${this.costsToCancelPreviousMovement}枚权力令牌，将忠诚令牌从${this.previousMovement.to.name}移回${this.previousMovement.from.name}.`,
             this.getChoices(this.game.targaryen));
     }
 

@@ -558,18 +558,15 @@ export default class IngameComponent extends Component<IngameComponentProps> {
               <br />
               <small>
                 <i>
-                  In your profile settings you can change the default behavior
-                  for this setting
+                  你可以随时在本局设置中
                   <br />
-                  for all <b>future</b> games.
+                  调整 <b>地图</b> 显示方式。
                 </i>
               </small>
             </div>
           ) : (
             <div className="text-center">
-              Unfortunately, your display resolution is too low to show all
-              elements in a row. Use the function of your browser to zoom out
-              and avoid scrolling all the time.
+              当前屏幕宽度不足，无法在一行内显示所有内容。请缩小浏览器页面比例，以减少来回滚动。
             </div>
           )}
         </Modal.Body>
@@ -585,7 +582,7 @@ export default class IngameComponent extends Component<IngameComponentProps> {
             type="switch"
             label={
               <label htmlFor="dont-show-again-setting">
-                Don&apos;t show again
+                不再提示
               </label>
             }
             onChange={(evt) => {
@@ -601,7 +598,7 @@ export default class IngameComponent extends Component<IngameComponentProps> {
             variant="primary"
             onClick={() => this.closeModal()}
           >
-            Ok
+            知道了
           </Button>
         </Modal.Footer>
       </Modal>
@@ -898,7 +895,7 @@ export default class IngameComponent extends Component<IngameComponentProps> {
       <div>
         <div style={{ display: "flex", justifyContent: "center" }}>
           <h5>
-            Battle results for <b>{houseCombatDatas[1].region.name}</b>
+            战斗结果： <b>{houseCombatDatas[1].region.name}</b>
           </h5>
         </div>
         <div style={{ display: "flex", justifyContent: "center" }}>
@@ -906,7 +903,7 @@ export default class IngameComponent extends Component<IngameComponentProps> {
         </div>
         {winner && (
           <p className="text-center mt-2">
-            Winner: <b style={{ color: winner.color }}>{winner.name}</b>
+            胜方： <b style={{ color: winner.color }}>{winner.name}</b>
           </p>
         )}
       </div>
@@ -945,13 +942,13 @@ export default class IngameComponent extends Component<IngameComponentProps> {
         )}
         {highestBidder && (
           <p className="text-center mt-2">
-            Highest Bidder:{" "}
+            最高出价者：{" "}
             <b style={{ color: highestBidder.color }}>{highestBidder.name}</b>
           </p>
         )}
         {lowestBidder && (
           <p className="text-center mt-2">
-            Lowest Bidder:{" "}
+            最低出价者：{" "}
             <b style={{ color: lowestBidder.color }}>{lowestBidder.name}</b>
           </p>
         )}
@@ -1035,7 +1032,7 @@ export default class IngameComponent extends Component<IngameComponentProps> {
             <Card.Body className="d-flex align-items-center">
               <img src={stopwatchImage} width={64} />
               <h4 className="d-inline ml-3" style={{ color: "white" }}>
-                Game has been paused!
+                游戏已暂停
               </h4>
             </Card.Body>
           </Card>
@@ -1055,7 +1052,7 @@ export default class IngameComponent extends Component<IngameComponentProps> {
             <Card.Body className="d-flex align-items-center">
               <img src={stopwatchImage} width={64} />
               <h4 className="d-inline ml-3" style={{ color: "white" }}>
-                Game has resumed!
+                游戏已恢复
               </h4>
             </Card.Body>
           </Card>

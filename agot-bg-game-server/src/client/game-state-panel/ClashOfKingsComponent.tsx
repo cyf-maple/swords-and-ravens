@@ -42,7 +42,7 @@ export default class ClashOfKingsComponent extends Component<
             <strong>
               {this.props.gameState.game.getNameInfluenceTrack(currentTrackI)}
             </strong>{" "}
-            track.
+            轨道。
           </Col>
           <Fragment key={`clash-of-kings-comp_${currentTrackI}`}>
             {renderChildGameState(this.props, [

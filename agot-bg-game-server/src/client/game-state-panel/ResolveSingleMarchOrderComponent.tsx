@@ -120,7 +120,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
     return (
       <>
         <Col xs={12} className="text-center">
-          House <b>{this.house.name}</b> must resolve one of its March Orders.
+           <b>{this.house.name}</b> 须结算一个进军命令。
         </Col>
         {this.props.gameClient.doesControlHouse(this.house) ? (
           <>
@@ -129,32 +129,30 @@ export default class ResolveSingleMarchOrderComponent extends Component<
                 <Col xs={10} className="text-center">
                   {this.selectedMarchOrderRegion == null ? (
                     <>
-                      Click on one of your March Orders.
+                      单击你的一个进军命令。
                       <br />
-                      Double-click the order to select all units in that area.
+                      双击命令可选中该区域的全部单位。
                     </>
                   ) : this.selectedUnits.length == 0 &&
                     !allUnitsWillLeaveStartingRegion ? (
                     <>
-                      Click on a subset of the troops in{" "}
+                      单击选择要移动的部队，出发地为{" "}
                       <b>{this.selectedMarchOrderRegion.name}</b>.
                       <br />
-                      Double-click the march order to select all units in that
-                      area.
+                      双击进军命令可选中该区域的全部单位。
                     </>
                   ) : this.selectedUnits.length != 0 &&
                     this.validTargetRegions.length == 0 &&
                     this.usedButStillValidTargetRegions.length == 0 ? (
                     <>
-                      There are no valid target areas for your current
-                      selection!
+                      当前选择的部队没有可到达的目标区域。
                     </>
                   ) : !allUnitsWillLeaveStartingRegion ? (
                     <>
-                      Click on a neighbouring area
+                      单击一个相邻区域
                       {!allUnitsSelected && (
                         <>
-                          , or click on other units in{" "}
+                          ，或继续选择其他单位，出发地为{" "}
                           <b>{this.selectedMarchOrderRegion.name}</b>
                         </>
                       )}
@@ -162,8 +160,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
                       {!allUnitsSelected && (
                         <>
                           <br />
-                          Double-click the march order to select all units in
-                          that area.
+                          双击进军命令可选中该区域的全部单位。
                         </>
                       )}
                     </>
@@ -193,7 +190,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
               <Col xs={12} className="mt-2">
                 <div>
                   <div style={{ marginBottom: "20px" }}>
-                    Planned moves from{" "}
+                    计划进军，出发地为{" "}
                     <b>{this.selectedMarchOrderRegion.name}</b>:
                   </div>
                   {this.plannedMoves.entries.map(([region, units]) => (
@@ -238,7 +235,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
                         onClick={() => this.confirm()}
                         disabled={this.leavePowerToken == undefined}
                       >
-                        Confirm
+                        确认
                       </Button>
                     </Col>
                     <Col xs="auto">
@@ -247,7 +244,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
                         variant="danger"
                         onClick={() => this.reset()}
                       >
-                        Reset
+                        重置
                       </Button>
                     </Col>
                   </Row>
@@ -267,7 +264,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
                           this.callForSupportAgainstNeutralForces()
                         }
                       >
-                        Call for Support against Neutral Forces
+                        请求支援以对抗中立部队
                       </Button>
                     </Col>
                   </Row>
@@ -276,7 +273,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
           </>
         ) : (
           <Col xs={12} className="text-center">
-            Waiting for{" "}
+            等待{" "}
             {
               this.props.gameState.ingame.getControllerOfHouse(this.house).house
                 .name
@@ -357,8 +354,8 @@ export default class ResolveSingleMarchOrderComponent extends Component<
       portRegion != null &&
       hasShipsInPort ? (
         <small>
-          If you do not leave a token, the ships in <b>{portRegion.name}</b>{" "}
-          will be destroyed.
+          如果不留下令牌，停靠在 <b>{portRegion.name}</b>{" "}
+          的舰船将被摧毁。
         </small>
       ) : moveWillLoseControlOverRegion &&
         superTokenOwner != null &&
@@ -366,8 +363,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
         portRegion != null &&
         hasShipsInPort ? (
         <small>
-          If you do not leave a token, <b>{superTokenOwnerName}</b> will regain
-          control of <b>{startingRegion.name}</b> and capture your ships in{" "}
+          如果不留下令牌， <b>{superTokenOwnerName}</b> 将重新控制 <b>{startingRegion.name}</b> ，并俘获你停靠在此处的舰船：{" "}
           <b>{portRegion.name}</b>.
         </small>
       ) : moveWillLoseControlOverRegion &&
@@ -376,8 +372,7 @@ export default class ResolveSingleMarchOrderComponent extends Component<
         portRegion != null &&
         !hasShipsInPort ? (
         <small>
-          If you do not leave a token, <b>{superTokenOwnerName}</b> will regain
-          control of <b>{startingRegion.name}</b>.
+          如果不留下令牌， <b>{superTokenOwnerName}</b> 将重新控制 <b>{startingRegion.name}</b>.
         </small>
       ) : null;
 
@@ -393,8 +388,8 @@ export default class ResolveSingleMarchOrderComponent extends Component<
                   <>
                     <Col xs={12} className="mb-0 pb-0">
                       <Form.Label>
-                        Do you want to leave a Power token in{" "}
-                        <b>{startingRegion.name}</b> to keep control?
+                        是否留下 1 枚权力令牌，在{" "}
+                        <b>{startingRegion.name}</b> 维持控制？
                       </Form.Label>
                     </Col>
                     <Col xs={12} className="mt-0 pt-0">
@@ -422,15 +417,13 @@ export default class ResolveSingleMarchOrderComponent extends Component<
                   "vassals-always-leave-power-token" ? (
                   <Col xs={12} className="text-center mb-0 pb-0">
                     <small>
-                      Vassals automatically leave a Power token behind to
-                      maintain control of <b>{startingRegion.name}</b>.
+                      附庸会自动留下 1 枚权力令牌，以维持对该区域的控制： <b>{startingRegion.name}</b>.
                     </small>
                   </Col>
                 ) : this.canLeavePowerTokenReason ==
                   "no-power-token-available" ? (
                   <Col xs={12} className="text-center mb-0 pb-0">
-                    You don&apos;t have any Power tokens left and will lose
-                    control over {startingRegion.name}!
+                    你已没有可用的权力令牌，将失去对以下区域的控制： {startingRegion.name}!
                   </Col>
                 ) : (
                   <></>

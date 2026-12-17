@@ -18,7 +18,7 @@ export default class RodrikTheReaderAbilityComponent extends Component<GameState
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>读书人罗德里克：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以在任意韦斯特洛牌组中搜索一张牌，将所选牌面朝下放置到牌组顶部。
+                    <b>读书人罗德里克：</b><b>{this.props.gameState.childGameState.house.name}</b>家族可以在任意维斯特洛牌组中搜索一张牌，将所选牌面朝下放置到牌组顶部。
                 </Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent],

@@ -111,7 +111,7 @@ export default class ClockComponent extends Component<ClockComponentProps> {
                     placement="bottom"
                     overlay={
                         <Tooltip id="westeros-time-tooltip">
-                            <b>当前UTC时间</b> <small><i>(时:分)</i></small>
+                            <b>当前世界协调时</b> <small><i>(时:分)</i></small>
                         </Tooltip>}
                     popperConfig={{ modifiers: [preventOverflow] }}
                 >

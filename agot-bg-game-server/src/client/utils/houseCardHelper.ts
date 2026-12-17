@@ -35,12 +35,12 @@ function createHouseCards(
 function createNerfedHouseCards(): [string, HouseCard][] {
   const balonNerfed = createHouseCard(
     "balon-greyjoy-nerfed",
-    { name: "Balon Greyjoy", combatStrength: 2, ability: "jaqen-h-ghar" },
+    { name: "巴隆·葛雷乔伊", combatStrength: 2, ability: "jaqen-h-ghar" },
     "greyjoy"
   );
   const aeronDwdNerfed = createHouseCard(
     "aeron-damphair-dwd-nerfed",
-    { name: "Aeron Damphair", ability: "quentyn-martell" },
+    { name: "湿发伊伦", ability: "quentyn-martell" },
     "greyjoy"
   );
 

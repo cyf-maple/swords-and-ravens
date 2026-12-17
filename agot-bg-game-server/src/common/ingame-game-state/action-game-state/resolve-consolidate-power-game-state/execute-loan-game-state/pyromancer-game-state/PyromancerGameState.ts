@@ -87,7 +87,7 @@ export default class PyromancerGameState extends GameState<
       type: "pyromancer-executed",
       house: this.childGameState.house.id,
       region: this.chosenRegion.id,
-      upgradeType: choice == 0 ? "Barrel" : "Crown",
+      upgradeType: choice == 0 ? "补给桶" : "王冠",
     });
 
     this.executeLoanGameState.onExecuteLoanFinish(this.childGameState.house);

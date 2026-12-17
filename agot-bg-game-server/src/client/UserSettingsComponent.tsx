@@ -35,13 +35,12 @@ export default class UserSettingsComponent extends Component<UserSettingsCompone
                       <OverlayTrigger
                         overlay={
                           <Tooltip id="chat-house-names-tooltip">
-                            Show house names instead of user names in chat
-                            windows.
+                            在聊天窗口中显示家族名。
                           </Tooltip>
                         }
                       >
                         <label htmlFor="chat-house-names-setting">
-                          House names for chat
+                          聊天显示家族名
                         </label>
                       </OverlayTrigger>
                     }
@@ -62,15 +61,12 @@ export default class UserSettingsComponent extends Component<UserSettingsCompone
                       <OverlayTrigger
                         overlay={
                           <Tooltip id="map-scrollbar-tooltip">
-                            Enables a fixed game map with a scrollbar. The map
-                            height then resizes with the actual window height.
-                            Keeping it activated won&apos;t affect the mobile
-                            experience.
+                            将地图高度调整到与窗口一致，并启用滚动条。移动设备不受影响。
                           </Tooltip>
                         }
                       >
                         <label htmlFor="map-scrollbar-setting">
-                          Map scrollbar (Desktop only)
+                          地图滚动条（仅桌面端）
                         </label>
                       </OverlayTrigger>
                     }
@@ -91,14 +87,12 @@ export default class UserSettingsComponent extends Component<UserSettingsCompone
                       <OverlayTrigger
                         overlay={
                           <Tooltip id="game-state-column-right-setting-tooltip">
-                            This setting swaps the houses column with the game
-                            state column, so that the game state column is
-                            displayed to the right of the map.
+                            交换家族栏与游戏状态栏的位置，将游戏状态显示在地图右侧。
                           </Tooltip>
                         }
                       >
                         <label htmlFor="game-state-column-right-setting">
-                          Game state column on the right
+                          在右侧显示游戏状态
                         </label>
                       </OverlayTrigger>
                     }
@@ -116,7 +110,7 @@ export default class UserSettingsComponent extends Component<UserSettingsCompone
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  FAQ
+                  常见问题
                 </a>
               </Row>
             </div>

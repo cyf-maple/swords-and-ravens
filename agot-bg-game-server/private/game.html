@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>剑与渡鸦 · 好友对局</title>
+  </head>
+  <body style="margin: 0; background: #222; color: #eee">
+    <nav
+      style="
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 10px;
+        font: 14px system-ui;
+      "
+    >
+      <a href="/" style="color: #dfc28c">返回大厅</a>
+      <button
+        type="button"
+        id="share"
+        style="
+          cursor: pointer;
+          background: #3d4747;
+          color: #fff;
+          border: 1px solid #778482;
+          border-radius: 4px;
+          padding: 5px 14px;
+        "
+      >
+        复制邀请链接
+      </button>
+    </nav>
+    <div id="root"></div>
+    <script id="auth-data" type="application/json">
+      @@AUTH@@
+    </script>
+    <script>
+      document.getElementById("share").onclick = async function () {
+        try {
+          await navigator.clipboard.writeText(location.href);
+          this.textContent = "链接已复制";
+          setTimeout(() => (this.textContent = "复制邀请链接"), 2500);
+        } catch {
+          prompt("复制下方房间链接发给朋友", location.href);
+        }
+      };
+    </script>
+  </body>
+</html>

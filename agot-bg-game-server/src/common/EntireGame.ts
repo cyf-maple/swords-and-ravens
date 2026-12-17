@@ -369,7 +369,7 @@ export default class EntireGame extends GameState<
     const user = new User(
       userId,
       userName,
-      `Nobody ${this.users.size + 1}`,
+      `无名者${this.users.size + 1}`,
       this,
       {
         chatHouseNames: profileSettings.houseNamesForChat,

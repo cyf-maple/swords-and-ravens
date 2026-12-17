@@ -48,21 +48,21 @@ export default class TheFacelessMenComponent extends Component<GameStateComponen
                     <Col xs={12} className="mt-3">
                         {this.unitsToRemove.entries.map(([region, unit]) => (
                             <Row key={`the-faceless-men_${region.id}`} className="justify-content-center" style={{ paddingBottom: 10 }}>
-                                <div><b>{unit.type.name} <small>of {unit.allegiance.name}</small></b> in <b>{region.name}</b></div>
+                                <div><b>{unit.type.name} <small>所属家族： {unit.allegiance.name}</small></b> 所在区域： <b>{region.name}</b></div>
                             </Row>
                         ))}
                         <Row className="justify-content-center mt-3">
                             <Col xs="auto">
-                                <Button type="button" variant="success" onClick={() => this.confirm()}>Confirm</Button>
+                                <Button type="button" variant="success" onClick={() => this.confirm()}>确认</Button>
                             </Col>
                             <Col xs="auto">
-                                <Button type="button" variant="danger" disabled={this.unitsToRemove.size == 0} onClick={() => this.reset()}>Reset</Button>
+                                <Button type="button" variant="danger" disabled={this.unitsToRemove.size == 0} onClick={() => this.reset()}>重置</Button>
                             </Col>
                         </Row>
                     </Col>
                 </>
             ) : (
-                <Col xs={12} className="text-center">Waiting for {this.house.name}...</Col>
+                <Col xs={12} className="text-center">等待 {this.house.name}...</Col>
             )
         );
     }

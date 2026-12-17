@@ -30,7 +30,7 @@
   },
   "setups": {
     "base-game": {
-      "name": "2nd Edition Base Game (3-6p)",
+      "name": "第二版基础游戏（3–6人）",
       "playerSetups": [
         {
           "playerCount": 3,
@@ -98,7 +98,7 @@
       ]
     },
     "mother-of-dragons": {
-      "name": "Mother of Dragons (7p/8p)",
+      "name": "龙之母（7–8人）",
       "playerSetups": [
         {
           "playerCount": 7,
@@ -231,7 +231,7 @@
       ]
     },
     "a-dance-with-dragons": {
-      "name": "A Dance with Dragons (6p)",
+      "name": "魔龙的狂舞（6人）",
       "playerSetups": [
         {
           "playerCount": 6,
@@ -709,7 +709,7 @@
       ]
     },
     "a-feast-for-crows": {
-      "name": "A Feast for Crows (4p)",
+      "name": "群鸦的盛宴（4人）",
       "playerSetups": [
         {
           "playerCount": 4,
@@ -993,7 +993,7 @@
       ]
     },
     "a-dance-with-mother-of-dragons": {
-      "name": "A Dance with Mother of Dragons (8p)",
+      "name": "魔龙的狂舞与龙之母（8人）",
       "playerSetups": [
         {
           "playerCount": 8,
@@ -1551,7 +1551,7 @@
       ]
     },
     "struggle-in-the-north": {
-      "name": "Struggle in the North (4p/5p)",
+      "name": "北境争夺战（4–5人）",
       "playerSetups": [
         {
           "playerCount": 4,
@@ -1591,7 +1591,7 @@
       ]
     },
     "rumble-in-the-south": {
-      "name": "Rumble in the South (4p)",
+      "name": "南境混战（4人）",
       "playerSetups": [
         {
           "playerCount": 4,
@@ -1624,7 +1624,7 @@
       ]
     },
     "race-to-kings-landing": {
-      "name": "Race to King's Landing (5p)",
+      "name": "进军君临（5人）",
       "playerSetups": [
         {
           "playerCount": 5,
@@ -1637,7 +1637,7 @@
       ]
     },
     "no-kraken-for-dinner": {
-      "name": "No Kraken for Dinner (5p)",
+      "name": "无海怪之宴（5人）",
       "playerSetups": [
         {
           "playerCount": 5,
@@ -1648,7 +1648,7 @@
       ]
     },
     "learn-the-game": {
-      "name": "Teach the Game (2p)",
+      "name": "教学局（2人）",
       "playerSetups": [
         {
           "playerCount": 2,
@@ -2289,7 +2289,7 @@
   ],
   "houses": {
     "baratheon": {
-      "name": "Baratheon",
+      "name": "拜拉席恩",
       "color": "#e6d228",
       "unitLimits": {
         "footman": 10,
@@ -2299,45 +2299,45 @@
       },
       "houseCards": {
         "stannis-baratheon": {
-          "name": "Stannis Baratheon",
+          "name": "史坦尼斯·拜拉席恩",
           "combatStrength": 4,
           "ability": "stannis-baratheon"
         },
         "renly-baratheon": {
-          "name": "Renly Baratheon",
+          "name": "蓝礼·拜拉席恩",
           "combatStrength": 3,
           "ability": "renly-baratheon"
         },
         "ser-davos-seaworth": {
-          "name": "Ser Davos Seaworth",
+          "name": "戴佛斯·席渥斯爵士",
           "combatStrength": 2,
           "ability": "ser-davos-seaworth"
         },
         "brienne-of-tarth": {
-          "name": "Brienne of Tarth",
+          "name": "塔斯的布蕾妮",
           "combatStrength": 2,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "salladhor-saan": {
-          "name": "Salladhor Saan",
+          "name": "萨拉多·桑恩",
           "combatStrength": 1,
           "ability": "salladhor-saan"
         },
         "melisandre": {
-          "name": "Melisandre",
+          "name": "梅丽珊卓",
           "combatStrength": 1,
           "swordIcons": 1
         },
         "patchface": {
-          "name": "Patchface",
+          "name": "补丁脸",
           "ability": "patchface"
         }
       },
       "supplyLevel": 2
     },
     "lannister": {
-      "name": "Lannister",
+      "name": "兰尼斯特",
       "color": "#dc3545",
       "unitLimits": {
         "footman": 10,
@@ -2347,44 +2347,44 @@
       },
       "houseCards": {
         "tywin-lannister": {
-          "name": "Tywin Lannister",
+          "name": "泰温·兰尼斯特",
           "combatStrength": 4,
           "ability": "tywin-lannister"
         },
         "ser-gregor-clegane": {
-          "name": "Ser Gregor Clegane",
+          "name": "格雷果·克里冈爵士",
           "combatStrength": 3,
           "swordIcons": 3
         },
         "ser-jaime-lannister": {
-          "name": "Ser Jaime Lannister",
+          "name": "詹姆·兰尼斯特爵士",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "the-hound": {
-          "name": "The Hound",
+          "name": "猎狗",
           "combatStrength": 2,
           "towerIcons": 2
         },
         "ser-kevan-lannister": {
-          "name": "Ser Kevan Lannister",
+          "name": "凯冯·兰尼斯特爵士",
           "combatStrength": 1,
           "ability": "ser-kevan-lannister"
         },
         "tyrion-lannister": {
-          "name": "Tyrion Lannister",
+          "name": "提利昂·兰尼斯特",
           "combatStrength": 1,
           "ability": "tyrion-lannister"
         },
         "cersei-lannister": {
-          "name": "Cersei Lannister",
+          "name": "瑟曦·兰尼斯特",
           "ability": "cersei-lannister"
         }
       },
       "supplyLevel": 2
     },
     "stark": {
-      "name": "Stark",
+      "name": "史塔克",
       "color": "#f8f9fa",
       "unitLimits": {
         "footman": 10,
@@ -2394,44 +2394,44 @@
       },
       "houseCards": {
         "eddard-stark": {
-          "name": "Eddard Stark",
+          "name": "艾德·史塔克",
           "combatStrength": 4,
           "swordIcons": 2
         },
         "robb-stark": {
-          "name": "Robb Stark",
+          "name": "罗柏·史塔克",
           "combatStrength": 3,
           "ability": "robb-stark"
         },
         "roose-bolton": {
-          "name": "Roose Bolton",
+          "name": "卢斯·波顿",
           "combatStrength": 2,
           "ability": "roose-bolton"
         },
         "greatjon-umber": {
-          "name": "Greatjon Umber",
+          "name": "大琼恩·安柏",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "ser-rodrick-cassel": {
-          "name": "Ser Rodrick Cassel",
+          "name": "罗德利克·凯索爵士",
           "combatStrength": 1,
           "towerIcons": 2
         },
         "the-blackfish": {
-          "name": "The Blackfish",
+          "name": "黑鱼",
           "combatStrength": 1,
           "ability": "the-blackfish"
         },
         "catelyn-stark": {
-          "name": "Catelyn Stark",
+          "name": "凯特琳·史塔克",
           "ability": "catelyn-stark"
         }
       },
       "supplyLevel": 1
     },
     "martell": {
-      "name": "Martell",
+      "name": "马泰尔",
       "color": "orange",
       "unitLimits": {
         "footman": 10,
@@ -2441,45 +2441,45 @@
       },
       "houseCards": {
         "the-red-viper": {
-          "name": "The Red Viper",
+          "name": "红毒蛇",
           "combatStrength": 4,
           "swordIcons": 2,
           "towerIcons": 1
         },
         "areo-hotah": {
-          "name": "Areo Hotah",
+          "name": "阿利欧·何塔",
           "combatStrength": 3,
           "towerIcons": 1
         },
         "darkstar": {
-          "name": "Darkstar",
+          "name": "暗黑之星",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "obara-sand": {
-          "name": "Obara Sand",
+          "name": "奥芭娅·沙德",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "arianne-martell": {
-          "name": "Arianne Martell",
+          "name": "亚莲恩·马泰尔",
           "combatStrength": 1,
           "ability": "arianne-martell"
         },
         "nymeria-sand": {
-          "name": "Nymeria Sand",
+          "name": "娜梅莉亚·沙德",
           "combatStrength": 1,
           "ability": "nymeria-sand"
         },
         "doran-martell": {
-          "name": "Doran Martell",
+          "name": "道朗·马泰尔",
           "ability": "doran-martell"
         }
       },
       "supplyLevel": 2
     },
     "greyjoy": {
-      "name": "Greyjoy",
+      "name": "葛雷乔伊",
       "color": "#6c757d",
       "unitLimits": {
         "footman": 10,
@@ -2489,45 +2489,45 @@
       },
       "houseCards": {
         "euron-crows-eye": {
-          "name": "Euron Crow's Eye",
+          "name": "鸦眼攸伦",
           "combatStrength": 4,
           "swordIcons": 1
         },
         "victarion-greyjoy": {
-          "name": "Victarion Greyjoy",
+          "name": "维克塔利昂·葛雷乔伊",
           "combatStrength": 3,
           "ability": "victarion-greyjoy"
         },
         "balon-greyjoy": {
-          "name": "Balon Greyjoy",
+          "name": "巴隆·葛雷乔伊",
           "combatStrength": 2,
           "ability": "balon-greyjoy"
         },
         "theon-greyjoy": {
-          "name": "Theon Greyjoy",
+          "name": "席恩·葛雷乔伊",
           "combatStrength": 2,
           "ability": "theon-greyjoy"
         },
         "dagmar-cleftjaw": {
-          "name": "Dagmar Cleftjaw",
+          "name": "裂颚达格摩",
           "combatStrength": 1,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "asha-greyjoy": {
-          "name": "Asha Greyjoy",
+          "name": "阿莎·葛雷乔伊",
           "combatStrength": 1,
           "ability": "asha-greyjoy"
         },
         "aeron-damphair": {
-          "name": "Aeron Damphair",
+          "name": "湿发伊伦",
           "ability": "aeron-damphair"
         }
       },
       "supplyLevel": 2
     },
     "tyrell": {
-      "name": "Tyrell",
+      "name": "提利尔",
       "color": "#28a745",
       "unitLimits": {
         "footman": 10,
@@ -2537,44 +2537,44 @@
       },
       "houseCards": {
         "mace-tyrell": {
-          "name": "Mace Tyrell",
+          "name": "梅斯·提利尔",
           "combatStrength": 4,
           "ability": "mace-tyrell"
         },
         "ser-loras-tyrell": {
-          "name": "Ser Loras Tyrell",
+          "name": "洛拉斯·提利尔爵士",
           "combatStrength": 3,
           "ability": "ser-loras-tyrell"
         },
         "randyll-tarly": {
-          "name": "Randyll Tarly",
+          "name": "蓝道·塔利",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "ser-garlan-tyrell": {
-          "name": "Ser Garlan Tyrell",
+          "name": "加兰·提利尔爵士",
           "combatStrength": 2,
           "swordIcons": 2
         },
         "margaery-tyrell": {
-          "name": "Margaery Tyrell",
+          "name": "玛格丽·提利尔",
           "combatStrength": 1,
           "towerIcons": 1
         },
         "alester-florent": {
-          "name": "Alester Florent",
+          "name": "亚历斯特·佛罗伦",
           "combatStrength": 1,
           "towerIcons": 1
         },
         "queen-of-thorns": {
-          "name": "Queen of Thorns",
+          "name": "荆棘女王",
           "ability": "queen-of-thorns"
         }
       },
       "supplyLevel": 2
     },
     "arryn": {
-      "name": "Arryn",
+      "name": "艾林",
       "color": "#32aadc",
       "unitLimits": {
         "footman": 10,
@@ -2584,45 +2584,45 @@
       },
       "houseCards": {
         "lysa-arryn-mod": {
-          "name": "Lysa Arryn",
+          "name": "莱莎·艾林",
           "combatStrength": 4,
           "ability": "lysa-arryn-mod"
         },
         "bronze-yohn-royce-mod": {
-          "name": "Bronze Yohn Royce",
+          "name": "青铜约恩·罗伊斯",
           "combatStrength": 3,
           "swordIcons": 1,
           "towerIcons": 2
         },
         "ser-vardis-egen": {
-          "name": "Ser Vardis Egen",
+          "name": "瓦狄斯·伊根爵士",
           "combatStrength": 2,
           "ability": "ser-vardis-egen"
         },
         "harry-hardyng": {
-          "name": "Harry Hardyng",
+          "name": "哈利·哈顿",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "godric-borrell": {
-          "name": "Godric Borrell",
+          "name": "高德瑞奇·波内尔",
           "combatStrength": 1,
           "ability": "godric-borrell"
         },
         "anya-waynwood": {
-          "name": "Anya Waynwood",
+          "name": "安雅·韦伍德",
           "combatStrength": 1,
           "ability": "anya-waynwood"
         },
         "robert-arryn": {
-          "name": "Robert Arryn",
+          "name": "劳勃·艾林",
           "ability": "robert-arryn"
         }
       },
       "supplyLevel": 1
     },
     "targaryen": {
-      "name": "Targaryen",
+      "name": "坦格利安",
       "color": "#9013FE",
       "unitLimits": {
         "footman": 8,
@@ -2632,39 +2632,39 @@
       },
       "houseCards": {
         "khal-drogo": {
-          "name": "Khal Drogo",
+          "name": "卓戈卡奥",
           "combatStrength": 4,
           "ability": "khal-drogo"
         },
         "arstan-whitebeard": {
-          "name": "Arstan Whitebeard",
+          "name": "白胡子阿斯坦",
           "combatStrength": 3,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "xaro-xhoan-daxos": {
-          "name": "Xaro Xhoan Daxos",
+          "name": "魁尔斯的札罗",
           "combatStrength": 2,
           "ability": "xaro-xhoan-daxos"
         },
         "ser-jorah-mormont": {
-          "name": "Ser Jorah Mormont",
+          "name": "乔拉·莫尔蒙爵士",
           "combatStrength": 2,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "daenerys-targaryen-a": {
-          "name": "Daenerys Targaryen",
+          "name": "丹妮莉丝·坦格利安",
           "combatStrength": 1,
           "ability": "daenerys-targaryen-a"
         },
         "viserys-targaryen": {
-          "name": "Viserys Targaryen",
+          "name": "韦赛里斯·坦格利安",
           "combatStrength": 1,
           "ability": "viserys-targaryen"
         },
         "illyrio-mopatis": {
-          "name": "Illyrio Mopatis",
+          "name": "伊利里欧·摩帕提斯",
           "ability": "illyrio-mopatis"
         }
       },
@@ -2675,38 +2675,38 @@
     "lannister": {
       "houseCards": {
         "ser-jaime-lannister-dwd": {
-          "name": "Ser Jaime Lannister",
+          "name": "詹姆·兰尼斯特爵士",
           "combatStrength": 4,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "ser-kevan-lannister-dwd": {
-          "name": "Ser Kevan Lannister",
+          "name": "凯冯·兰尼斯特爵士",
           "combatStrength": 3,
           "towerIcons": 1
         },
         "ser-daven-lannister": {
-          "name": "Daven Lannister",
+          "name": "达冯·兰尼斯特",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "ser-ilyn-payne": {
-          "name": "Ser Ilyn Payne",
+          "name": "伊林·派恩爵士",
           "combatStrength": 2,
           "ability": "ser-ilyn-payne"
         },
         "cersei-lannister-dwd": {
-          "name": "Cersei Lannister",
+          "name": "瑟曦·兰尼斯特",
           "combatStrength": 1,
           "towerIcons": 1
         },
         "ser-addam-marbrand": {
-          "name": "Ser Addam Marbrand",
+          "name": "亚当·马尔布兰爵士",
           "combatStrength": 1,
           "ability": "ser-addam-marbrand"
         },
         "qyburn": {
-          "name": "Qyburn",
+          "name": "科本",
           "ability": "qyburn"
         }
       }
@@ -2714,37 +2714,37 @@
     "stark": {
       "houseCards": {
         "roose-bolton-dwd": {
-          "name": "Roose Bolton",
+          "name": "卢斯·波顿",
           "combatStrength": 4,
           "swordIcons": 1
         },
         "ramsay-bolton": {
-          "name": "Ramsay Bolton",
+          "name": "拉姆斯·波顿",
           "combatStrength": 3,
           "ability": "ramsay-bolton"
         },
         "black-walder": {
-          "name": "Black Walder",
+          "name": "黑瓦德",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "steelshanks-walton": {
-          "name": "Steelshanks Walton",
+          "name": "铁腿沃顿",
           "combatStrength": 2,
           "towerIcons": 1
         },
         "damon-dance-for-me": {
-          "name": "Damon Dance-For-Me",
+          "name": "舞者戴蒙",
           "combatStrength": 1,
           "swordIcons": 1
         },
         "walder-frey": {
-          "name": "Walder Frey",
+          "name": "瓦德·佛雷",
           "combatStrength": 1,
           "ability": "walder-frey"
         },
         "reek": {
-          "name": "Reek",
+          "name": "臭佬",
           "ability": "reek"
         }
       }
@@ -2752,38 +2752,38 @@
     "baratheon": {
       "houseCards": {
         "stannis-baratheon-dwd": {
-          "name": "Stannis Baratheon",
+          "name": "史坦尼斯·拜拉席恩",
           "combatStrength": 4,
           "ability": "stannis-baratheon-dwd"
         },
         "jon-snow": {
-          "name": "Jon Snow",
+          "name": "琼恩·雪诺",
           "combatStrength": 3,
           "ability": "jon-snow"
         },
         "melisandre-dwd": {
-          "name": "Melisandre",
+          "name": "梅丽珊卓",
           "combatStrength": 2,
           "ability": "melisandre-dwd"
         },
         "bastard-of-nightsong": {
-          "name": "Bastard of Nightsong",
+          "name": "夜歌城私生子",
           "combatStrength": 2,
           "towerIcons": 1
         },
         "ser-davos-seaworth-dwd": {
-          "name": "Ser Davos Seaworth",
+          "name": "戴佛斯·席渥斯爵士",
           "combatStrength": 1,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "ser-axell-florent": {
-          "name": "Ser Axell Florent",
+          "name": "亚赛尔·佛罗伦爵士",
           "combatStrength": 1,
           "swordIcons": 1
         },
         "rayder": {
-          "name": "Mance Rayder",
+          "name": "曼斯·雷德",
           "ability": "rayder"
         }
       }
@@ -2791,37 +2791,37 @@
     "greyjoy": {
       "houseCards": {
         "euron-crows-eye-dwd": {
-          "name": "Euron Crow's Eye",
+          "name": "鸦眼攸伦",
           "combatStrength": 4,
           "ability": "euron-crows-eye-dwd"
         },
         "victarion-greyjoy-dwd": {
-          "name": "Victarion Greyjoy",
+          "name": "维克塔利昂·葛雷乔伊",
           "combatStrength": 3,
           "swordIcons": 2
         },
         "asha-greyjoy-dwd": {
-          "name": "Asha Greyjoy",
+          "name": "阿莎·葛雷乔伊",
           "combatStrength": 2,
           "towerIcons": 1
         },
         "rodrik-the-reader": {
-          "name": "Rodrik The Reader",
+          "name": "读书人罗德利克",
           "combatStrength": 2,
           "ability": "rodrik-the-reader"
         },
         "qarl-the-maid": {
-          "name": "Qarl the Maid",
+          "name": "少女科尔",
           "combatStrength": 1,
           "ability": "qarl-the-maid"
         },
         "ser-harras-harlaw": {
-          "name": "Ser Harras Harlaw",
+          "name": "哈尔拉斯·哈尔洛爵士",
           "combatStrength": 1,
           "swordIcons": 1
         },
         "aeron-damphair-dwd": {
-          "name": "Aeron Damphair",
+          "name": "湿发伊伦",
           "ability": "aeron-damphair-dwd"
         }
       }
@@ -2829,37 +2829,37 @@
     "martell": {
       "houseCards": {
         "doran-martell-dwd": {
-          "name": "Doran Martell",
+          "name": "道朗·马泰尔",
           "combatStrength": 4,
           "ability": "doran-martell-dwd"
         },
         "areo-hotah-dwd": {
-          "name": "Areo Hotah",
+          "name": "阿利欧·何塔",
           "combatStrength": 3,
           "towerIcons": 2
         },
         "bastard-of-godsgrace": {
-          "name": "Bastard of Godsgrace",
+          "name": "神恩城私生子",
           "combatStrength": 2,
           "towerIcons": 1
         },
         "big-man": {
-          "name": "Big Man",
+          "name": "大个子",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "ser-gerris-drinkwater": {
-          "name": "Ser Gerris Drinkwater",
+          "name": "杰洛·戴恩瓦特爵士",
           "combatStrength": 1,
           "ability": "ser-gerris-drinkwater"
         },
         "quentyn-martell": {
-          "name": "Quentyn Martell",
+          "name": "昆廷·马泰尔",
           "combatStrength": 1,
           "ability": "quentyn-martell"
         },
         "nymeria-sand-dwd": {
-          "name": "Nymeria Sand",
+          "name": "娜梅莉亚·沙德",
           "swordIcons": 1,
           "towerIcons": 1
         }
@@ -2868,38 +2868,38 @@
     "tyrell": {
       "houseCards": {
         "mace-tyrell-dwd": {
-          "name": "Mace Tyrell",
+          "name": "梅斯·提利尔",
           "combatStrength": 4,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "randyll-tarly-dwd": {
-          "name": "Randyll Tarly",
+          "name": "蓝道·塔利",
           "combatStrength": 3,
           "swordIcons": 2
         },
         "willas-tyrell": {
-          "name": "Willas Tyrell",
+          "name": "维拉斯·提利尔",
           "combatStrength": 2,
           "towerIcons": 1
         },
         "ser-jon-fossoway": {
-          "name": "Ser Jon Fossoway",
+          "name": "琼恩·佛索威爵士",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "queen-of-thorns-dwd": {
-          "name": "Queen of Thorns",
+          "name": "荆棘女王",
           "combatStrength": 1,
           "ability": "queen-of-thorns-dwd"
         },
         "paxter-redwyne": {
-          "name": "Paxter Redwyne",
+          "name": "派克斯特·雷德温",
           "combatStrength": 1,
           "ability": "paxter-redwyne"
         },
         "margaery-tyrell-dwd": {
-          "name": "Margaery Tyrell",
+          "name": "玛格丽·提利尔",
           "ability": "margaery-tyrell-dwd"
         }
       }
@@ -2909,38 +2909,38 @@
     "arryn": {
       "houseCards": {
         "bronze-yohn-royce-ffc": {
-          "name": "Bronze Yohn Royce",
+          "name": "青铜约恩·罗伊斯",
           "combatStrength": 4,
           "ability": "bronze-yohn-royce-ffc"
         },
         "littlefinger": {
-          "name": "Littlefinger",
+          "name": "小指头",
           "combatStrength": 3,
           "ability": "littlefinger"
         },
         "nestor-royce": {
-          "name": "Nestor Royce",
+          "name": "奈斯特·罗伊斯",
           "combatStrength": 2,
           "towerIcons": 2
         },
         "lyn-corbray": {
-          "name": "Lyn Corbray",
+          "name": "林恩·科布瑞",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "alayne-stone": {
-          "name": "Alayne Stone",
+          "name": "阿莲·石东",
           "combatStrength": 1,
           "ability": "alayne-stone"
         },
         "lothor-brune": {
-          "name": "Lothor Brune",
+          "name": "罗索·布隆",
           "combatStrength": 1,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "lysa-arryn-ffc": {
-          "name": "Lysa Arryn",
+          "name": "莱莎·艾林",
           "ability": "lysa-arryn-ffc"
         }
       }
@@ -2951,38 +2951,38 @@
     "targaryen": {
       "houseCards": {
         "daenerys-targaryen-b": {
-          "name": "Daenerys Targaryen",
+          "name": "丹妮莉丝·坦格利安",
           "combatStrength": 4,
           "ability": "daenerys-targaryen-b"
         },
         "daario-naharis": {
-          "name": "Daario Naharis",
+          "name": "达里奥·纳哈里斯",
           "combatStrength": 3,
           "swordIcons": 1
         },
         "gray-worm": {
-          "name": "Gray Worm",
+          "name": "灰虫子",
           "combatStrength": 2,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "strong-belwas": {
-          "name": "Strong Belwas",
+          "name": "大熊贝沃斯",
           "combatStrength": 2,
           "swordIcons": 2
         },
         "captain-groleo": {
-          "name": "Captain Groleo",
+          "name": "格罗里奥船长",
           "combatStrength": 1,
           "ability": "captain-groleo"
         },
         "rakharo": {
-          "name": "Rakharo",
+          "name": "拉卡洛",
           "combatStrength": 1,
           "ability": "rakharo"
         },
         "missandei": {
-          "name": "Missandei",
+          "name": "弥桑黛",
           "ability": "missandei"
         }
       }
@@ -2992,38 +2992,38 @@
     "lannister": {
       "houseCards": {
         "ser-jaime-lannister-asos": {
-          "name": "Ser Jaime Lannister",
+          "name": "詹姆·兰尼斯特爵士",
           "combatStrength": 4,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "ser-gregor-clegane-asos": {
-          "name": "Ser Gregor Clegane",
+          "name": "格雷果·克里冈爵士",
           "combatStrength": 3,
           "ability": "ser-gregor-clegane-asos"
         },
         "tywin-lannister-asos": {
-          "name": "Tywin Lannister",
+          "name": "泰温·兰尼斯特",
           "combatStrength": 2,
           "towerIcons": 2
         },
         "joffrey-lannister": {
-          "name": "Joffrey Lannister",
+          "name": "乔佛里·兰尼斯特",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "cersei-lannister-asos": {
-          "name": "Cersei Lannister",
+          "name": "瑟曦·兰尼斯特",
           "combatStrength": 1,
           "ability": "cersei-lannister-asos"
         },
         "ser-ilyn-payne-asos": {
-          "name": "Ser Ilyn Payne",
+          "name": "伊林·派恩爵士",
           "combatStrength": 1,
           "ability": "ser-ilyn-payne-asos"
         },
         "tyrion-lannister-asos": {
-          "name": "Tyrion Lannister",
+          "name": "提利昂·兰尼斯特",
           "ability": "tyrion-lannister-asos"
         }
       }
@@ -3031,37 +3031,37 @@
     "stark": {
       "houseCards": {
         "robb-stark-asos": {
-          "name": "Robb Stark",
+          "name": "罗柏·史塔克",
           "combatStrength": 4,
           "swordIcons": 2
         },
         "smalljon-umber": {
-          "name": "Smalljon Umber",
+          "name": "小琼恩·安柏",
           "combatStrength": 3,
           "towerIcons": 1
         },
         "eddard-stark-asos": {
-          "name": "Eddard Stark",
+          "name": "艾德·史塔克",
           "combatStrength": 2,
           "ability": "the-blackfish"
         },
         "jory-cassel": {
-          "name": "Jory Cassel",
+          "name": "乔里·凯索",
           "combatStrength": 2,
           "swordIcons": 1
         },
         "maege-mormont": {
-          "name": "Maege Mormont",
+          "name": "梅姬·莫尔蒙",
           "combatStrength": 1,
           "ability": "robb-stark"
         },
         "catelyn-stark-asos": {
-          "name": "Catelyn Stark",
+          "name": "凯特琳·史塔克",
           "combatStrength": 1,
           "ability": "catelyn-stark-asos"
         },
         "bran-stark": {
-          "name": "Bran Stark",
+          "name": "布兰·史塔克",
           "ability": "bran-stark"
         }
       }
@@ -3069,38 +3069,38 @@
     "baratheon": {
       "houseCards": {
         "stannis-baratheon-asos": {
-          "name": "Stannis Baratheon",
+          "name": "史坦尼斯·拜拉席恩",
           "combatStrength": 4,
           "ability": "stannis-baratheon-asos"
         },
         "renly-baratheon-asos": {
-          "name": "Renly Baratheon",
+          "name": "蓝礼·拜拉席恩",
           "combatStrength": 3,
           "swordIcons": 2
         },
         "melisandre-of-asshai": {
-          "name": "Melisandre of Asshai",
+          "name": "亚夏的梅丽珊卓",
           "combatStrength": 2,
           "ability": "melisandre-of-asshai"
         },
         "ser-axell-florent-asos": {
-          "name": "Ser Axell Florent",
+          "name": "亚赛尔·佛罗伦爵士",
           "combatStrength": 2,
           "towerIcons": 2
         },
         "salladhar-saan-asos": {
-          "name": "Salladhar Saan",
+          "name": "萨拉多·桑恩",
           "combatStrength": 1,
           "ability": "salladhar-saan-asos"
         },
         "devan-seaworth": {
-          "name": "Devan Seaworth",
+          "name": "戴冯·席渥斯",
           "combatStrength": 1,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "ser-davos-seaworth-asos": {
-          "name": "Ser Davos Seaworth",
+          "name": "戴佛斯·席渥斯爵士",
           "ability": "ser-davos-seaworth-asos"
         }
       }
@@ -3108,38 +3108,38 @@
     "greyjoy": {
       "houseCards": {
         "balon-greyjoy-asos": {
-          "name": "Balon Greyjoy",
+          "name": "巴隆·葛雷乔伊",
           "combatStrength": 4,
           "ability": "balon-greyjoy-asos"
         },
         "dagmer-cleftjaw": {
-          "name": "Dagmer Cleftjaw",
+          "name": "裂颚达格摩",
           "combatStrength": 3,
           "swordIcons": 1,
           "towerIcons": 1
         },
         "asha-greyjoy-asos": {
-          "name": "Asha Greyjoy",
+          "name": "阿莎·葛雷乔伊",
           "combatStrength": 2,
           "ability": "asha-greyjoy-asos"
         },
         "theon-greyjoy-asos": {
-          "name": "Theon Greyjoy",
+          "name": "席恩·葛雷乔伊",
           "combatStrength": 2,
           "towerIcons": 1
         },
         "andrik-the-unsmiling": {
-          "name": "Andrik the Unsmiling",
+          "name": "不苟言笑的安德里克",
           "combatStrength": 1,
           "swordIcons": 2
         },
         "victarion-greyjoy-asos": {
-          "name": "Victarion Greyjoy",
+          "name": "维克塔利昂·葛雷乔伊",
           "combatStrength": 1,
           "ability": "victarion-greyjoy-asos"
         },
         "aeron-damphair-asos": {
-          "name": "Aeron Damphair",
+          "name": "湿发伊伦",
           "ability": "aeron-damphair"
         }
       }
@@ -3147,37 +3147,37 @@
     "martell": {
       "houseCards": {
         "the-red-viper-asos": {
-          "name": "The Red Viper",
+          "name": "红毒蛇",
           "combatStrength": 4,
           "swordIcons": 2
         },
         "darkstar-asos": {
-          "name": "Darkstar",
+          "name": "暗黑之星",
           "combatStrength": 3,
           "swordIcons": 1
         },
         "doran-martell-asos": {
-          "name": "Doran Martell",
+          "name": "道朗·马泰尔",
           "combatStrength": 2,
           "ability": "doran-martell-asos"
         },
         "nymeria-sand-asos": {
-          "name": "Nymeria Sand",
+          "name": "娜梅莉亚·沙德",
           "combatStrength": 2,
           "ability": "nymeria-sand"
         },
         "areo-hotah-asos": {
-          "name": "Areo Hotah",
+          "name": "阿利欧·何塔",
           "combatStrength": 1,
           "towerIcons": 1
         },
         "arianne-martell-asos": {
-          "name": "Arianne Martell",
+          "name": "亚莲恩·马泰尔",
           "combatStrength": 1,
           "ability": "arianne-martell"
         },
         "maester-caleotte": {
-          "name": "Maester Caleotte",
+          "name": "卡洛特学士",
           "towerIcons": 3
         }
       }
@@ -3185,37 +3185,37 @@
     "tyrell": {
       "houseCards": {
         "ser-loras-tyrell-asos": {
-          "name": "Ser Loras Tyrell",
+          "name": "洛拉斯·提利尔爵士",
           "combatStrength": 4,
           "swordIcons": 1
         },
         "randyll-tarly-asos": {
-          "name": "Randyll Tarly",
+          "name": "蓝道·塔利",
           "combatStrength": 3,
           "swordIcons": 2
         },
         "mace-tyrell-asos": {
-          "name": "Mace Tyrell",
+          "name": "梅斯·提利尔",
           "combatStrength": 2,
           "ability": "mace-tyrell-asos"
         },
         "ser-garlan-tyrell-asos": {
-          "name": "Ser Garlan Tyrell",
+          "name": "加兰·提利尔爵士",
           "combatStrength": 2,
           "towerIcons": 1
         },
         "margaery-tyrell-asos": {
-          "name": "Margaery Tyrell",
+          "name": "玛格丽·提利尔",
           "combatStrength": 1,
           "towerIcons": 2
         },
         "willas-tyrell-asos": {
-          "name": "Willas Tyrell",
+          "name": "维拉斯·提利尔",
           "combatStrength": 1,
           "ability": "willas-tyrell-asos"
         },
         "queen-of-thorns-asos": {
-          "name": "Queen of Thorns",
+          "name": "荆棘女王",
           "ability": "queen-of-thorns"
         }
       }

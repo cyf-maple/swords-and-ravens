@@ -44,7 +44,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
     const name = allGameSetups.get(
       this.props.entireGame.gameSettings.setupId,
     ).name;
-    return name.substring(0, name.indexOf(" ("));
+    return name.split(/[（(]/)[0].trim();
   }
 
   render(): ReactNode {
@@ -71,9 +71,9 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                       实时游戏在所有玩家在线时进行。轮到某位玩家时，系统将以声音提醒。
                       <br />
                       <br />
-                      <b>邮件游戏（PBEM）</b>
+                      <b>异步游戏</b>
                       <br />
-                      异步游戏模式。轮到玩家时，系统将发送电子邮件通知。此类游戏通常持续数天或数周。
+                      玩家可以分时行动，离开后可通过原链接继续。好友私服不发送邮件。
                     </Tooltip>
                   }
                 >
@@ -92,7 +92,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                       实时游戏
                     </option>
                     <option key="PBEM" value="PBEM">
-                      邮件游戏
+                      异步游戏
                     </option>
                   </select>
                 </OverlayTrigger>
@@ -149,7 +149,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                           <br />
                           这些游戏可以暂停，但公开游戏将在10分钟后自动恢复，
                           <br />
-                          且游戏主持人将无法在游戏中切换到邮件游戏模式。
+                          且房主将无法在游戏中切换到异步游戏模式。
                         </Tooltip>
                       }
                     >
@@ -273,14 +273,14 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
             <br />
             4人和5人模式的中立势力令牌未实现，因为非官方变体
             <br />
-            以及《龙母》扩展中的附庸规则更为优秀。
+            以及《龙之母》扩展中的附庸规则更为优秀。
           </>
         );
       case "mother-of-dragons":
         return (
           <>
             <h5>
-              官方 <i>Mother&nbsp;of&nbsp;Dragons</i> 扩展
+              官方 <i>龙之母</i> 扩展
             </h5>
             此扩展新增2个家族：艾林和坦格利安，以及一些更有趣的机制：
             <br />
@@ -292,7 +292,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
         return (
           <>
             <h5>
-              官方 <i>Dance&nbsp;with&nbsp;Dragons</i> 扩展
+              官方 <i>魔龙的狂舞</i> 扩展
             </h5>
             此扩展在主题上反映了权力的游戏故事中较晚的时间点，
             <br />
@@ -307,7 +307,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
         return (
           <>
             <h5>
-              官方 <i>A&nbsp;Feast&nbsp;for&nbsp;Crows</i> 扩展
+              官方 <i>群鸦的盛宴</i> 扩展
             </h5>
             这是一个4人扩展。它新增了艾林家族以及全新的胜利点得分方式。
             <br />
@@ -321,25 +321,25 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
           <>
             <h5>
               非官方{" "}
-              <i>A&nbsp;Dance&nbsp;with&nbsp;Mother&nbsp;of&nbsp;Dragons</i>{" "}
+              <i>魔龙的狂舞与龙之母</i>{" "}
               变体
             </h5>
-            这是一个社区创建的变体，结合了《与龙共舞》和《龙母》。
+            这是一个社区创建的变体，结合了《魔龙的狂舞》和《龙之母》。
             <br />
             因此它也{" "}
             <i>
               只持续<b>6</b>回合
             </i>
-            ，提供新的起始位置，并使用《与龙共舞》/《乌鸦的盛宴》家族卡牌
+            ，提供新的起始位置，并使用《魔龙的狂舞》/《群鸦的盛宴》家族卡牌
             <br />
-            以及坦格利安的《龙母》B牌组。
+            以及坦格利安的《龙之母》乙组牌。
           </>
         );
       case "struggle-in-the-north":
         return (
           <>
             <h5>
-              非官方 <i>Struggle&nbsp;in&nbsp;the&nbsp;North</i> 变体
+              非官方 <i>北境争夺战</i> 变体
             </h5>
             这是一个仅适用于4人和5人的社区创建变体。
             <br />
@@ -352,7 +352,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
         return (
           <>
             <h5>
-              非官方 <i>Rumbe&nbsp;in&nbsp;the&nbsp;South</i> 变体
+              非官方 <i>南境混战</i> 变体
             </h5>
             这是一个仅适用于4人的社区创建变体。
             <br />
@@ -365,7 +365,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
         return (
           <>
             <h5>
-              非官方 <i>Race&nbsp;to&nbsp;Kings&nbsp;Landing</i> 变体
+              非官方 <i>进军君临</i> 变体
             </h5>
             这是一个仅适用于5人的社区创建变体。
             <br />
@@ -376,7 +376,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
         return (
           <>
             <h5>
-              非官方 <i>No&nbsp;Kraken&nbsp;for&nbsp;Dinner</i> 变体
+              非官方 <i>无海怪之宴</i> 变体
             </h5>
             这是一个仅适用于5人的社区创建变体。
             <br />
@@ -389,7 +389,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
             <h5>教学模式</h5>
             此模式允许仅2名玩家开始游戏，以便向朋友讲解基本机制。
             <br />
-            此外，该模式可结合《龙母》扩展的附庸规则
+            此外，该模式可结合《龙之母》扩展的附庸规则
             <br />
             以及"随机附庸分配"选项，使游戏在两名玩家间半可玩。
             <br />
@@ -576,12 +576,12 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                 <OverlayTrigger
                   overlay={
                     <Tooltip id="adwd-house-cards-tooltip">
-                      启用后，将使用来自《与龙共舞》和《乌鸦的盛宴》扩展的家族卡牌。
+                      启用后，将使用来自《魔龙的狂舞》和《群鸦的盛宴》扩展的家族卡牌。
                     </Tooltip>
                   }
                 >
                   <label htmlFor="adwd-house-cards">
-                    使用 <i>ADwD</i> 家族卡牌
+                    使用 <i>魔龙的狂舞</i> 家族卡牌
                   </label>
                 </OverlayTrigger>
               }
@@ -603,12 +603,12 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                 <OverlayTrigger
                   overlay={
                     <Tooltip id="asos-house-cards-setting-tooltip">
-                      启用后，将使用第一版扩展《剑刃风暴》中的家族卡牌。
+                      启用后，将使用第一版扩展《冰雨的风暴》中的家族卡牌。
                     </Tooltip>
                   }
                 >
                   <label htmlFor="asos-house-cards-setting">
-                    使用 <i>ASoS</i> 家族卡牌
+                    使用 <i>冰雨的风暴</i> 家族卡牌
                   </label>
                 </OverlayTrigger>
               }
@@ -711,7 +711,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              Tex的平衡提案
+                              Tex 的平衡提案
                             </a>
                             。
                           </>
@@ -751,11 +751,11 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                 <OverlayTrigger
                   overlay={
                     <Tooltip id="vassals-tooltip">
-                      未分配的家族将成为《龙母》扩展中引入的附庸。
+                      未分配的家族将成为《龙之母》扩展中引入的附庸。
                     </Tooltip>
                   }
                 >
-                  <label htmlFor="vassals-setting">MoD 附庸</label>
+                  <label htmlFor="vassals-setting">龙之母·附庸</label>
                 </OverlayTrigger>
               }
               checked={this.gameSettings.vassals}
@@ -775,7 +775,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                 <OverlayTrigger
                   overlay={
                     <Tooltip id="iron-bank-setting-tooltip">
-                      启用来自《龙母》扩展的铁金库。所有玩家家族初始拥有7个权力令牌，而非5个。
+                      启用来自《龙之母》扩展的铁金库。所有玩家家族初始拥有7个权力令牌，而非5个。
                       <br />
                       <br />
                       <i>
@@ -784,7 +784,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                     </Tooltip>
                   }
                 >
-                  <label htmlFor="iron-bank-setting">MoD 铁金库</label>
+                  <label htmlFor="iron-bank-setting">龙之母·铁金库</label>
                 </OverlayTrigger>
               }
               checked={this.gameSettings.ironBank}
@@ -804,12 +804,12 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                 <OverlayTrigger
                   overlay={
                     <Tooltip id="sea-orders-tooltip">
-                      启用来自《龙母》扩展的海洋命令令牌。
+                      启用来自《龙之母》扩展的海洋命令令牌。
                     </Tooltip>
                   }
                 >
                   <label htmlFor="sea-orders-setting">
-                    MoD 海洋命令令牌
+                    龙之母·海上命令
                   </label>
                 </OverlayTrigger>
               }
@@ -836,7 +836,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                   }
                 >
                   <label htmlFor="gift-power-tokens-setting">
-                    MoD 赠送权力令牌
+                    龙之母·赠送权力令牌
                   </label>
                 </OverlayTrigger>
               }
@@ -887,7 +887,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                     <Tooltip id="dragon-war-tooltip">
                       坦格利安家族以外的所有家族将以龙取代其初始骑士。{" "}
                       <small>
-                        <i>（灵感来自LordWazza）</i>
+                        <i>（灵感来自 LordWazza）</i>
                       </small>
                     </Tooltip>
                   }
@@ -945,7 +945,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                 <OverlayTrigger
                   overlay={
                     <Tooltip id="random-houses-tooltip">
-                      House assignments are created randomly.
+                      开局时随机分配家族。
                     </Tooltip>
                   }
                 >
@@ -1125,7 +1125,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                   }
                 >
                   <label htmlFor="westeros-phase-variant-setting">
-                    CoK 维斯特洛阶段
+                    列王的纷争·维斯特洛阶段
                   </label>
                 </OverlayTrigger>
               }
@@ -1147,7 +1147,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                 <OverlayTrigger
                   overlay={
                     <Tooltip id="endless-setting-tooltip">
-                      The number of game rounds is increased to 1000.
+                      将游戏轮数上限提高到 1000 轮。
                     </Tooltip>
                   }
                 >
@@ -1171,8 +1171,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                 <OverlayTrigger
                   overlay={
                     <Tooltip id="faceless-setting-tooltip">
-                      Player names will be hidden and revealed after the game
-                      ends.
+                      隐藏玩家昵称，直到游戏结束时揭晓。
                     </Tooltip>
                   }
                 >
@@ -1332,10 +1331,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                 <OverlayTrigger
                   overlay={
                     <Tooltip id="hold-vps-setting-tooltip">
-                      When this option is enabled, players do not win
-                      immediately upon reaching the required number of victory
-                      points. Instead, they must hold the required victory
-                      points until the end of the round to win.
+                      启用后，玩家达到所需胜利点数时不会立即获胜，必须保持到本轮结束。
                     </Tooltip>
                   }
                 >
@@ -1395,7 +1391,7 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                       <br />
                       若启用<b>选取影响力轨道</b>，玩家还可以选择在影响力轨道上占据一个位置，而非选取家族卡牌。
                       <br />
-                      家族卡牌可从所有第二版基础游戏及扩展（ASoS、ADwD、AFfC、MoD）的家族卡牌中选择。
+                      可从第二版基础游戏及《冰雨的风暴》《魔龙的狂舞》《群鸦的盛宴》《龙之母》扩展中选取家族卡。
                     </Tooltip>
                   }
                 >
@@ -1632,12 +1628,12 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                   <OverlayTrigger
                     overlay={
                       <Tooltip id="base-deck-setting-tooltip">
-                        此选项添加<b>第二版基础游戏</b>牌组以及<b>艾林</b>和<b>坦格利安</b>的<b>龙母A</b>牌组。
+                        此选项添加<b>第二版基础游戏</b>牌组以及<b>艾林</b>和<b>坦格利安</b>的<b>龙之母甲组</b>牌组。
                       </Tooltip>
                     }
                   >
                     <label htmlFor="base-deck-setting">
-                      第二版基础与MoD A
+                      第二版基础与龙之母甲组
                     </label>
                   </OverlayTrigger>
                 }
@@ -1659,12 +1655,12 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                   <OverlayTrigger
                     overlay={
                       <Tooltip id="alternative-deck-setting-tooltip">
-                        此选项添加基础游戏家族的<b>与龙共舞</b>扩展牌组、<b>艾林</b>的<b>乌鸦的盛宴</b>牌组以及<b>坦格利安</b>的<b>龙母B</b>牌组。
+                        此选项添加基础游戏家族的<b>魔龙的狂舞</b>扩展牌组、<b>艾林</b>的<b>群鸦的盛宴</b>牌组以及<b>坦格利安</b>的<b>龙之母乙组</b>牌组。
                       </Tooltip>
                     }
                   >
                     <label htmlFor="alternative-deck-setting">
-                      DwD、FfC与MoD B
+                      魔龙的狂舞、群鸦的盛宴与龙之母乙组
                     </label>
                   </OverlayTrigger>
                 }
@@ -1686,11 +1682,11 @@ export default class GameSettingsComponent extends Component<GameSettingsCompone
                   <OverlayTrigger
                     overlay={
                       <Tooltip id="sos-deck-setting-tooltip">
-                        此选项添加<b>剑刃风暴</b>扩展的牌组以及<b>艾林</b>和<b>坦格利安</b>的<b>龙母A</b>牌组。
+                        此选项添加<b>冰雨的风暴</b>扩展的牌组以及<b>艾林</b>和<b>坦格利安</b>的<b>龙之母甲组</b>牌组。
                       </Tooltip>
                     }
                   >
-                    <label htmlFor="sos-deck-setting">SoS与MoD A</label>
+                    <label htmlFor="sos-deck-setting">冰雨的风暴与龙之母甲组</label>
                   </OverlayTrigger>
                 }
                 checked={

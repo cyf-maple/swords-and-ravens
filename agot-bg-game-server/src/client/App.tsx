@@ -94,7 +94,7 @@ export default class App extends Component<AppProps> {
             ConnectionState.AUTHENTICATING ? (
             <Col xs="auto" className="m-4 p-3 text-center">
               <h4>
-                <span className="loader">认证中</span>
+                <span className="loader">正在进入房间</span>
               </h4>
             </Col>
           ) : this.isConnected ? (
@@ -129,12 +129,12 @@ export default class App extends Component<AppProps> {
             ConnectionState.BANNED ? (
             <Col xs="auto" className="m-4 p-3 text-center">
               <Alert variant="danger">
-                <h4>游戏主机已将您从此游戏中封禁。</h4>
+                <h4>房主已禁止你加入本局。</h4>
               </Alert>
             </Col>
           ) : (
             <Col xs="auto" className="m-4 p-3 text-center">
-              <span className="loader">Error</span>
+              <span className="loader">出错了</span>
             </Col>
           )}
         </Row>

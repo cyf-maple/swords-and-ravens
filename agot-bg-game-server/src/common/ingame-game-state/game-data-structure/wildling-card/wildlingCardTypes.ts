@@ -19,7 +19,7 @@ export const silenceAtTheWall = new SilenceAtTheWall(
 export const preemptiveRaid = new PreemptiveRaidWildlingCardType(
   "preemptive-raid",
   "先发制人突袭",
-  "选择以下之一：A) 在任意地点摧毁2个己方单位。B) 在其最高影响力轨道上降低2格。",
+  "选择以下之一：①在任意地点摧毁2个己方单位。②在其最高影响力轨道上降低2格。",
   "无事发生。",
   "野人立即以6点战力再次攻击。你不参与此次攻击的竞价（也不获得任何奖励或惩罚）。",
 );

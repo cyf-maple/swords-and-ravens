@@ -19,7 +19,7 @@ export default class TheBurdenOfPowerGameState extends GameState<WesterosGameSta
 
     firstStart(): void {
         this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(this.game.ironThroneHolder,
-            "铁王座令牌的持有者选择：a) 野人轨道降至'0'位置，或 b) 所有人在要塞和城堡中征召单位。",
+            "铁王座令牌的持有者选择：①野人轨道降至'0'位置，或 ②所有人在要塞和城堡中征召单位。",
             ["野人轨道降至0", "征兵"]
         );
     }

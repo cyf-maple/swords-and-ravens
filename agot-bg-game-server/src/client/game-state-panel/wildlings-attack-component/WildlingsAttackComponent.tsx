@@ -64,7 +64,7 @@ export default class WildlingsAttackComponent extends Component<GameStateCompone
                     <img src={mammothImage} width="40px" className="mr-2" /><h4 className="mt-2">野人攻击</h4><img src={mammothImage} width="40px" className="ml-2" />
                 </Row>}
                 {this.props.gameState.biddingResults && <h5 className="text-center mt-1">
-                    {this.props.gameState.nightsWatchWon ? "Night's Watch Victory" : "Wildling Victory"}
+                    {this.props.gameState.nightsWatchWon ? "守夜人获胜" : "野人获胜"}
                 </h5>}
                 {wildlingCardType && (
                     <Row className="justify-content-center">

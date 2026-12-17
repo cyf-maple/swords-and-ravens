@@ -14,7 +14,7 @@ export default class AKingBeyondTheWallWildlingVictoryComponent extends Componen
     render(): ReactNode {
         return (
             <>
-                <Col xs={12} className="text-center">Houses decide between Fiefdoms and King&apos;s Court Influence track and move their token to the lowest position on that track.</Col>
+                <Col xs={12} className="text-center">各家族在封邑和国王宫廷轨道中选择一条，将自己的令牌移至末位。</Col>
                 {renderChildGameState(this.props, [
                     [SimpleChoiceGameState, SimpleChoiceComponent]
                 ])}

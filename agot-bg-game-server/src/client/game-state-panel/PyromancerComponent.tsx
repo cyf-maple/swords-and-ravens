@@ -28,7 +28,7 @@ export default class PyromancerComponent extends Component<GameStateComponentPro
                 <>
                     {this.selectRegion && (
                         <Col xs={12} className="text-center">
-                            Select the castle to degrade.
+                            请选择要降级的城堡。
                         </Col>
                     )}
                     {renderChildGameState(this.props, [
@@ -37,7 +37,7 @@ export default class PyromancerComponent extends Component<GameStateComponentPro
                     ])}
             </>
             ) : (
-                <Col xs={12} className="text-center">Waiting for {this.house.name}...</Col>
+                <Col xs={12} className="text-center">等待 {this.house.name}...</Col>
             )
         );
     }

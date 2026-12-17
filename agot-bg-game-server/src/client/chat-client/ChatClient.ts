@@ -70,6 +70,7 @@ export default class ChatClient {
     }
 
     addChannel(id: string): void {
+        if (this.channels.has(id)) this.channels.get(id).websocket.close();
         const websocket = new WebSocket(`${CHAT_SERVER_URL}/ws/chat/room/${id}`);
         const channel = new Channel(id, websocket);
         this.channels.set(id, channel);
@@ -78,6 +79,7 @@ export default class ChatClient {
             channel.connected = true;
             // Ask for the first 15 messages with a delay of 100ms to decrease pressure
             window.setTimeout(() => {
+                if (websocket.readyState !== WebSocket.OPEN) return;
                 channel.websocket.send(JSON.stringify({type: 'chat_retrieve', count: 15, first_message_id: null, faceless: this.gameClient.entireGame?.gameSettings.faceless ?? false }))
             }, 100);
         };
@@ -117,7 +119,7 @@ export default class ChatClient {
         if (text == null || text.match(/^\s*$/)) {
             return;
         }
-        const fromHouse = this.gameClient.entireGame.ingameGameState?.players.tryGet(authenticatedUser, null)?.house.name ?? "Unknown";
+        const fromHouse = this.gameClient.entireGame.ingameGameState?.players.tryGet(authenticatedUser, null)?.house.name ?? "未知";
         channel.websocket.send(JSON.stringify({type: 'chat_message', text, gameId: this.gameClient.entireGame.id, fromHouse: fromHouse, faceless: this.gameClient.entireGame.gameSettings.faceless }));
     }
 

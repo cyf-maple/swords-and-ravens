@@ -53,13 +53,13 @@ export default class SelectObjectiveCardsComponent extends Component<GameStateCo
                         </Col>
                         <Col xs="auto">
                             <Button type="button" variant="success" onClick={() => this.confirm()} disabled={(!this.gameState.canBeSkipped && this.selectedObjectiveCards.length != this.gameState.count) || this.selectedObjectiveCards.length > this.gameState.count}>
-                                Confirm
+                                确认
                             </Button>
                         </Col>
                     </Row>
                 </Col>}
                 <Col xs={12} className="text-center">
-                    Waiting for {this.gameState.notReadyHouses.map(h => h.name).join(", ")}
+                    等待 {this.gameState.notReadyHouses.map(h => h.name).join(", ")}
                 </Col>
             </>
         );

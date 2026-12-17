@@ -31,12 +31,12 @@ export default class TheLongPlanGameState extends GameState<WesterosDeck4GameSta
 
     firstStart(house: House): void {
         this.regions = [];
-        this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, `${house.name}家族可以放弃1枚权力\xa0令牌，选择另一名玩家在韦斯特洛的2个不同陆地区域放置2枚忠诚\xa0令牌。`, this.getChoices(house).keys);
+        this.setChildGameState(new SimpleChoiceGameState(this)).firstStart(house, `${house.name}家族可以放弃1枚权力\xa0令牌，选择另一名玩家在维斯特洛的2个不同陆地区域放置2枚忠诚\xa0令牌。`, this.getChoices(house).keys);
     }
 
     getChoices(house: House): BetterMap<string, string> {
         const result = new BetterMap<string, string>();
-        result.set("忽略", "Ignore");
+        result.set("忽略", "忽略");
         if (house.powerTokens < 1 || !this.game.isLoyaltyTokenAvailable) {
             return result;
         }

@@ -16,7 +16,7 @@ export default class ClaimVassalComponent extends Component<GameStateComponentPr
         return (
             <>
                 <Col xs={12} className="text-center">
-                    <b>{this.props.gameState.house.name}</b> may command <b>{this.props.gameState.count}</b> Vassal house{this.props.gameState.count != 1 ? "s" : ""} this turn.
+                    <b>{this.props.gameState.house.name}</b> 本轮可指挥 <b>{this.props.gameState.count}</b> 个附庸家族 。
                 </Col>
                 <Col xs={12}>
                     {this.props.gameClient.doesControlHouse(this.props.gameState.house) ? (
@@ -36,17 +36,17 @@ export default class ClaimVassalComponent extends Component<GameStateComponentPr
                             <Col xs={12}>
                                 <Row className="justify-content-center">
                                     <Col xs="auto">
-                                        <Button type="button" variant="success" disabled={this.selectedVassals.length == 0} onClick={() => this.onClaimClick()}>Claim</Button>
+                                        <Button type="button" variant="success" disabled={this.selectedVassals.length == 0} onClick={() => this.onClaimClick()}>收为附庸</Button>
                                     </Col>
                                     <Col xs="auto">
-                                        <Button type="button" variant="danger" onClick={() => this.onPassClick()}>Pass</Button>
+                                        <Button type="button" variant="danger" onClick={() => this.onPassClick()}>跳过</Button>
                                     </Col>
                                 </Row>
                             </Col>
                         </Row>
                     ) : (
                         <Col xs={12} className="text-center">
-                            Waiting for {this.props.gameState.house.name}...
+                            等待 {this.props.gameState.house.name}...
                         </Col>
                     )}
                 </Col>
